@@ -1,4 +1,4 @@
-/* CUPISSA | Perfil editorial, pedidos, mensajes, reseñas e historial. */
+/* CUPISSA | Perfil editorial, pedidos, mensajes e historial. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -20,7 +20,6 @@
       <nav class="cupissa-profile-links" aria-label="Mi cuenta">
         <button data-cupissa-page="pedidos"><i class="fa-solid fa-box"></i>Tus pedidos<i class="fa-solid fa-chevron-right"></i></button>
         <button data-cupissa-page="mensajes"><i class="fa-regular fa-bell"></i>Notificaciones <span id="cupissa-message-badge"></span><i class="fa-solid fa-chevron-right"></i></button>
-        <button data-cupissa-page="resenas"><i class="fa-regular fa-star"></i>Reseñas<i class="fa-solid fa-chevron-right"></i></button>
       </nav>
       <nav class="cupissa-profile-shortcuts" aria-label="Más opciones de cuenta">
         <button data-cupissa-page="historial"><i class="fa-regular fa-clock"></i>Historial</button>
@@ -111,7 +110,6 @@
     }
     if (section==='pedidos') paintOrders();
     else if (section==='mensajes') renderMessages();
-    else if (section==='resenas') renderPendingReviews();
     else if (section==='historial') renderHistory();
     else if (section==='config') renderSettings();
     else if (section==='metodos') renderPaymentMethods();
@@ -265,7 +263,6 @@
     recordObservedOrderStates();
     paintOrders();
     await verifyProofs();
-    if(current==='resenas') renderPendingReviews();
     if(current==='mensajes') renderMessages();
     fetchMessages();
   };
@@ -334,38 +331,6 @@
     </button>`).join(''):`<div class="cupissa-empty">${window.__cupissaMessagesError?'Aún no pudimos sincronizar todas las notificaciones.':'Aún no hay notificaciones de tus pedidos.'}</div>`;
     if(messages.length)el.lastElementChild?.scrollIntoView?.({block:'nearest'});
   }
-  async function renderPendingReviews() {
-    page('Reseñas','<div class="cupissa-empty">Cargando productos entregados…</div>');
-    const delivered=orders.filter(o=>state(o.estado)==='entregado');
-    const items=new Map();
-    delivered.forEach(o=>orderProducts(o).forEach(p=>{
-      const id=itemId(p); if(id&&!items.has(id)) items.set(id,{id,order:o,product:p});
-    }));
-    if(!items.size) {page('Reseñas','<div class="cupissa-empty">Aquí aparecerán los productos de tus pedidos entregados para que puedas calificarlos.</div>');return;}
-    const {data:written,error}=await db().rpc('cupissa_mis_resenas',
-      {p_producto_ids:[...items.keys()].slice(0,100)});
-    const owned=new Set((written||[]).map(r=>r.producto_id));
-    const list=[...items.values()];
-    page('Reseñas',`${error?'<p class="cupissa-inline-alert">Para publicar reseñas, primero ejecuta el SQL incluido.</p>':''}
-    <div class="cupissa-review-pending">${list.map(({id,order,product})=>`<article class="cupissa-review-product">
-      ${photo(product)?`<img src="${esc(photo(product))}" alt="" loading="lazy">`:''}
-      <div><strong>${esc(product.nombre||productoName(product))}</strong><small>Pedido ${esc(order.codigo||'CUP')} · Entregado</small>
-      ${owned.has(id)?'<span class="cupissa-review-done"><i class="fa-solid fa-circle-check"></i> Reseña publicada</span>':`<form class="cupissa-review-form" data-review-order="${esc(order.id)}" data-review-product="${esc(id)}">
-        <label>Tu calificación <select name="rating" required><option value="5">★★★★★ 5 estrellas</option><option value="4">★★★★☆ 4 estrellas</option><option value="3">★★★☆☆ 3 estrellas</option><option value="2">★★☆☆☆ 2 estrellas</option><option value="1">★☆☆☆☆ 1 estrella</option></select></label>
-        <textarea name="comment" required minlength="3" maxlength="400" placeholder="Cuéntanos tu experiencia con este producto"></textarea>
-        <button type="submit">Publicar reseña verificada</button>
-      </form>`}</div></article>`).join('')}</div>`);
-  }
-  function productoName(p) {return p.producto||'Producto Cupissa';}
-  async function submitReview(form) {
-    const button=form.querySelector('button'); button.disabled=true; button.textContent='Publicando…';
-    const {error}=await db().rpc('cupissa_publicar_resena',{
-      p_pedido_id:form.dataset.reviewOrder,p_producto_id:form.dataset.reviewProduct,
-      p_calificacion:Number(form.elements.rating.value),p_comentario:form.elements.comment.value.trim()
-    });
-    if(error) {button.disabled=false;button.textContent='Publicar reseña verificada';prettyDialog({title:'Revisa tu reseña',message:error.message||'No se pudo publicar tu reseña.',confirmText:'Entendido',info:true});return;}
-    await renderPendingReviews();
-  }
   async function renderHistory() {
     let history=[];
     try {history=JSON.parse(localStorage.getItem('cupissa_product_history_v2:'+account?.id)||'[]');} catch(e){}
@@ -422,14 +387,11 @@
       let ordinary=0;
       for(const p of sorted){if(bestSellerIds.size>=4)break;if(!p.priority&&ordinary>=1)continue;bestSellerIds.add(p.id);if(!p.priority)ordinary++;}
     }catch(e){}
-    const demo=sessionStorage.getItem('cupissa_owner_preview')!=='0';
-    const demoHash=id=>[...String(id)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,17);
     const card=p=>`<a class="cupissa-mini-product" href="${catalogUrl(p.id)}" aria-label="Ver ${esc(p.nombre)}">
       <div class="cupissa-mini-photo"><img src="${esc(p.fotos?.[0]||'')}" alt="${esc(p.nombre)}" loading="lazy"></div>
       <div class="cupissa-mini-details">
         <small class="cupissa-mini-season">${esc(p.temporada||p.categoria||'Cupissa')}</small>
         <strong>${esc(p.nombre)}</strong>
-        <span class="cupissa-mini-stars ${demo?'is-rated':''}" aria-label="${demo?'Cinco estrellas en vista de presentación':'Calificación disponible al abrir producto'}">${demo?'★★★★★ · '+(10+demoHash(p.id)%9)+' opiniones':'☆☆☆☆☆'}</span>
         ${bestSellerIds.has(String(p.id))?`<small class="cupissa-mini-demo-tag">🔥 Más vendido</small>`:''}
         <div class="cupissa-mini-footer"><span>${Number(p.black_friday_pct)>0?`<small>Descuento Black Friday</small><del class="cupissa-mini-old-price">${cop(p.precio_detal)}</del>`:'<small>Desde</small>'}${cop(Math.round(Number(p.precio_detal||0)*(1-(Number(p.black_friday_pct)||0)/100)))}</span><span class="cupissa-mini-cart" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span></div>
       </div></a>`;
@@ -457,7 +419,7 @@
     if(refreshInterval) clearInterval(refreshInterval);
     refreshInterval=setInterval(()=>{
       if(document.visibilityState!=='visible') return;
-      if(current==='pedidos'||current==='resenas'||current==='mensajes') window.cupissaReloadOrders?.();
+      if(current==='pedidos'||current==='mensajes') window.cupissaReloadOrders?.();
       else fetchMessages();
     },25000);
     if(eventChannel) db().removeChannel(eventChannel);
@@ -466,7 +428,7 @@
         .on('postgres_changes',{event:'INSERT',schema:'public',table:'cupissa_pedido_eventos'},()=>{
           fetchMessages();
           // El listado se actualiza también si la cuenta está mirando pedidos.
-          if(current==='pedidos'||current==='resenas'||current==='mensajes') window.cupissaReloadOrders?.();
+          if(current==='pedidos'||current==='mensajes') window.cupissaReloadOrders?.();
         }).subscribe();
     }
   };
@@ -490,7 +452,4 @@
     else if(order) {go('pedidos');window.openProfileOrder?.(order.dataset.openOrder);}
   });
   function cancelOrderClicked(button) {button.disabled=true;cancel(button.dataset.cancelOrder).finally(()=>{button.disabled=false;});}
-  document.addEventListener('submit', e=>{
-    if(e.target.matches('.cupissa-review-form')) {e.preventDefault();submitReview(e.target);}
-  });
 })();

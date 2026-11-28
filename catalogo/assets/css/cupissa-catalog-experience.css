@@ -4,19 +4,6 @@
 #cupissa-floating-cart i{font-size:16px}
 .cupissa-floating-cart-count{position:absolute;top:-9px;right:-6px;min-width:21px;height:21px;padding:0 5px;display:grid;place-items:center;border:2px solid #fff;border-radius:99px;background:#191018;color:#fff;font-size:10px;font-weight:900;line-height:1}
 .cupissa-floating-cart-count[hidden]{display:none!important}
-#cupissa-product-reviews{display:block;min-width:0;width:100%;margin:20px 0 6px;padding:21px 14px;border-top:5px solid #fde4ed;background:#fff;color:#1a151a}
-.cupissa-review-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.cupissa-review-head h3{font-size:18px;line-height:1.3;font-weight:900}
-.cupissa-review-head span{color:#b32865;font-size:11px;font-weight:800}
-.cupissa-review-entry{padding:13px 3px;border-bottom:1px solid #f6e4ec}
-.cupissa-review-entry[hidden]{display:none}
-.cupissa-review-entry strong{display:inline-block;color:#f0a01d;font-size:19px;letter-spacing:1px}
-.cupissa-review-entry span{display:inline-block;font-size:11px;color:#367b53;background:#ecfff4;font-weight:800;padding:4px 7px;border-radius:12px;margin-left:10px}
-.cupissa-review-entry p{font-size:14px;line-height:1.55;color:#322732;margin-top:6px;overflow-wrap:anywhere}
-.cupissa-review-summary{color:#b23a69;font-size:13px;font-weight:900;margin-bottom:8px}
-.cupissa-review-empty{font-size:14px;color:#85717c;padding:18px 3px}
-#cupissa-show-more-reviews{background:#fff0f6;color:#a82562;border:1px solid #f7c0d7;border-radius:10px;font-size:13px;font-weight:800;padding:11px 15px;margin:14px 0}
-#cupissa-show-more-reviews[hidden]{display:none}
 .cupissa-special-price{font-size:11px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 4px}
 .cupissa-special-price del{color:#9e8c93}
 .cupissa-special-price span{color:#b72160;font-weight:900}
@@ -29,10 +16,6 @@
   #catalog-filter-sidebar>.filter-worlds-group{display:block!important;top:calc(64px + var(--promo-sticky-height,48px))!important}
   .catalog-content-column #catalog-main{padding-top:4px!important}
 }
-.cupissa-card-rating{font-size:12px!important;margin:6px 0 0!important;line-height:1.3}
-.cupissa-card-rating span{color:#e99d25;font-size:14px}
-.cupissa-card-rating .cupissa-unrated-stars{color:#b9aab2}
-.cupissa-card-rating small{color:#80737c;font-size:10px}
 .cupissa-season-tag,.cupissa-best-seller{position:absolute;z-index:3;bottom:7px;left:7px;max-width:90%;font-size:10px;font-weight:900;color:#fff;background:#bd356e;padding:5px 8px;border-radius:8px}
 .cupissa-best-seller{top:7px;bottom:auto;background:#151015}
 
@@ -48,13 +31,10 @@
 #cupissa-reorder-tray button{margin:5px 6px 0 0;padding:8px 10px;font-size:12px;border:1px solid #f6aecd;color:#aa245d;border-radius:11px;font-weight:750}
 @media(min-width:768px){
   #cupissa-floating-cart{z-index:65;bottom:22px}
-  #cupissa-product-reviews{padding:20px 4px}
 }
 @media(max-width:767px){
   body.cupissa-product-open #cupissa-floating-cart{right:12px;bottom:calc(102px + env(safe-area-inset-bottom,0px));z-index:1815}
-  body.cupissa-product-open #cupissa-product-reviews{padding:18px 14px;margin-bottom:75px}
   body:not(.cupissa-product-open) #cupissa-floating-cart{display:none}
-  .cupissa-review-head h3{font-size:17px}
 }
 
 /* Transiciones discretas; accesibles con movimiento reducido. */

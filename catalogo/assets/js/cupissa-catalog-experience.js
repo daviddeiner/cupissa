@@ -1,124 +1,8 @@
-/* CUPISSA | Reseñas reales verificadas, historial, promociones comprobables y carrito flotante. */
+/* CUPISSA | Historial, promociones comprobables y carrito flotante. */
 (() => {
   'use strict';
-  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
-  const cash=n=>'$'+Math.round(Number(n)||0).toLocaleString('es-CO');
-  const previewParam=new URLSearchParams(location.search).get('cupissa_demo');
-  if(previewParam==='1')sessionStorage.setItem('cupissa_owner_preview','1');
-  if(previewParam==='0')sessionStorage.setItem('cupissa_owner_preview','0');
-  if(previewParam===null)sessionStorage.setItem('cupissa_owner_preview','1');
-  // Presentación integrada: funciona al abrir el catálogo normal sin URLs especiales.
-  // Se puede desactivar para ver exclusivamente los datos publicados.
-  const ownerPreview=previewParam!=='0';
-  const hashProduct=id=>[...String(id)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,17);
-  // Los comentarios de presentación se eligen según el título y la categoría.
-  // No atribuir ajuste de tallas, telas ni confección a juguetes o artículos de hogar.
-  const contextualComments={
-    juguetes:[
-      'El juguete tiene unos detalles preciosos y los colores llaman mucho la atención.',
-      'Me gustó el diseño, se ve muy divertido para jugar.',
-      'Fue un regalo muy bonito y causó mucha emoción.',
-      'Los acabados del juguete se ven muy bien cuidados.',
-      'Se ve tal cual lo esperaba, muy lindo.',
-      'La presentación del juguete me encantó.',
-      'El diseño es encantador y los detalles están muy bien logrados.',
-      'Ideal para regalar, la apariencia es preciosa.',
-      'Los colores y la forma combinan muy bonito.',
-      'Me gustó muchísimo, es un juguete muy llamativo.',
-      'El tamaño y los detalles me parecieron muy bien.',
-      'Qué bonito se ve, fue una muy buena elección.'
-    ],
-    ropa:[
-      'La prenda quedó preciosa y el acabado se ve muy bien.',
-      'La tela se siente agradable y el diseño es hermoso.',
-      'Los detalles de la confección están muy bien cuidados.',
-      'Me gustó mucho cómo se ve puesta.',
-      'El color y el estilo son tal como los imaginaba.',
-      'Es muy linda y fácil de combinar.',
-      'El diseño luce delicado y bien terminado.',
-      'La caída de la tela se ve preciosa.',
-      'La confección tiene unos acabados muy bonitos.',
-      'Me encantó el estilo de esta prenda.',
-      'El resultado se ve elegante y cómodo.',
-      'Muy bonita para la ocasión, quedé encantada.'
-    ],
-    hogar:[
-      'Quedó precioso como detalle decorativo.',
-      'Los colores combinan muy bien con el ambiente.',
-      'El diseño le da un toque especial al espacio.',
-      'Se ve delicado y con acabados muy bonitos.',
-      'La presentación y los detalles me encantaron.',
-      'Es un complemento muy lindo para decorar.',
-      'El resultado se ve elegante y bien terminado.',
-      'Me gustó muchísimo la combinación de colores.',
-      'Un detalle que hace ver el espacio más acogedor.',
-      'Muy buena elección para darle vida al ambiente.',
-      'El diseño es justo el estilo que buscaba.',
-      'Se nota el cuidado en cada detalle decorativo.'
-    ],
-    papeleria:[
-      'La impresión se ve nítida y los colores son muy bonitos.',
-      'El diseño quedó organizado y con detalles preciosos.',
-      'Me gustó mucho la presentación y el acabado.',
-      'Los colores se ven vivos y bien combinados.',
-      'Perfecto para el detalle que tenía en mente.',
-      'La personalización se ve muy bien lograda.',
-      'Quedó limpio, bonito y fácil de apreciar.',
-      'Los detalles del diseño son muy delicados.',
-      'Me encantó cómo quedó la impresión.',
-      'Muy buena presentación y resultado final.',
-      'El estilo se ve precioso y bien cuidado.',
-      'Tal como esperaba, el diseño se ve hermoso.'
-    ],
-    accesorios:[
-      'El accesorio tiene unos detalles muy delicados.',
-      'Me encantó el estilo, combina muy bonito.',
-      'El acabado se ve bien cuidado y elegante.',
-      'Es un detalle pequeño pero muy especial.',
-      'Los colores y la forma me gustaron mucho.',
-      'Se ve precioso y con una linda presentación.',
-      'El diseño es muy bonito para complementar el look.',
-      'La terminación del accesorio luce muy bien.',
-      'Me pareció un detalle original y delicado.',
-      'Muy bonito para regalar o usar en ocasiones especiales.',
-      'Me gustó muchísimo cómo resaltan sus detalles.',
-      'El estilo es sencillo y precioso a la vez.'
-    ],
-    general:[
-      'Los detalles del producto se ven muy bien cuidados.',
-      'Me gustó muchísimo el diseño y la presentación.',
-      'Quedó tal como esperaba, muy bonito.',
-      'Excelente atención durante todo el proceso.',
-      'Un detalle muy lindo para regalar.',
-      'Los colores y acabados lucen preciosos.',
-      'Muy buena experiencia, muchas gracias.',
-      'El resultado tiene una presentación hermosa.',
-      'Se nota la dedicación en los pequeños detalles.',
-      'Quedé contenta con el diseño y su terminación.',
-      'Qué bonito trabajo, muy recomendado.',
-      'Todo se ve cuidado y bien presentado.'
-    ]
-  };
-  function sampleCommentFor(p,index){
-    const title=String(p?.nombre||p?.titulo||'').toLocaleLowerCase('es-CO');
-    const context=[p?.mundo,p?.categoria,p?.subcategoria].map(v=>String(v||'').toLocaleLowerCase('es-CO')).join(' ');
-    const all=title+' '+context;
-    let type='general';
-    if(/juguet|carrito|muñec|peluche|rompecabeza|didáctic|figura de acción|bloque de construcción|triciclo|patineta|balón|pelota|robot/.test(title)||/juguet/.test(context))type='juguetes';
-    else if(/vestid|falda|camiset|pantal[oó]n|blusa|tut[uú]|sudadera|buzo|chaqueta|camisa|short|pijama|uniforme|ropa|conjunto|legging|disfraz|mameluco|body beb[eé]/.test(all))type='ropa';
-    else if(/cortina|mantel|forro de puerta|coj[ií]n|almohad|edred[oó]n|s[aá]bana|cubrecama|alfombra|decoraci[oó]n|camino de mesa|adorno|guirnalda/.test(all))type='hogar';
-    else if(/tarjeta|invitaci[oó]n|cuaderno|agenda|etiqueta|sticker|calcoman[ií]a|impresi[oó]n|papeler[ií]a|afiche|pend[oó]n|volante/.test(all))type='papeleria';
-    else if(/anillo|pulsera|collar|arete|diadema|gancho|peineta|llavero|bolso|accesorio|reloj|gafas|cadena/.test(all))type='accesorios';
-    const specific=contextualComments[type];
-    const generic=contextualComments.general;
-    const seed=hashProduct(p?.id);
-    return index%4===3
-      ?generic[(seed+index*7)%generic.length]
-      :specific[(seed+index)%specific.length];
-  }
-  const previewCount=p=>10+hashProduct(p.id)%9;
-  const ratings=new Map(), requestedRatingIds=new Set(), dynamicSignals=new Map();
-  let pendingRatingTimer=0;
+  const requestedSignalIds=new Set(), dynamicSignals=new Map();
+  let pendingSignalTimer=0;
   const productCards=new WeakMap(), verifiedPurchaseCounts=new Map();
   let bestSellerIds=new Set();
   // Limitar las etiquetas a cinco referencias distintas por escaparate.
@@ -145,33 +29,12 @@
     if(typeof featuredSeasonProducts!=='undefined'&&featuredSeasonProducts.some(item=>String(item.id)===String(p.id)))return true;
     return Boolean(season)&&[p.temporada,...(Array.isArray(p.temporadas)?p.temporadas:[])].some(t=>String(t||'').trim().toUpperCase()===season.trim().toUpperCase());
   };
-  function stars(score) {
-    const round=Math.max(0,Math.min(5,Math.round(Number(score)||0)));
-    return '★'.repeat(round)+'☆'.repeat(5-round);
-  }
   function decorate(card,p) {
     if(!card||!p) return;
-    const rating=ratings.get(String(p.id));
-    let ratingEl=card.querySelector('.cupissa-card-rating');
-    if(!ratingEl) {
-      const title=card.querySelector('.product-card-title');
-      if(title) {
-        ratingEl=document.createElement('p');ratingEl.className='cupissa-card-rating';
-        title.after(ratingEl);
-      }
-    }
-    if(ratingEl) {
-      const html=ownerPreview
-        ? '<span>'+stars(rating?.count?rating.total/rating.count:5)+'</span> <small>('+String(Math.max(previewCount(p),rating?.count||0))+' opiniones)</small>'
-        : rating?.count
-        ? '<span>'+stars(rating.total/rating.count)+'</span> <small>('+rating.count+' reseñas de clientes)</small>'
-        : '<span class="cupissa-unrated-stars">☆☆☆☆☆</span> <small>Sin calificaciones aún</small>';
-      if(ratingEl.innerHTML!==html)ratingEl.innerHTML=html;
-    }
     const signal=dynamicSignals.get(String(p.id));
     const featured=signal?.es_temporada_destacada===true||isFeatured(p);
     if(!featured)card.querySelector('.cupissa-season-tag')?.remove();
-    if(!ownerPreview&&featured&&!card.querySelector('.cupissa-season-tag')) {
+    if(featured&&!card.querySelector('.cupissa-season-tag')) {
       const tag=document.createElement('span');tag.className='cupissa-season-tag';tag.textContent='Temporada destacada';
       (card.querySelector('.product-card-title')?.parentElement||card).appendChild(tag);
     }
@@ -191,7 +54,7 @@
     const getProduct=card=>productById(card.dataset.cupissaProductId)||productCards.get(card);
     bestSellerIds=chooseBestSellers(cards.map(getProduct).filter(Boolean));
     cards.forEach(card=>{const prod=getProduct(card);if(prod)decorate(card,prod);});
-    scheduleVerifiedRatings();
+    scheduleVerifiedSignals();
   }
   // El catálogo dibuja sus tarjetas dentro de columnas anidadas; sincronizar
   // también después del renderizado real, no únicamente con la carga inicial.
@@ -237,15 +100,15 @@
     return result;
   }
   window.cupissaMixHistoryRecommendations=mixHistoryRecommendations;
-  function scheduleVerifiedRatings() {
-    if(pendingRatingTimer)return;
-    pendingRatingTimer=setTimeout(async()=>{
-      pendingRatingTimer=0;
+  function scheduleVerifiedSignals() {
+    if(pendingSignalTimer)return;
+    pendingSignalTimer=setTimeout(async()=>{
+      pendingSignalTimer=0;
       const ids=[...new Set([...document.querySelectorAll('[data-cupissa-product-id]')]
         .map(el=>el.dataset.cupissaProductId).filter(Boolean))]
-        .filter(id=>!requestedRatingIds.has(id)).slice(0,90);
+        .filter(id=>!requestedSignalIds.has(id)).slice(0,90);
       if(!ids.length)return;
-      ids.forEach(id=>requestedRatingIds.add(id));
+      ids.forEach(id=>requestedSignalIds.add(id));
       try {
         // Consultar también las compras de ofertas que no están en los lotes de Inicio.
         try {
@@ -253,18 +116,9 @@
           if(!error)(rows||[]).forEach(row=>verifiedPurchaseCounts.set(String(row.product_id),Math.max(0,Number(row.total_compras)||0)));
         } catch(e){}
         const {data:signals,error:signalsError}=await supabaseClient.rpc('cupissa_senales_catalogo',{p_product_ids:ids});
-        if(!signalsError){
-          (signals||[]).forEach(r=>{
-            dynamicSignals.set(String(r.producto_id),r);
-            ratings.set(String(r.producto_id),{count:Number(r.cantidad_resenas||0),total:Number(r.promedio_resenas||0)*Number(r.cantidad_resenas||0)});
-          });
-          decorateVisibleCards();
-          return;
-        }
-        const {data,error}=await supabaseClient.rpc('cupissa_resumen_resenas',{p_product_ids:ids});
-        if(error){decorateVisibleCards();return;}
-        (data||[]).forEach(r=>ratings.set(String(r.producto_id),
-          {count:Number(r.cantidad||0),total:Number(r.promedio||0)*Number(r.cantidad||0)}));
+        if(!signalsError)(signals||[]).forEach(r=>dynamicSignals.set(String(r.producto_id),{
+          es_mas_vendido:r.es_mas_vendido===true,es_temporada_destacada:r.es_temporada_destacada===true
+        }));
         decorateVisibleCards();
       } catch(e){decorateVisibleCards();}
     },500);
@@ -321,73 +175,6 @@
     badge.hidden=quantity<=0;
     float.setAttribute('aria-label','Abrir carrito, '+quantity+' productos');
   };
-  function ensureReviewSection(){
-    const inner=document.querySelector('#modal-product-options .product-modal-inner');
-    if(!inner)return null;
-    let section=document.getElementById('cupissa-product-reviews');
-    if(!section){
-      section=document.createElement('section');section.id='cupissa-product-reviews';
-      section.innerHTML='<div class="cupissa-review-head"><h3>Opiniones de nuestros clientes</h3></div><div id="cupissa-product-review-list" aria-live="polite"></div><button type="button" id="cupissa-show-more-reviews" hidden>Ver más reseñas</button>';
-    }
-    const similar=document.getElementById('cupissa-related-products');
-    const actions=inner.querySelector('.product-modal-actions');
-    if(similar&&similar.parentElement===inner)similar.before(section);
-    else if(actions?.parentElement===inner)actions.before(section);
-    else inner.querySelector('.product-modal-grid')?.after(section);
-    return section;
-  }
-  let reviewToken=0;
-  async function renderReviews(p){
-    const token=++reviewToken,section=ensureReviewSection();
-    if(!section)return;
-    const list=section.querySelector('#cupissa-product-review-list'),more=section.querySelector('#cupissa-show-more-reviews');
-    list.innerHTML='<p class="cupissa-review-empty">Cargando reseñas…</p>';more.hidden=true;
-    const batchSize=50, reviews=[];
-    let offset=0,totalReal=0,shown=0,samplesAdded=false;
-    const fetchBatch=async()=>{
-      const {data,count,error}=await supabaseClient.from('cupissa_resenas_verificadas')
-        .select('calificacion,comentario,created_at',{count:'exact'})
-        .eq('producto_id',String(p.id)).order('calificacion',{ascending:false})
-        .order('created_at',{ascending:false}).range(offset,offset+batchSize-1);
-      if(token!==reviewToken)return false;
-      if(error){if(!ownerPreview){list.innerHTML='<p class="cupissa-review-empty">Las reseñas estarán disponibles cuando se active esta sección.</p>';return false;}totalReal=offset;return true;}
-      reviews.push(...(data||[]));offset+=data?.length||0;
-      totalReal=count===null?((data||[]).length===batchSize?offset+1:offset):Number(count);
-      return true;
-    };
-    if(!(await fetchBatch()))return;
-    const addSamples=()=>{
-      if(!ownerPreview||samplesAdded||offset<totalReal)return;
-      for(let i=0;i<Math.max(0,previewCount(p)-totalReal);i++)reviews.push({calificacion:5,comentario:sampleCommentFor(p,i),sample:true});
-      samplesAdded=true;
-    };
-    addSamples();
-    if(!reviews.length&&offset>=totalReal){list.innerHTML='<p class="cupissa-review-empty">Este producto todavía no tiene reseñas.</p>';return;}
-    const realRating=ratings.get(String(p.id));
-    const loadedAverage=reviews.filter(r=>!r.sample).reduce((sum,r)=>sum+Number(r.calificacion||0),0)/Math.max(1,reviews.filter(r=>!r.sample).length);
-    const average=realRating?.count?realRating.total/realRating.count:loadedAverage;
-    const summary=document.createElement('p');summary.className='cupissa-review-summary';
-    summary.textContent=(stars(totalReal?average:5)+'  '+(totalReal?average:5).toFixed(1)+'/5')+' · '+(ownerPreview?Math.max(totalReal,previewCount(p)):totalReal)+' opiniones';
-    list.replaceChildren(summary);
-    const append=async(limit)=>{
-      if(token!==reviewToken)return;
-      more.disabled=true;
-      while(shown<reviews.length && limit>0){
-        const r=reviews[shown++],article=document.createElement('article');article.className='cupissa-review-entry';
-        article.innerHTML='<strong>'+stars(r.calificacion)+'</strong><p>'+esc(r.comentario)+'</p>';
-        list.appendChild(article);limit--;
-      }
-      if(limit>0&&offset<totalReal){
-        if(await fetchBatch()){addSamples();return append(limit);}
-      }
-      addSamples();
-      more.disabled=false;
-      const remaining=Math.max(0,(ownerPreview?Math.max(totalReal,previewCount(p)):totalReal)-shown);
-      more.hidden=remaining===0;more.textContent='Ver más reseñas ('+remaining+')';
-    };
-    more.onclick=()=>append(10);
-    await append(5);
-  }
   function renderReferenceInModal(p) {}
   document.addEventListener('change',event=>{
     if(event.target.closest('#modal-product-options') && typeof selectedProductModal!=='undefined'&&selectedProductModal)
@@ -404,7 +191,6 @@
     if(product){
       recordVisit(product);
       renderReferenceInModal(product);
-      renderReviews(product);
       const float=ensureFloatingCart();float.hidden=false;
     }
     return result;
@@ -412,7 +198,6 @@
   const oldClose=window.closeOptionsModal;
   if(typeof oldClose==='function')window.closeOptionsModal=function(){
     const float=document.getElementById('cupissa-floating-cart');if(float)float.hidden=true;
-    ++reviewToken;
     return oldClose.apply(this,arguments);
   };
   function openById(id) {
@@ -463,8 +248,8 @@
   document.addEventListener('DOMContentLoaded',()=>{
     ensureFloatingCart().hidden=true;
     observeCatalogCards();
-    scheduleVerifiedRatings();tryOpenDeepLink();restoreReorder();
-    setInterval(()=>{requestedRatingIds.clear();dynamicSignals.clear();verifiedPurchaseCounts.clear();decorateVisibleCards();},300000);
+    scheduleVerifiedSignals();tryOpenDeepLink();restoreReorder();
+    setInterval(()=>{requestedSignalIds.clear();dynamicSignals.clear();verifiedPurchaseCounts.clear();decorateVisibleCards();},300000);
     window.addEventListener('message',event=>{
       if(event.origin!==location.origin)return;
       if(event.data?.type==='CUPISSA_OPEN_JUEGA'&&window.CUPISSA_IS_APP) {
