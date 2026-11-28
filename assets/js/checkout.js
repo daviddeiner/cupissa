@@ -376,7 +376,7 @@
       Math.max(1, Number(item.cantidad || 1));
 
     if (
-      !rental &&
+      !rental && !(Number(product.black_friday_pct)>0) &&
       Number(product.cant_min_mayorista || 0) > 0 &&
       qty >= Number(product.cant_min_mayorista) &&
       Number(product.precio_mayorista || 0) > 0
@@ -384,6 +384,7 @@
       unit = Number(product.precio_mayorista);
     }
 
+    if (Number(product.black_friday_pct)>0) unit = Math.round(unit*(1-Number(product.black_friday_pct)/100));
     if (!rental) unit += optionExtra(product.tallas, item.talla);
     unit += optionExtra(product.colores, item.color);
     unit += optionExtra(product.accesorios, item.accesorio);
@@ -729,8 +730,7 @@
         customText: item.customText || '',
         precioInicial: initialUnit,
         precioUnitario: initialUnit,
-        precioAnterior: !rental && Number(product.precio_anterior || 0) > Number(product.precio_detal || 0)
-          ? Number(product.precio_anterior) : 0,
+        precioAnterior: Number(product.black_friday_pct)>0 ? initialUnit + Number(rental?product.precio_alquiler:product.precio_detal) - Math.round(Number(rental?product.precio_alquiler:product.precio_detal)*(1-Number(product.black_friday_pct)/100)) : 0,
         total: Math.round(initialUnit * quantity),
         porcentajeAnticipo: Math.max(
           0,
@@ -1634,7 +1634,7 @@
                   <p class="text-xs font-black text-slate-800 mt-1">
                     ${money(item.precioUnitario)} c/u · ${money(item.total)}
                   </p>
-                  ${item.precioAnterior ? `<p class="text-[11px] text-pink-700 font-bold"><del>Antes desde ${money(item.precioAnterior)}</del> · Descuento especial aplicado</p>` : ''}
+                  ${item.precioAnterior ? `<p class="text-[11px] text-pink-700 font-bold"><del>Antes desde ${money(item.precioAnterior)}</del> · Descuento Black Friday</p>` : ''}
                 </div>
               </div>
             `).join('')}

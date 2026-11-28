@@ -90,7 +90,7 @@
     price.className = 'cupissa-related-card-price';
     const amount = getPrice(product);
     price.textContent = typeof formatCOP === 'function' ? formatCOP(amount) : `$ ${amount.toLocaleString('es-CO')}`;
-    copy.append(name, price);
+    if(product.black_friday_pct>0){const label=document.createElement('small');label.textContent='Descuento Black Friday';const original=document.createElement('del');original.textContent=formatCOP(product.alquiler&&Number(product.precio_alquiler)>0?product.precio_original_alquiler:product.precio_original_detal);copy.append(name,label,original,price);}else copy.append(name,price);
     card.append(photo, copy);
     card.addEventListener('click', () => {
       if (typeof window.openOptionsModal === 'function') window.openOptionsModal(product.id);

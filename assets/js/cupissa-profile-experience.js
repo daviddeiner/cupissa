@@ -378,7 +378,7 @@
     let history=[];try {history=JSON.parse(localStorage.getItem('cupissa_product_history_v2:'+account?.id)||'[]');}catch(e){}
     if(!Array.isArray(history))history=[];
     const last=history[0];
-    const fields='id,nombre,fotos,precio_detal,mundo,categoria,subcategoria,temporada,oculto';
+    const fields='id,nombre,fotos,black_friday_pct,precio_detal,mundo,categoria,subcategoria,temporada,oculto';
     const queries=[db().from('productos').select(fields).eq('oculto',false).limit(1000)];
     if(last?.subcategoria) queries.push(db().from('productos').select(fields)
       .eq('oculto',false).eq('subcategoria',last.subcategoria).limit(45));
@@ -410,7 +410,7 @@
         <strong>${esc(p.nombre)}</strong>
         <span class="cupissa-mini-stars ${demo?'is-rated':''}" aria-label="${demo?'Cinco estrellas en vista de presentación':'Calificación disponible al abrir producto'}">${demo?'★★★★★ · '+(10+demoHash(p.id)%9)+' opiniones':'☆☆☆☆☆'}</span>
         ${demo?`<small class="cupissa-mini-demo-tag">${demoHash(p.id)%2?'Último día':'🔥 Más vendido'}</small>`:''}
-        <div class="cupissa-mini-footer"><span>${demo?`<del class="cupissa-mini-old-price">${cop(Math.ceil(Number(p.precio_detal||0)*(1.24+demoHash(p.id)%11/100)/100)*100)}</del>`:'<small>Desde</small>'}${cop(p.precio_detal)}</span><span class="cupissa-mini-cart" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span></div>
+        <div class="cupissa-mini-footer"><span>${Number(p.black_friday_pct)>0?`<small>Descuento Black Friday</small><del class="cupissa-mini-old-price">${cop(p.precio_detal)}</del>`:'<small>Desde</small>'}${cop(Math.round(Number(p.precio_detal||0)*(1-(Number(p.black_friday_pct)||0)/100)))}</span><span class="cupissa-mini-cart" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span></div>
       </div></a>`;
     ['cupissa-profile-product-grid','cupissa-profile-page-products','cupissa-profile-order-products'].forEach(id=>{
       const grid=$(id);if(!grid)return;

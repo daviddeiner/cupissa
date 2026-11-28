@@ -1308,3 +1308,22 @@ body.profile-open #mobile-app-nav { display: flex !important; z-index: 9999; pos
 }
 #scroll-end-msg:not(.hidden) { display:block !important; color:#64748b; }
 #scroll-loading-msg.hidden, #scroll-end-msg.hidden { display:none !important; }
+
+/* Black Friday: sección propia, accesible desde la navegación, no un banner. */
+#black-friday-section { display:none; }
+body[data-catalog-view="black-friday"] #black-friday-section { display:block; margin-top:0; }
+body[data-catalog-view="black-friday"] #catalog-main > :not(#black-friday-section),
+body[data-catalog-view="black-friday"] #catalog-filter-sidebar { display:none!important; }
+body[data-catalog-view="black-friday"] .catalog-layout { grid-template-columns:minmax(0,1fr); }
+body[data-catalog-view="black-friday"] #mobile-app-nav .mobile-filter-row { display:none!important; }
+body[data-catalog-view="black-friday"] #mobile-app-nav { justify-content:center; }
+.catalog-desktop-tabs { display:none; }
+@media(min-width:768px) {
+  .catalog-desktop-tabs { display:flex; align-items:center; gap:10px; padding:12px 24px 0; }
+  .catalog-desktop-tabs button { display:inline-flex; gap:7px; align-items:center; padding:9px 14px; border-radius:12px; color:#64748b; font-size:13px; font-weight:800; }
+  .catalog-desktop-tabs button[aria-current="page"] { color:#db2777; background:#fce7f3; }
+}
+@media(max-width:767px) {
+  #mobile-app-nav .mobile-nav-actions { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  #mobile-app-nav [data-mobile-section="black-friday"] span { white-space:normal; text-align:center; }
+}

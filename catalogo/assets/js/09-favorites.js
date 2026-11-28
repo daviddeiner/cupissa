@@ -30,7 +30,7 @@ function openFavoritesModal() {
                             <img src="${foto}" alt="${prod.nombre} - CUPISSA" class="w-12 h-12 object-cover rounded-xl">
                             <div>
                                 <h4 class="font-extrabold text-slate-900 uppercase">${prod.nombre}</h4>
-                                <span class="font-black fuchsia-text">${formatCOP(prod.precio_detal)}</span>
+                                <span class="font-black fuchsia-text">${prod.black_friday_pct>0?`<small class="block">Descuento Black Friday</small><del class="block text-slate-500">${formatCOP(prod.precio_original_detal)}</del>`: ''}${formatCOP(prod.precio_detal)}</span>
                             </div>
                         </div>
                         <div class="flex items-center gap-2">

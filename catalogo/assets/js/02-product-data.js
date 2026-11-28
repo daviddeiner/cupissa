@@ -176,7 +176,7 @@ function shuffleArray(array) {
         let catalogPriorityRequest = 0;
         let catalogPriorityLoading = false;
         let catalogPriorityTimer = null;
-        const CUPISSA_CATALOG_PRODUCT_FIELDS = 'id,nombre,mundo,mundos,categoria,categorias,subcategoria,subcategorias,temporada,temporadas,precio_detal,precio_mayorista,cant_min_mayorista,porcentaje_anticipo,dias_preparacion,pago_contraentrega,produccion_express,personalizable,al_por_mayor,venta,alquiler,credito,precio_alquiler,valor_deposito,tallas,colores,fotos,created_at,descripcion,accesorios,oculto';
+        const CUPISSA_CATALOG_PRODUCT_FIELDS = 'id,nombre,mundo,mundos,categoria,categorias,subcategoria,subcategorias,temporada,temporadas,black_friday_pct,precio_detal,precio_mayorista,cant_min_mayorista,porcentaje_anticipo,dias_preparacion,pago_contraentrega,produccion_express,personalizable,al_por_mayor,venta,alquiler,credito,precio_alquiler,valor_deposito,tallas,colores,fotos,created_at,descripcion,accesorios,oculto';
 
         // Un filtro o una búsqueda no debe depender de las páginas aleatorias ya descargadas.
         // Traemos primero las coincidencias desde Supabase, de 1000 en 1000,
@@ -675,9 +675,12 @@ function shuffleArray(array) {
                 categoria: categorias[0] || 'GENERAL',
                 subcategoria: subcategorias[0] || '',
                 temporada: temporadas[0] || '', 
-                precio_detal: parseFloat(p.precio_detal || p.precio || p.price || 0),
-                precio_mayorista: parseFloat(p.precio_mayorista || 0),
-                precio_alquiler: parseFloat(p.precio_alquiler || 0),
+                black_friday_pct: Number(p.black_friday_pct)||0,
+                precio_original_detal: Number(p.precio_original_detal ?? p.precio_detal ?? p.precio ?? p.price ?? 0),
+                precio_original_alquiler: Number(p.precio_original_alquiler ?? p.precio_alquiler ?? 0),
+                precio_detal: Math.round(Number(p.precio_original_detal ?? p.precio_detal ?? p.precio ?? p.price ?? 0)*(1-(Number(p.black_friday_pct)||0)/100)),
+                precio_mayorista: Number(p.black_friday_pct)>0 ? 0 : parseFloat(p.precio_mayorista || 0),
+                precio_alquiler: Math.round(Number(p.precio_original_alquiler ?? p.precio_alquiler ?? 0)*(1-(Number(p.black_friday_pct)||0)/100)),
                 valor_deposito: parseFloat(p.valor_deposito || 0),
                 cant_min_mayorista: parseInt(p.cant_min_mayorista || 6),
                 porcentaje_anticipo: parseFloat(p.porcentaje_anticipo || 20),
@@ -686,6 +689,7 @@ function shuffleArray(array) {
                 produccion_express: p.produccion_express === true,
                 personalizable: !!p.personalizable,
                 alquiler: (p.alquiler === true || p.alquiler === 1 || p.alquiler === '1' || String(p.alquiler).toLowerCase() === 'true') && parseFloat(p.precio_alquiler || 0) > 0,
+                al_por_mayor: Number(p.black_friday_pct)>0 ? false : !!p.al_por_mayor,
                 venta: true,
                 fotos: fotosParsed,
                 fotos_originales: [],

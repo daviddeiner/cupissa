@@ -117,7 +117,7 @@
       :specific[(seed+index)%specific.length];
   }
   const previewCount=p=>10+hashProduct(p.id)%9;
-  const oldPrices=new Map(), ratings=new Map(), requestedRatingIds=new Set(), dynamicSignals=new Map();
+  const ratings=new Map(), requestedRatingIds=new Set(), dynamicSignals=new Map();
   let pendingRatingTimer=0;
   const inCatalog=()=>typeof rawProducts!=='undefined'&&Array.isArray(rawProducts);
   const productById=id=>inCatalog()?rawProducts.find(p=>String(p.id)===String(id)):null;
@@ -126,33 +126,13 @@
     if(typeof featuredSeasonProducts!=='undefined'&&featuredSeasonProducts.some(item=>String(item.id)===String(p.id)))return true;
     return Boolean(season)&&[p.temporada,...(Array.isArray(p.temporadas)?p.temporadas:[])].some(t=>String(t||'').trim().toUpperCase()===season.trim().toUpperCase());
   };
-  function comparePrice(p) {
-    if(ownerPreview){
-      const current=Number(p?.precio_detal);
-      return current>0?Math.ceil(current*(1.24+(hashProduct(p.id)%11)/100)/100)*100:0;
-    }
-    const before=Number(oldPrices.get(String(p?.id))??p?.precio_anterior);
-    const current=Number(p?.precio_detal);
-    return before>current&&current>0?before:0;
-  }
-  window.cupissaGetComparePrice = comparePrice;
   function stars(score) {
     const round=Math.max(0,Math.min(5,Math.round(Number(score)||0)));
     return '★'.repeat(round)+'☆'.repeat(5-round);
   }
   function decorate(card,p) {
     if(!card||!p) return;
-    const price=comparePrice(p);
     const rating=ratings.get(String(p.id));
-    const priceBox=card.querySelector('.font-black.text-slate-900.text-xs');
-    if(price&&priceBox&&!card.querySelector('.cupissa-special-price')) {
-      const node=document.createElement('div');node.className='cupissa-special-price';
-      node.innerHTML='<del>'+cash(price)+'</del><span>Descuento especial</span>';
-      priceBox.before(node);
-    } else if(price&&priceBox) {
-      const node=card.querySelector('.cupissa-special-price');
-      if(node)node.innerHTML='<del>'+cash(price)+'</del><span>Descuento especial</span>';
-    }
     let ratingEl=card.querySelector('.cupissa-card-rating');
     if(!ratingEl) {
       const title=card.querySelector('.product-card-title');
@@ -279,8 +259,6 @@
         if(!signalsError){
           (signals||[]).forEach(r=>{
             dynamicSignals.set(String(r.producto_id),r);
-            if(r.precio_anterior!==null)oldPrices.set(String(r.producto_id),Number(r.precio_anterior));
-            else oldPrices.delete(String(r.producto_id));
             ratings.set(String(r.producto_id),{count:Number(r.cantidad_resenas||0),total:Number(r.promedio_resenas||0)*Number(r.cantidad_resenas||0)});
           });
           decorateVisibleCards();
@@ -293,15 +271,6 @@
         decorateVisibleCards();
       } catch(e){}
     },500);
-  }
-  async function loadReferencePrices() {
-    try {
-      const {data,error}=await supabaseClient.from('productos')
-        .select('id,precio_anterior').not('precio_anterior','is',null).limit(1500);
-      if(error) return; // Migración SQL aún no aplicada.
-      (data||[]).forEach(r=>oldPrices.set(String(r.id),Number(r.precio_anterior)));
-      decorateVisibleCards();
-    } catch(e){}
   }
   async function loadSeasonEndDate() {
     try {
@@ -431,56 +400,7 @@
     more.onclick=()=>append(10);
     await append(5);
   }
-  function renderReferenceInModal(p) {
-    let el=document.getElementById('cupissa-modal-reference-price');
-    if(!el){
-      el=document.createElement('div');el.id='cupissa-modal-reference-price';
-      document.getElementById('opt-modal-total-price')?.parentElement?.after(el);
-    }
-    const value=comparePrice(p);
-    const sizes=typeof cupissaGetSelectedSizeItems==='function'?cupissaGetSelectedSizeItems():[];
-    const qty=sizes.length?sizes.reduce((sum,item)=>sum+Number(item.cantidad||0),0):Math.max(1,Number(typeof selectedQtyModal!=='undefined'?selectedQtyModal:1));
-    const extra=sizes.length?sizes.reduce((sum,item)=>sum+Number(item.incremento||0)*Number(item.cantidad||0),0):0;
-    const extraColor=Number(document.getElementById('opt-select-color')?.selectedOptions?.[0]?.dataset.inc||0)*qty;
-    const extraAccessories=typeof cupissaSelectedAccessories==='function'?cupissaSelectedAccessories().reduce((sum,a)=>sum+Number(a.incremento||0),0)*qty:0;
-    const before=(value*qty)+extra+extraColor+extraAccessories;
-    const rental=typeof selectedModalidad!=='undefined'&&selectedModalidad==='alquiler';
-    // Las tarjetitas de talla también muestran su precio anterior actualizado.
-    document.querySelectorAll('#opt-size-quantities .cupissa-size-select-row').forEach(row=>{
-      const item=(Array.isArray(p.tallas)?p.tallas:[]).find(t=>String(t.nombre||'').trim()===String(row.dataset.size||''));
-      const increment=Number(item?.incremento||0);
-      let beforeEl=row.querySelector('.cupissa-size-before');
-      if(!beforeEl){beforeEl=document.createElement('small');beforeEl.className='cupissa-size-before';row.querySelector('.cupissa-size-select-info')?.appendChild(beforeEl);}
-      if(beforeEl){
-        beforeEl.hidden=!value||rental;
-        if(value&&!rental){
-          const next=cash(value+increment);
-          if(beforeEl.dataset.value!==next){beforeEl.innerHTML='<del>Antes '+next+'</del>';
-            beforeEl.dataset.value=next;beforeEl.classList.remove('cupissa-price-drop');void beforeEl.offsetWidth;beforeEl.classList.add('cupissa-price-drop');}
-        }
-      }
-    });
-    el.hidden=!value||rental;
-    if(value&&!rental){
-      const old=el.querySelector('del');
-      const previous=Number(el.dataset.currentPrice||0);
-      if(!old){el.innerHTML='<del></del> <strong>Descuento especial aplicado</strong>';}
-      const target=el.querySelector('del');
-      el.dataset.currentPrice=String(before);
-      // Animación de caída de precio, sin alterar los valores del carrito ni del pago.
-      if(el.dataset.productId!==String(p.id)||previous!==before){
-        el.dataset.productId=String(p.id);
-        const start=previous>0&&el.dataset.productId===String(p.id)?previous:before*1.15;
-        const begun=performance.now(),duration=480;
-        const tick=now=>{if(el.dataset.currentPrice!==String(before))return;
-          const t=Math.min(1,(now-begun)/duration),ease=1-Math.pow(1-t,3);
-          target.textContent='Antes: '+cash(start+(before-start)*ease);
-          if(t<1)requestAnimationFrame(tick);
-        };requestAnimationFrame(tick);
-        el.classList.remove('cupissa-price-drop');void el.offsetWidth;el.classList.add('cupissa-price-drop');
-      }else target.textContent='Antes: '+cash(before);
-    }
-  }
+  function renderReferenceInModal(p) {}
   document.addEventListener('change',event=>{
     if(event.target.closest('#modal-product-options') && typeof selectedProductModal!=='undefined'&&selectedProductModal)
       requestAnimationFrame(()=>renderReferenceInModal(selectedProductModal));
@@ -512,10 +432,10 @@
     const open=p=>{if(!p)return; window.openOptionsModal?.(p.id);};
     if(productById(id)){setTimeout(()=>open(productById(id)),300);return;}
     // Permite abrir un producto desde historial incluso si no está en el lote actual.
-    supabaseClient.from('productos').select('id,nombre,mundo,mundos,categoria,categorias,subcategoria,subcategorias,temporada,temporadas,precio_detal,precio_mayorista,cant_min_mayorista,porcentaje_anticipo,dias_preparacion,pago_contraentrega,produccion_express,personalizable,al_por_mayor,venta,alquiler,credito,precio_alquiler,valor_deposito,tallas,colores,fotos,created_at,descripcion,accesorios,oculto')
+    supabaseClient.from('productos').select('id,nombre,mundo,mundos,categoria,categorias,subcategoria,subcategorias,temporada,temporadas,black_friday_pct,precio_detal,precio_mayorista,cant_min_mayorista,porcentaje_anticipo,dias_preparacion,pago_contraentrega,produccion_express,personalizable,al_por_mayor,venta,alquiler,credito,precio_alquiler,valor_deposito,tallas,colores,fotos,created_at,descripcion,accesorios,oculto')
       .eq('id',id).eq('oculto',false).maybeSingle().then(({data})=>{
         if(!data)return;
-        if(inCatalog()&&!productById(id))rawProducts.push(data);
+        if(inCatalog()&&!productById(id))rawProducts.push(normalizeProduct(data));
         setTimeout(()=>open(productById(id)),800);
       });
   }
@@ -541,7 +461,7 @@
     panel.appendChild(close);document.body.appendChild(panel);
   }
   function observeCatalogCards(){
-    ['products-grid','season-featured-grid'].forEach(id=>{
+    ['products-grid','season-featured-grid','black-friday-grid'].forEach(id=>{
       const grid=document.getElementById(id);if(!grid)return;
       new MutationObserver(mutations=>{
         if(mutations.some(m=>[...m.addedNodes].some(node=>
@@ -555,7 +475,7 @@
   document.addEventListener('DOMContentLoaded',()=>{
     ensureFloatingCart().hidden=true;
     observeCatalogCards();
-    scheduleVerifiedRatings();loadReferencePrices();loadSeasonEndDate();tryOpenDeepLink();restoreReorder();
+    scheduleVerifiedRatings();loadSeasonEndDate();tryOpenDeepLink();restoreReorder();
     setInterval(()=>{requestedRatingIds.clear();dynamicSignals.clear();decorateVisibleCards();},300000);
     window.addEventListener('message',event=>{
       if(event.origin!==location.origin)return;

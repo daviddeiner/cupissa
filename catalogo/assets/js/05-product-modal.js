@@ -250,7 +250,7 @@ function openOptionsModal(prodId) {
             const wholesaleHint = document.getElementById('opt-wholesale-hint');
             if (wholesaleHint) {
                 const minimum = Math.max(0, Number(prod.cant_min_mayorista || 0));
-                wholesaleHint.textContent = minimum > 0
+                wholesaleHint.textContent = prod.black_friday_pct>0 ? 'Black Friday: no disponible al por mayor.' : minimum > 0
                     ? `Llévalo al por mayor a partir de ${minimum} unidades.`
                     : 'Consulta disponibilidad y condiciones para compras al por mayor.';
             }
@@ -609,29 +609,6 @@ function cupissaSelectedAccessories() {
             recalculateProductPrice();
         }
 
-        // Animación numérica: el valor tachado permanece fijo; el precio efectivo cuenta hacia abajo.
-        const cupissaPriceAnimations = new WeakMap();
-        function cupissaAnimatePrice(element, before, final) {
-            if (!element) return;
-            const previous = cupissaPriceAnimations.get(element);
-            if (previous) cancelAnimationFrame(previous);
-            const end = Math.max(0, Math.round(Number(final) || 0));
-            const start = Math.max(end, Math.round(Number(before) || 0));
-            const noMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-            element.textContent = formatCOP(end);
-            if (start <= end || noMotion || document.hidden) return;
-            const duration = 700;
-            const startTime = performance.now();
-            function tick(now) {
-                const progress = Math.min(1, (now - startTime) / duration);
-                const ease = 1 - Math.pow(1 - progress, 3);
-                element.textContent = formatCOP(Math.round(start + (end - start) * ease));
-                if (progress < 1) cupissaPriceAnimations.set(element, requestAnimationFrame(tick));
-                else cupissaPriceAnimations.delete(element);
-            }
-            element.textContent = formatCOP(start);
-            cupissaPriceAnimations.set(element, requestAnimationFrame(tick));
-        }
         function recalculateProductPrice() {
             if (!selectedProductModal) return;
             const p = selectedProductModal;
@@ -669,16 +646,14 @@ function cupissaSelectedAccessories() {
             const refundableDeposit = selectedModalidad === 'alquiler'
                 ? Math.max(0, Number(p.valor_deposito || 0)) * totalQty : 0;
             const actualTotal = totalProduct + refundableDeposit;
-            // Animate only the existing displayed price. Never change any struck-through value.
-            const registeredBefore = Number(typeof window.cupissaGetComparePrice === 'function'
-                ? window.cupissaGetComparePrice(p) : p.precio_anterior || 0);
-            const beforeBase = selectedModalidad === 'venta'
-                ? Math.max(registeredBefore, isMayorista ? basePrice : 0)
-                : 0;
-            const beforeTotal = beforeBase > baseUnitPrice
-                ? actualTotal + (beforeBase - baseUnitPrice) * totalQty
-                : actualTotal;
-            cupissaAnimatePrice(document.getElementById('opt-modal-total-price'), beforeTotal, actualTotal);
+            const totalEl=document.getElementById('opt-modal-total-price');
+            totalEl.textContent=formatCOP(actualTotal);
+            let bf=document.getElementById('cupissa-modal-reference-price');
+            if(!bf){const stack=document.createElement('div');stack.className='flex flex-col items-end text-right';totalEl.before(stack);stack.append(totalEl);bf=document.createElement('div');bf.id='cupissa-modal-reference-price';bf.className='text-sm font-bold text-pink-700';totalEl.before(bf);}
+            const originalBase=selectedModalidad==='alquiler'?p.precio_original_alquiler:p.precio_original_detal;
+            bf.hidden=!(p.black_friday_pct>0);
+            bf.innerHTML=p.black_friday_pct>0?`<span>Descuento Black Friday -${p.black_friday_pct}%</span> <del class="block text-slate-500">${formatCOP(actualTotal+(originalBase-basePrice)*totalQty)}</del>`:'';
+
             document.getElementById('opt-anticipo-pct').innerText = pctAnticipo;
             const anticipoValue=document.getElementById('opt-anticipo-val');
             anticipoValue.innerText=contraEntrega?'':formatCOP(valAnticipo);
