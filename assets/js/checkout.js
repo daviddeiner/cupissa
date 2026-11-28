@@ -548,7 +548,7 @@
     if(!expressAvailable)expressEnabled=false;
     preparedDays =
       saleUnits > 0
-        ? Math.max(1,longestPrep + Math.floor((saleUnits-1)/3) - (expressEnabled ? 2 : 0))
+        ? (longestPrep === 0 ? 0 : Math.max(1,longestPrep + Math.floor((saleUnits-1)/3) - (expressEnabled ? 2 : 0)))
         : 0;
 
     earliestDelivery =
