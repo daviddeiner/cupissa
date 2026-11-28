@@ -1,0 +1,2 @@
+ENTREGA EL MISMO DÍA
+Publicar este proyecto actualizado. Actualizar también la Edge Function swift-endpoint (misma versión en ambos ZIP). Si los productos ya tienen 0 días en Supabase no se necesita SQL; de lo contrario ejecutar BLACK_FRIDAY_ENTREGA_HOY.sql. Las compras cuyos productos tienen todos 0 días permiten hoy si es laborable y hay cupo; las compras mixtas con fabricación conservan el cálculo anterior. Alquiler sin cambios.
