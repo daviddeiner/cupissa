@@ -1049,7 +1049,7 @@ async function createWebPayment(db: any, body: any) {
 
     preparationDays =
       saleUnits > 0
-        ? Math.max(1,longestPreparation + Math.floor((saleUnits-1)/3) - (expressRequested ? 2 : 0))
+        ? (longestPreparation === 0 ? 0 : Math.max(1,longestPreparation + Math.floor((saleUnits-1)/3) - (expressRequested ? 2 : 0)))
         : 0;
 
     earliest = calculateEarliestDelivery(
