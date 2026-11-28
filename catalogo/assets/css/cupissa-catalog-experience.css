@@ -33,10 +33,10 @@
 .cupissa-card-rating span{color:#e99d25;font-size:14px}
 .cupissa-card-rating .cupissa-unrated-stars{color:#b9aab2}
 .cupissa-card-rating small{color:#80737c;font-size:10px}
-.cupissa-season-tag,.cupissa-best-seller,.cupissa-last-day{position:absolute;z-index:3;bottom:7px;left:7px;max-width:90%;font-size:10px;font-weight:900;color:#fff;background:#bd356e;padding:5px 8px;border-radius:8px}
+.cupissa-season-tag,.cupissa-best-seller{position:absolute;z-index:3;bottom:7px;left:7px;max-width:90%;font-size:10px;font-weight:900;color:#fff;background:#bd356e;padding:5px 8px;border-radius:8px}
 .cupissa-best-seller{top:7px;bottom:auto;background:#151015}
-.cupissa-last-day{top:32px;bottom:auto;background:#e35b23}
-.cupissa-season-tag,.cupissa-best-seller,.cupissa-last-day{position:static!important;display:inline-flex;align-items:center;gap:4px;margin:3px 4px 2px 0;max-width:100%;font-size:9px;vertical-align:middle;white-space:normal}
+
+.cupissa-season-tag,.cupissa-best-seller{position:static!important;display:inline-flex;align-items:center;gap:4px;margin:3px 4px 2px 0;max-width:100%;font-size:9px;vertical-align:middle;white-space:normal}
 #cupissa-modal-reference-price[hidden]{display:none}
 #cupissa-modal-reference-price{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:7px 0;padding:9px 0;border-bottom:1px solid #fae5ec;font-size:12px}
 #cupissa-modal-reference-price del{color:#8c7280}
@@ -67,3 +67,5 @@
 .cupissa-size-before del{color:#9d7e8e}
 
 #cupissa-modal-reference-price:not([hidden]){display:block;margin:0;padding:0;border:0;text-align:right;font-size:11px} #cupissa-modal-reference-price del{display:block;font-size:13px;font-weight:500}
+
+.cupissa-last-day{display:none!important}

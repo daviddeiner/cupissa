@@ -119,6 +119,25 @@
   const previewCount=p=>10+hashProduct(p.id)%9;
   const ratings=new Map(), requestedRatingIds=new Set(), dynamicSignals=new Map();
   let pendingRatingTimer=0;
+  const productCards=new WeakMap(), verifiedPurchaseCounts=new Map();
+  let bestSellerIds=new Set();
+  // Limitar las etiquetas a cinco referencias distintas por escaparate.
+  // Las promociones y la temporada activa tienen prioridad, pero necesitan ventas registradas.
+  function chooseBestSellers(products) {
+    const candidates=[...new Map(products.map(p=>[String(p.id),p])).values()].map(p=>{
+      const id=String(p.id),signal=dynamicSignals.get(id);
+      const sales=Math.max(0,verifiedPurchaseCounts.get(id)||0,Number(window.CUPISSA_PRODUCT_POPULARITY?.[id]?.total_compras||0),signal?.es_mas_vendido===true?1:0);
+      const priority=Number(p.black_friday_pct)>0||signal?.es_temporada_destacada===true||isFeatured(p);
+      return {id,sales,priority};
+    }).filter(p=>p.sales>0).sort((a,b)=>Number(b.priority)-Number(a.priority)||b.sales-a.sales||a.id.localeCompare(b.id));
+    const chosen=[];let ordinary=0;
+    for(const p of candidates){
+      if(chosen.length>=5)break;
+      if(!p.priority&&ordinary>=2)continue;
+      chosen.push(p.id);if(!p.priority)ordinary++;
+    }
+    return new Set(chosen);
+  }
   const inCatalog=()=>typeof rawProducts!=='undefined'&&Array.isArray(rawProducts);
   const productById=id=>inCatalog()?rawProducts.find(p=>String(p.id)===String(id)):null;
   const isFeatured=p=>{
@@ -150,55 +169,28 @@
       if(ratingEl.innerHTML!==html)ratingEl.innerHTML=html;
     }
     const signal=dynamicSignals.get(String(p.id));
-    const featured=ownerPreview||(signal?signal.es_temporada_destacada:isFeatured(p));
-    if(!featured)card.querySelectorAll('.cupissa-season-tag,.cupissa-best-seller,.cupissa-last-day').forEach(el=>el.remove());
-    if(signal&&!signal.es_mas_vendido)card.querySelector('.cupissa-best-seller')?.remove();
-    if(signal&&!signal.es_ultimo_dia)card.querySelector('.cupissa-last-day')?.remove();
+    const featured=signal?.es_temporada_destacada===true||isFeatured(p);
+    if(!featured)card.querySelector('.cupissa-season-tag')?.remove();
     if(!ownerPreview&&featured&&!card.querySelector('.cupissa-season-tag')) {
       const tag=document.createElement('span');tag.className='cupissa-season-tag';tag.textContent='Temporada destacada';
       (card.querySelector('.product-card-title')?.parentElement||card).appendChild(tag);
     }
-    if(ownerPreview&&hashProduct(p.id)%2===0&&!card.querySelector('.cupissa-best-seller')){
+    card.querySelectorAll('.cupissa-last-day').forEach(el=>el.remove());
+    if(!bestSellerIds.has(String(p.id)))card.querySelector('.cupissa-best-seller')?.remove();
+    else if(!card.querySelector('.cupissa-best-seller')){
       const el=document.createElement('span');el.className='cupissa-best-seller';el.innerHTML='<i class="fa-solid fa-fire" aria-hidden="true"></i> Más vendido';
       (card.querySelector('.product-card-title')?.parentElement||card).appendChild(el);
-    } else if(!ownerPreview&&featured&&signal?.es_mas_vendido&&!card.querySelector('.cupissa-best-seller')) {
-      const el=document.createElement('span');el.className='cupissa-best-seller';el.innerHTML='<i class="fa-solid fa-fire" aria-hidden="true"></i> Más vendido';
-      (card.querySelector('.product-card-title')?.parentElement||card).appendChild(el);
-    } else if(!ownerPreview&&featured&&!signal&&Number(window.CUPISSA_PRODUCT_POPULARITY?.[String(p.id)]?.total_compras||0)>0) {
-      const count=Number(window.CUPISSA_PRODUCT_POPULARITY?.[String(p.id)]?.total_compras||0);
-      const others=(typeof featuredSeasonProducts!=='undefined'?featuredSeasonProducts:[])
-        .map(item=>Number(window.CUPISSA_PRODUCT_POPULARITY?.[String(item.id)]?.total_compras||0));
-      if(count===Math.max(...others,0)&&!card.querySelector('.cupissa-best-seller')) {
-        const el=document.createElement('span');el.className='cupissa-best-seller';el.innerHTML='<i class="fa-solid fa-fire" aria-hidden="true"></i> Más vendido';
-        (card.querySelector('.product-card-title')?.parentElement||card).appendChild(el);
-      }
-    }
-    // "Último día" solo cuando la campaña tenga una fecha real de fin.
-    if(ownerPreview&&hashProduct(p.id)%2===1&&!card.querySelector('.cupissa-last-day')){
-      const el=document.createElement('span');el.className='cupissa-last-day';el.textContent='Último día';
-      (card.querySelector('.product-card-title')?.parentElement||card).appendChild(el);
-    } else if(!ownerPreview&&featured&&signal?.es_ultimo_dia&&!card.querySelector('.cupissa-last-day')){
-      const el=document.createElement('span');el.className='cupissa-last-day';el.textContent='Último día';
-      (card.querySelector('.product-card-title')?.parentElement||card).appendChild(el);
-    } else if(!ownerPreview&&featured&&!signal&&window.CUPISSA_SEASON_END_DATE&&!card.querySelector('.cupissa-last-day')) {
-      const end=String(window.CUPISSA_SEASON_END_DATE).slice(0,10);
-      const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'})
-        .format(new Date());
-      if(end===today){
-        const el=document.createElement('span');el.className='cupissa-last-day';el.textContent='Último día';
-        (card.querySelector('.product-card-title')?.parentElement||card).appendChild(el);
-      }
     }
   }
   const oldCard=window.catalogProductCard;
   if(typeof oldCard==='function') window.catalogProductCard=function(product,options){
-    const card=oldCard.apply(this,arguments);decorate(card,product);return card;
+    const card=oldCard.apply(this,arguments);productCards.set(card,product);decorate(card,product);return card;
   };
   function decorateVisibleCards(){
-    document.querySelectorAll('[data-cupissa-product-id]').forEach(card=>{
-      const prod=productById(card.dataset.cupissaProductId);
-      if(prod) decorate(card,prod);
-    });
+    const cards=[...document.querySelectorAll('[data-cupissa-product-id]')];
+    const getProduct=card=>productById(card.dataset.cupissaProductId)||productCards.get(card);
+    bestSellerIds=chooseBestSellers(cards.map(getProduct).filter(Boolean));
+    cards.forEach(card=>{const prod=getProduct(card);if(prod)decorate(card,prod);});
     scheduleVerifiedRatings();
   }
   // El catálogo dibuja sus tarjetas dentro de columnas anidadas; sincronizar
@@ -255,6 +247,11 @@
       if(!ids.length)return;
       ids.forEach(id=>requestedRatingIds.add(id));
       try {
+        // Consultar también las compras de ofertas que no están en los lotes de Inicio.
+        try {
+          const {data:rows,error}=await supabaseClient.rpc('cupissa_obtener_ranking_productos_web',{p_product_ids:ids});
+          if(!error)(rows||[]).forEach(row=>verifiedPurchaseCounts.set(String(row.product_id),Math.max(0,Number(row.total_compras)||0)));
+        } catch(e){}
         const {data:signals,error:signalsError}=await supabaseClient.rpc('cupissa_senales_catalogo',{p_product_ids:ids});
         if(!signalsError){
           (signals||[]).forEach(r=>{
@@ -265,21 +262,12 @@
           return;
         }
         const {data,error}=await supabaseClient.rpc('cupissa_resumen_resenas',{p_product_ids:ids});
-        if(error) return;
+        if(error){decorateVisibleCards();return;}
         (data||[]).forEach(r=>ratings.set(String(r.producto_id),
           {count:Number(r.cantidad||0),total:Number(r.promedio||0)*Number(r.cantidad||0)}));
         decorateVisibleCards();
-      } catch(e){}
+      } catch(e){decorateVisibleCards();}
     },500);
-  }
-  async function loadSeasonEndDate() {
-    try {
-      const {data,error}=await supabaseClient.from('configuracion_destacados_web')
-        .select('fecha_fin_temporada').eq('id',1).maybeSingle();
-      if(error || !data?.fecha_fin_temporada)return;
-      window.CUPISSA_SEASON_END_DATE=data.fecha_fin_temporada;
-      decorateVisibleCards();
-    } catch(e){}
   }
   const originalActivity=window.loadCupissaProductPopularity;
   if(typeof originalActivity==='function')window.loadCupissaProductPopularity=async function(){
@@ -475,8 +463,8 @@
   document.addEventListener('DOMContentLoaded',()=>{
     ensureFloatingCart().hidden=true;
     observeCatalogCards();
-    scheduleVerifiedRatings();loadSeasonEndDate();tryOpenDeepLink();restoreReorder();
-    setInterval(()=>{requestedRatingIds.clear();dynamicSignals.clear();decorateVisibleCards();},300000);
+    scheduleVerifiedRatings();tryOpenDeepLink();restoreReorder();
+    setInterval(()=>{requestedRatingIds.clear();dynamicSignals.clear();verifiedPurchaseCounts.clear();decorateVisibleCards();},300000);
     window.addEventListener('message',event=>{
       if(event.origin!==location.origin)return;
       if(event.data?.type==='CUPISSA_OPEN_JUEGA'&&window.CUPISSA_IS_APP) {

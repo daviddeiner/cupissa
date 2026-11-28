@@ -27,7 +27,7 @@ CAMBIOS
 * Historial y recomendaciones por categorías realmente visitadas.
 * Carrito flotante al abrir producto.
 * Etiquetas de temporada destacada y Más vendido si hay compras comprobadas.
-* Último día solo si se ha registrado la fecha real de fin de temporada.
+* Sin etiquetas de urgencia. Más vendido se limita a pocas referencias con ventas registradas, priorizando promociones y temporada destacada.
 
 PRECIOS DE REFERENCIA REALES
 El precio actual de cada producto no cambia y Wompi no recibe valores nuevos.
