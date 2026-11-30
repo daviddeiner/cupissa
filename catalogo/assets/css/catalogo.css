@@ -1327,3 +1327,33 @@ body[data-catalog-view="black-friday"] #mobile-app-nav { justify-content:center;
   #mobile-app-nav .mobile-nav-actions { grid-template-columns:repeat(6,minmax(0,1fr)); }
   #mobile-app-nav [data-mobile-section="black-friday"] span { white-space:normal; text-align:center; }
 }
+
+/* CUPISSA | Acceso directo a la aplicación oficial en Google Play */
+.cupissa-play-install {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    padding:3px 9px;
+    margin-top:2px;
+    border:1px solid #282536;
+    border-radius:8px;
+    background:#171421;
+    color:#fff !important;
+    text-decoration:none !important;
+    box-shadow:0 2px 6px rgba(25,14,35,.17);
+    white-space:nowrap;
+    transition:background .2s,box-shadow .2s;
+}
+.cupissa-play-install svg { flex:none; width:17px; height:17px; }
+.cupissa-play-install span { display:flex; flex-direction:column; text-align:left; line-height:1.08; }
+.cupissa-play-install small { font-size:8px; font-weight:600; color:#fbcfe8; }
+.cupissa-play-install strong { font-size:11px; font-weight:800; color:#fff; }
+.cupissa-play-install:hover { background:#3a1831; box-shadow:0 3px 10px rgba(190,24,93,.23); }
+.cupissa-play-install:focus-visible { outline:2px solid #db2777; outline-offset:2px; }
+@media (min-width:640px) {
+    .cupissa-play-install { padding:4px 11px; gap:7px; }
+    .cupissa-play-install svg { width:20px; height:20px; }
+    .cupissa-play-install small { font-size:9px; }
+    .cupissa-play-install strong { font-size:13px; }
+}
