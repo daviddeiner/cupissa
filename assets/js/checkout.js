@@ -1634,7 +1634,7 @@
                   <p class="text-xs font-black text-slate-800 mt-1">
                     ${money(item.precioUnitario)} c/u · ${money(item.total)}
                   </p>
-                  ${item.precioAnterior ? `<p class="text-[11px] text-pink-700 font-bold"><del>Antes desde ${money(item.precioAnterior)}</del> · Descuento Black Friday</p>` : ''}
+                  ${item.precioAnterior ? `<p class="text-[11px] text-pink-700 font-bold"><del>Antes desde ${money(item.precioAnterior)}</del> · Descuento promocional</p>` : ''}
                 </div>
               </div>
             `).join('')}

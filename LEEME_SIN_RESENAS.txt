@@ -1,2 +1,2 @@
 CUPISSA: sin estrellas ni reseñas en catálogo, ficha, perfil y pedidos.
-Publicar el proyecto actualizado. Ejecutar una vez supabase/DESACTIVAR_RESENAS.sql para impedir nuevas reseñas incluso desde versiones antiguas. No elimina los registros previos. Conserva Black Friday y las etiquetas de Más vendido.
+Publicar el proyecto actualizado. Ejecutar una vez supabase/DESACTIVAR_RESENAS.sql para impedir nuevas reseñas incluso desde versiones antiguas. No elimina los registros previos. Conserva Promociones y las etiquetas de Más vendido.

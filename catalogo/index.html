@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="CUPISSA">
     
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="/catalogo/assets/js/01-tailwind-config.js?v=20261128-bf1"></script>
-    <link rel="stylesheet" href="/catalogo/assets/css/cupissa-catalog-experience.css?v=20261128-sin-resenas-v1">
+    <script src="/catalogo/assets/js/01-tailwind-config.js?v=20261201-promos1"></script>
+    <link rel="stylesheet" href="/catalogo/assets/css/cupissa-catalog-experience.css?v=20261201-promos1">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -37,8 +37,8 @@
     <!-- Datos estructurados del catálogo; las fichas de cada producto tienen sus metadatos individuales. -->
     <script id="seo-schema-script" type="application/ld+json"></script>
 
-    <link rel="stylesheet" href="/catalogo/assets/css/catalogo.css?v=20261130-google-play">
-<link rel="stylesheet" href="/catalogo/assets/css/ficha-producto-movil.css?v=20261109-variantes-compactas-v3">
+    <link rel="stylesheet" href="/catalogo/assets/css/catalogo.css?v=20261201-promos1">
+<link rel="stylesheet" href="/catalogo/assets/css/ficha-producto-movil.css?v=20261201-promos1">
 <script>
 (function(){
   var path=window.location.pathname;
@@ -48,11 +48,11 @@
   }
 })();
 </script>
-  <link rel="stylesheet" href="/assets/css/cupissa-editorial.css?v=20261118-elegante-ref-2">
+  <link rel="stylesheet" href="/assets/css/cupissa-editorial.css?v=20261201-promos1">
 
 
-<link rel="stylesheet" href="/catalogo/assets/css/cupissa-resilient.css?v=20261121">
-<script defer src="/shared/js/cupissa-network-resilience.js?v=20261128-bf1"></script>
+<link rel="stylesheet" href="/catalogo/assets/css/cupissa-resilient.css?v=20261201-promos1">
+<script defer src="/shared/js/cupissa-network-resilience.js?v=20261201-promos1"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans">
 
@@ -151,7 +151,7 @@
             <div class="catalog-content-column">
                 <nav class="catalog-desktop-tabs" aria-label="Secciones del catálogo">
                     <button type="button" data-catalog-tab="home" aria-current="page" onclick="goToCatalogHome()"><i class="fa-solid fa-house"></i> Inicio</button>
-                    <button type="button" data-catalog-tab="black-friday" onclick="goToBlackFriday()"><i class="fa-solid fa-tags"></i> Black Friday</button>
+                    <button type="button" data-catalog-tab="promociones" onclick="goToPromociones()"><i class="fa-solid fa-tags"></i> Promos</button>
                 </nav>
                 <!-- MAIN CONTENT -->
                 <main id="catalog-main" class="flex-1 min-w-0 w-full p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
@@ -159,9 +159,9 @@
                         <h1 class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">Catálogo Cupissa</h1>
                     </div>
 
-                    <section id="black-friday-section" aria-labelledby="black-friday-title" aria-hidden="true">
-                        <div class="catalog-title-row"><h1 id="black-friday-title" class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">Black Friday</h1><p class="text-xs sm:text-sm text-slate-500 mt-1">Encuentra nuestras ofertas con descuentos reales.</p></div>
-                        <div id="black-friday-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-6 mt-4" aria-live="polite"></div>
+                    <section id="promociones-section" aria-labelledby="promociones-title" aria-hidden="true">
+                        <div class="catalog-title-row"><h1 id="promociones-title" class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">Promociones</h1><p class="text-xs sm:text-sm text-slate-500 mt-1">Encuentra nuestras ofertas con descuentos reales.</p></div>
+                        <div id="promociones-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-6 mt-4" aria-live="polite"></div>
                     </section>
                     <section id="season-featured" class="hidden season-featured-panel" aria-label="Destacados de la temporada">
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
@@ -278,8 +278,8 @@
             <button type="button" class="mobile-nav-item active" data-mobile-section="home" onclick="goToCatalogHome()" aria-label="Inicio" aria-current="page">
                 <i class="fa-solid fa-house"></i><span>Inicio</span>
             </button>
-            <button type="button" class="mobile-nav-item" data-mobile-section="black-friday" onclick="goToBlackFriday()" aria-label="Black Friday">
-                <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Black Friday</span>
+            <button type="button" class="mobile-nav-item" data-mobile-section="promociones" onclick="goToPromociones()" aria-label="Promos">
+                <i class="fa-solid fa-tags" aria-hidden="true"></i><span>Promos</span>
             </button>
             <button type="button" class="mobile-nav-item" data-mobile-section="favorites" onclick="openFavoritesModal()" aria-label="Favoritos">
                 <span class="mobile-nav-icon-wrap"><i class="fa-regular fa-heart"></i><span id="mobile-fav-badge-count" class="mobile-nav-badge">0</span></span>
@@ -499,29 +499,29 @@
     </div>
 
     <!-- Lógica modular del catálogo. Se conserva el orden de carga para mantener las dependencias globales. -->
-    <script src="/shared/js/supabase-config.js?v=20261128-bf1"></script>
-    <script src="/shared/js/cupissa-back-navigation.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/00-config-state.js?v=20261128-bf1"></script>
-    <script defer src="/catalogo/assets/js/cupissa-views-tracker.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/01-initialization.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/02-product-data.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/03-filters-search.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/04-product-grid.js?v=20261128-bf-navigation2"></script>
-    <script src="/catalogo/assets/js/05-product-modal.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/06-cart-favorites-state.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/07-cart.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/08-checkout.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/09-favorites.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/10-formatters.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/11-responsive-navigation.js?v=20261128-bf-navigation2"></script>
-    <script src="/catalogo/assets/js/12-cart-animation.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/13-brand-ui.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/14-product-activity.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/16-product-recommendations.js?v=20261128-bf1"></script>
-    <script src="/catalogo/assets/js/15-pwa-install.js?v=20261128-bf1"></script>
-    <script src="/shared/js/security-console-notice.js?v=20261128-bf1"></script>
-<script src="/catalogo/assets/js/ficha-producto-movil.js?v=20261128-bf1"></script>
-<script src="/catalogo/assets/js/cupissa-catalog-experience.js?v=20261128-sin-resenas-v1"></script>
+    <script src="/shared/js/supabase-config.js?v=20261201-promos1"></script>
+    <script src="/shared/js/cupissa-back-navigation.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/00-config-state.js?v=20261201-promos1"></script>
+    <script defer src="/catalogo/assets/js/cupissa-views-tracker.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/01-initialization.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/02-product-data.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/03-filters-search.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/04-product-grid.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/05-product-modal.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/06-cart-favorites-state.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/07-cart.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/08-checkout.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/09-favorites.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/10-formatters.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/11-responsive-navigation.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/12-cart-animation.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/13-brand-ui.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/14-product-activity.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/16-product-recommendations.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/15-pwa-install.js?v=20261201-promos1"></script>
+    <script src="/shared/js/security-console-notice.js?v=20261201-promos1"></script>
+<script src="/catalogo/assets/js/ficha-producto-movil.js?v=20261201-promos1"></script>
+<script src="/catalogo/assets/js/cupissa-catalog-experience.js?v=20261201-promos1"></script>
 
 </body>
 </html>

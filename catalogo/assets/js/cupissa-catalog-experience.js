@@ -234,7 +234,7 @@
     panel.appendChild(close);document.body.appendChild(panel);
   }
   function observeCatalogCards(){
-    ['products-grid','season-featured-grid','black-friday-grid'].forEach(id=>{
+    ['products-grid','season-featured-grid','promociones-grid'].forEach(id=>{
       const grid=document.getElementById(id);if(!grid)return;
       new MutationObserver(mutations=>{
         if(mutations.some(m=>[...m.addedNodes].some(node=>

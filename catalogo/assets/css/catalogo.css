@@ -1309,14 +1309,14 @@ body.profile-open #mobile-app-nav { display: flex !important; z-index: 9999; pos
 #scroll-end-msg:not(.hidden) { display:block !important; color:#64748b; }
 #scroll-loading-msg.hidden, #scroll-end-msg.hidden { display:none !important; }
 
-/* Black Friday: sección propia, accesible desde la navegación, no un banner. */
-#black-friday-section { display:none; }
-body[data-catalog-view="black-friday"] #black-friday-section { display:block; margin-top:0; }
-body[data-catalog-view="black-friday"] #catalog-main > :not(#black-friday-section),
-body[data-catalog-view="black-friday"] #catalog-filter-sidebar { display:none!important; }
-body[data-catalog-view="black-friday"] .catalog-layout { grid-template-columns:minmax(0,1fr); }
-body[data-catalog-view="black-friday"] #mobile-app-nav .mobile-filter-row { display:none!important; }
-body[data-catalog-view="black-friday"] #mobile-app-nav { justify-content:center; }
+/* Promociones: sección propia, accesible desde la navegación, no un banner. */
+#promociones-section { display:none; }
+body[data-catalog-view="promociones"] #promociones-section { display:block; margin-top:0; }
+body[data-catalog-view="promociones"] #catalog-main > :not(#promociones-section),
+body[data-catalog-view="promociones"] #catalog-filter-sidebar { display:none!important; }
+body[data-catalog-view="promociones"] .catalog-layout { grid-template-columns:minmax(0,1fr); }
+body[data-catalog-view="promociones"] #mobile-app-nav .mobile-filter-row { display:none!important; }
+body[data-catalog-view="promociones"] #mobile-app-nav { justify-content:center; }
 .catalog-desktop-tabs { display:none; }
 @media(min-width:768px) {
   .catalog-desktop-tabs { display:flex; align-items:center; gap:10px; padding:12px 24px 0; }
@@ -1325,7 +1325,7 @@ body[data-catalog-view="black-friday"] #mobile-app-nav { justify-content:center;
 }
 @media(max-width:767px) {
   #mobile-app-nav .mobile-nav-actions { grid-template-columns:repeat(6,minmax(0,1fr)); }
-  #mobile-app-nav [data-mobile-section="black-friday"] span { white-space:normal; text-align:center; }
+  #mobile-app-nav [data-mobile-section="promociones"] span { white-space:normal; text-align:center; }
 }
 
 /* CUPISSA | Acceso directo a la aplicación oficial en Google Play */

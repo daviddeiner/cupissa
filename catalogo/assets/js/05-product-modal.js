@@ -250,7 +250,7 @@ function openOptionsModal(prodId) {
             const wholesaleHint = document.getElementById('opt-wholesale-hint');
             if (wholesaleHint) {
                 const minimum = Math.max(0, Number(prod.cant_min_mayorista || 0));
-                wholesaleHint.textContent = prod.black_friday_pct>0 ? 'Black Friday: no disponible al por mayor.' : minimum > 0
+                wholesaleHint.textContent = prod.black_friday_pct>0 ? 'Promociones: no disponible al por mayor.' : minimum > 0
                     ? `Llévalo al por mayor a partir de ${minimum} unidades.`
                     : 'Consulta disponibilidad y condiciones para compras al por mayor.';
             }
@@ -652,7 +652,7 @@ function cupissaSelectedAccessories() {
             if(!bf){const stack=document.createElement('div');stack.className='flex flex-col items-end text-right';totalEl.before(stack);stack.append(totalEl);bf=document.createElement('div');bf.id='cupissa-modal-reference-price';bf.className='text-sm font-bold text-pink-700';totalEl.before(bf);}
             const originalBase=selectedModalidad==='alquiler'?p.precio_original_alquiler:p.precio_original_detal;
             bf.hidden=!(p.black_friday_pct>0);
-            bf.innerHTML=p.black_friday_pct>0?`<span>Descuento Black Friday -${p.black_friday_pct}%</span> <del class="block text-slate-500">${formatCOP(actualTotal+(originalBase-basePrice)*totalQty)}</del>`:'';
+            bf.innerHTML=p.black_friday_pct>0?`<span>Descuento promocional -${p.black_friday_pct}%</span> <del class="block text-slate-500">${formatCOP(actualTotal+(originalBase-basePrice)*totalQty)}</del>`:'';
 
             document.getElementById('opt-anticipo-pct').innerText = pctAnticipo;
             const anticipoValue=document.getElementById('opt-anticipo-val');

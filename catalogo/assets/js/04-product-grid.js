@@ -70,7 +70,7 @@ function catalogProductCard(prod, options = {}) {
         <div class="p-2.5 sm:p-4 pt-0 flex flex-col sm:flex-row sm:items-center justify-between border-t border-slate-50 mt-1 sm:mt-2 gap-1.5 sm:gap-2">
             <div>
                 <span class="text-[8px] sm:text-[10px] text-slate-400 block font-semibold">${basePriceLabel}</span>
-                ${prod.black_friday_pct>0 ? `<div class="text-[10px] font-bold text-pink-700">Descuento Black Friday -${prod.black_friday_pct}%</div><del class="block text-slate-500 text-xs">${formatCOP(hasRentalPrice?prod.precio_original_alquiler:prod.precio_original_detal)}</del>` : ''}
+                ${prod.black_friday_pct>0 ? `<div class="text-[10px] font-bold text-pink-700">Descuento promocional -${prod.black_friday_pct}%</div><del class="block text-slate-500 text-xs">${formatCOP(hasRentalPrice?prod.precio_original_alquiler:prod.precio_original_detal)}</del>` : ''}
                 <span class="font-black text-slate-900 text-xs sm:text-base">${formatCOP(basePrice)}</span>
             </div>
             <button type="button" class="product-card-cart-button w-10 h-9 sm:w-12 sm:h-11 fuchsia-btn font-extrabold rounded-xl sm:rounded-2xl shadow-md transition-all flex items-center justify-center" aria-label="Ver opciones y agregar ${prod.nombre} al carrito" title="Agregar al carrito">
@@ -143,12 +143,12 @@ function renderSeasonFeatured() {
     }
 }
 
-let cupissaBlackFridayLoading = false;
-async function renderBlackFridaySection() {
-    const host=document.getElementById('black-friday-grid');
-    if (!host || cupissaBlackFridayLoading) return;
-    cupissaBlackFridayLoading=true;
-    host.textContent='Cargando ofertas Black Friday…';
+let cupissaPromocionesLoading = false;
+async function renderPromocionesSection() {
+    const host=document.getElementById('promociones-grid');
+    if (!host || cupissaPromocionesLoading) return;
+    cupissaPromocionesLoading=true;
+    host.textContent='Cargando ofertas Promociones…';
     try {
         const list=[]; let offset=0;
         while(true){
@@ -163,9 +163,9 @@ async function renderBlackFridaySection() {
             card.addEventListener('keydown',()=>{const i=rawProducts.findIndex(p=>String(p.id)===String(product.id));if(i<0){rawProducts.push(product);catalogLoadedProductIds.add(String(product.id));}else rawProducts[i]=product;},true);
             host.append(card);
         }
-        if(!list.length)host.textContent='No hay productos Black Friday disponibles por ahora.';
+        if(!list.length)host.textContent='No hay productos Promociones disponibles por ahora.';
     }catch(e){host.textContent='No fue posible cargar las ofertas. Vuelve a intentarlo.';}
-    finally{cupissaBlackFridayLoading=false;}
+    finally{cupissaPromocionesLoading=false;}
 }
 function renderProductsGrid() {
     const grid = document.getElementById('products-grid');

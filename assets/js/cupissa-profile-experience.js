@@ -393,7 +393,7 @@
         <small class="cupissa-mini-season">${esc(p.temporada||p.categoria||'Cupissa')}</small>
         <strong>${esc(p.nombre)}</strong>
         ${bestSellerIds.has(String(p.id))?`<small class="cupissa-mini-demo-tag">🔥 Más vendido</small>`:''}
-        <div class="cupissa-mini-footer"><span>${Number(p.black_friday_pct)>0?`<small>Descuento Black Friday</small><del class="cupissa-mini-old-price">${cop(p.precio_detal)}</del>`:'<small>Desde</small>'}${cop(Math.round(Number(p.precio_detal||0)*(1-(Number(p.black_friday_pct)||0)/100)))}</span><span class="cupissa-mini-cart" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span></div>
+        <div class="cupissa-mini-footer"><span>${Number(p.black_friday_pct)>0?`<small>Descuento promocional</small><del class="cupissa-mini-old-price">${cop(p.precio_detal)}</del>`:'<small>Desde</small>'}${cop(Math.round(Number(p.precio_detal||0)*(1-(Number(p.black_friday_pct)||0)/100)))}</span><span class="cupissa-mini-cart" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span></div>
       </div></a>`;
     ['cupissa-profile-product-grid','cupissa-profile-page-products','cupissa-profile-order-products'].forEach(id=>{
       const grid=$(id);if(!grid)return;

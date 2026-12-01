@@ -5,7 +5,7 @@
 
 /** Marca en rosado la sección activa de la navegación inferior móvil. */
 function setMobileNavSection(section) {
-    if (section === 'home' && document.body.dataset.catalogView === 'black-friday') section = 'black-friday';
+    if (section === 'home' && document.body.dataset.catalogView === 'promociones') section = 'promociones';
     document.body.dataset.appSection = section;
     document.querySelectorAll('#mobile-app-nav .mobile-nav-item[data-mobile-section]').forEach(button => {
         const isActive = button.dataset.mobileSection === section && !button.disabled;
@@ -158,18 +158,18 @@ function closePortalModal() {
 /** Inicio conserva la página viva y solo cierra paneles para volver al catálogo. */
 function cupissaSetCatalogView(section) {
     document.body.dataset.catalogView = section;
-    const bf=document.getElementById('black-friday-section');
-    if(bf) bf.setAttribute('aria-hidden', String(section!=='black-friday'));
+    const bf=document.getElementById('promociones-section');
+    if(bf) bf.setAttribute('aria-hidden', String(section!=='promociones'));
     document.querySelectorAll('[data-catalog-tab]').forEach(button=>{
         if(button.dataset.catalogTab===section) button.setAttribute('aria-current','page');
         else button.removeAttribute('aria-current');
     });
 }
-function goToBlackFriday() {
+function goToPromociones() {
     goToCatalogHome();
-    cupissaSetCatalogView('black-friday');
-    setMobileNavSection('black-friday');
-    renderBlackFridaySection();
+    cupissaSetCatalogView('promociones');
+    setMobileNavSection('promociones');
+    renderPromocionesSection();
     document.getElementById('catalog-main')?.scrollIntoView({behavior:'instant',block:'start'});
 }
 function goToCatalogHome() {
