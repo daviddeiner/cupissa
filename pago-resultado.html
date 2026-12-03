@@ -472,16 +472,6 @@
         pending.transaction?.id || '';
     }
 
-    if (!transactionId) {
-      setError(
-        'No encontramos la transacción',
-        'Wompi no devolvió un identificador de transacción. Conservamos la referencia para poder verificarla.'
-      );
-
-      $('retry-button').classList.remove('hidden');
-      return;
-    }
-
     checking = true;
 
     setLoading(
