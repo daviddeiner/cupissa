@@ -19,7 +19,7 @@
     }
 
     const { data, error } = await supabaseClient.functions.invoke(
-      EDGE_FUNCTION,
+      body.action === "confirm_credit_payment" ? "swift-endpoint" : EDGE_FUNCTION,
       { body }
     );
 
@@ -46,7 +46,7 @@
    * Pide al servidor la referencia, el monto y la firma; abre el widget de Wompi
    * y devuelve la transacción que reporta el widget.
    */
-  async function payWithWompi({ amount, paymentType, client }) {
+  async function payWithWompi({ amount, paymentType, client, onPrepared }) {
     if (!client?.id || !client?.password) {
       throw new Error('Tu cuenta está autenticada, pero el registro de crédito no tiene la credencial heredada que requiere actualmente la función segura de pagos. Contacta a CUPISSA para actualizar la vinculación.');
     }
@@ -69,6 +69,7 @@
       throw new Error('El servidor no devolvió los datos necesarios para abrir Wompi.');
     }
 
+    onPrepared?.(prepared);
     const transaction = await global.CUPISSA_WOMPI.openCheckout(prepared, client);
 
     // El widget responde en camelCase (amountInCents). Se agrega el alias
@@ -115,7 +116,7 @@
         clientId: String(pending.clientId),
         clientPassword,
         reference: String(pending.reference),
-        transactionId: String(pending.transactionId)
+        transactionId: String(pending.transactionId || "")
       });
 
       const status = String(last.status || '').toUpperCase();
