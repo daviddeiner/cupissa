@@ -579,6 +579,11 @@ async function processCreditWompiTransaction(db: any, transaction: any) {
   }
 
   if (transactionStatus !== "APPROVED") {
+    if (transactionStatus === "PENDING") {
+      const { error } = await db.from("pagos_credito").update({ wompi_transaction_id: transactionId })
+        .eq("reference", reference).eq("aplicado", false).is("wompi_transaction_id", null);
+      if (error) throw error;
+    }
     return { status: transactionStatus, processed: false, reference };
   }
 
@@ -1744,6 +1749,20 @@ async function finalizeScheduledOrder(
 // CONFIRMAR PAGO DESDE LA PÁGINA DE CHECKOUT
 // -----------------------------------------------------
 
+async function confirmCreditTrackedPayment(db: any, body: any) {
+  const legacy = await authenticateLegacyClient(db, String(body.clientId || ""), String(body.clientPassword || ""));
+  const reference = String(body.reference || "");
+  const { data: payment, error } = await db.from("pagos_credito")
+    .select("*").eq("reference", reference).eq("cliente_id", String(legacy.id)).maybeSingle();
+  if (error) throw error;
+  if (!payment) return json({ error: "Pago no encontrado." }, 404);
+  const id = String(body.transactionId || payment.wompi_transaction_id || "");
+  if (!id) return json({ status: "PENDING" });
+  const tx = await verifyWompiTransaction(id);
+  if (String(tx.reference) !== reference) return json({ error: "La referencia no coincide." }, 400);
+  return json(await processCreditWompiTransaction(db, tx));
+}
+
 async function confirmWebPayment(db: any, body: any) {
   const legacy = await authenticateLegacyClient(
     db,
@@ -1752,11 +1771,10 @@ async function confirmWebPayment(db: any, body: any) {
   );
 
   const reference = String(body.reference || "");
-  const transactionId = String(body.transactionId || "");
+  let transactionId = String(body.transactionId || "");
 
   if (
-    !reference.startsWith(`CUPWEB-${legacy.id}-`) ||
-    !transactionId
+    !reference.startsWith(`CUPWEB-${legacy.id}-`)
   ) {
     return json(
       {
@@ -1788,6 +1806,12 @@ async function confirmWebPayment(db: any, body: any) {
       404
     );
   }
+
+  if (!transactionId) {
+    const storedId = String(payment.wompi_transaction_id || "");
+    transactionId = String(payment.datos?.transaction_id || (storedId.startsWith("PENDING_") ? "" : storedId));
+  }
+  if (!transactionId) return json({ status: "PENDING" });
 
   const transaction = await verifyWompiTransaction(
     transactionId
@@ -1863,22 +1887,18 @@ async function confirmWebPayment(db: any, body: any) {
         ? payment.datos
         : {};
 
-    await db
-      .from("pagos_web")
-      .update({
-        estado: "ERROR",
-        datos: {
-          ...data,
-          transaction_status: String(transaction.status),
-          transaction_id: transactionId,
-        },
-      })
-      .eq("id", payment.id);
-
-    await db.rpc(
-      "cupissa_liberar_cupo_pedido",
-      { p_referencia: reference }
-    );
+    if (String(payment.wompi_transaction_id).startsWith("PENDING_") && payment.estado !== "APLICADO") {
+      const { data: failed, error: failureError } = await db.from("pagos_web").update({
+        estado: "ERROR", wompi_transaction_id: transactionId,
+        datos: { ...data, transaction_status: String(transaction.status), transaction_id: transactionId },
+      }).eq("id", payment.id).eq("estado", payment.estado)
+        .eq("wompi_transaction_id", payment.wompi_transaction_id).select("id");
+      if (failureError) throw failureError;
+      if (failed?.length) {
+        await db.rpc("cupissa_liberar_cupo_pedido", { p_referencia: reference });
+        if (data.referral_discount) await db.rpc("cupissa_referral_release", { p_referencia: reference });
+      }
+    }
 
     return json({
       status: String(transaction.status),
@@ -1918,6 +1938,10 @@ Deno.serve(async (req) => {
 
     if (body.action === "create_web_payment") {
       return await createWebPayment(db, body);
+    }
+
+    if (body.action === "confirm_credit_payment") {
+      return await confirmCreditTrackedPayment(db, body);
     }
 
     if (body.action === "confirm_web_payment") {
@@ -2101,6 +2125,19 @@ Deno.serve(async (req) => {
         status: transactionStatus,
         processed: true,
       });
+    }
+
+    if (transactionStatus === "PENDING" && reference.startsWith("CUPWEB-")) {
+      const { data: pending, error } = await db.from("pagos_web").select("*").eq("referencia", reference).maybeSingle();
+      if (error) throw error;
+      if (pending && String(pending.wompi_transaction_id).startsWith("PENDING_") &&
+          pending.datos?.tipo === "PEDIDO_AGENDADO" && transaction.currency === "COP" &&
+          Number(transaction.amount_in_cents) === Number(pending.datos.amount_to_pay_cents)) {
+        const { error: updateError } = await db.from("pagos_web")
+          .update({ datos: { ...pending.datos, transaction_id: String(transaction.id), transaction_status: "PENDING" } })
+          .eq("id", pending.id).eq("estado", pending.estado).eq("wompi_transaction_id", pending.wompi_transaction_id);
+        if (updateError) throw updateError;
+      }
     }
 
     if (transactionStatus !== "APPROVED") {
