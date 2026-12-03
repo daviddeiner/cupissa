@@ -35,7 +35,7 @@
     <script src="https://checkout.wompi.co/widget.js"></script>
     
 
-    <link rel="stylesheet" href="/portal-pagos/assets/css/portal.css">
+    <link rel="stylesheet" href="/portal-pagos/assets/css/portal.css?v=20261203-wompi3">
 <script>
 (function(){
   var path=window.location.pathname;
@@ -47,7 +47,7 @@
 </script>
 <link rel="stylesheet" href="/catalogo/assets/css/cupissa-resilient.css?v=20261201-promos1">
 <script defer src="/shared/js/cupissa-network-resilience.js?v=20261201-promos1"></script>
-<script defer src="/shared/js/payment-tracker.js?v=20261203-wompi2"></script>
+<script defer src="/shared/js/payment-tracker.js?v=20261203-wompi3"></script>
 </head>
 <body class="h-full flex flex-col bg-slate-50 text-slate-800 font-sans relative">
 
@@ -247,6 +247,9 @@
         </div>
 
     </main>
+  <div id="payment-processing" class="checkout-processing hidden" role="status" aria-live="polite">
+    <div class="processing-card"><div class="processing-spinner"></div><div class="processing-symbol" hidden></div><h2 class="font-black text-slate-900 mt-4">Verificando tu pago</h2><p class="text-xs text-slate-500 mt-2">Estamos verificando la confirmación de tu pago. No cierres esta página.</p><div class="processing-actions" hidden><button type="button" data-payment-retry>Consultar nuevamente</button><button type="button" data-payment-release>Volver</button></div></div>
+  </div>
 
     
     <!-- Configuración de conexión y estado del portal -->
@@ -256,8 +259,8 @@
 
     <!-- Servicio Wompi modular: respetar el orden de dependencias -->
     <script src="/portal-pagos/services/wompi/02-date-and-late-fees.js"></script>
-    <script src="/portal-pagos/services/wompi/04-checkout.js?v=20261203-wompi2"></script>
-    <script src="/portal-pagos/services/wompi/03-payment-service.js?v=20261203-wompi2"></script>
+    <script src="/portal-pagos/services/wompi/04-checkout.js?v=20261203-wompi3"></script>
+    <script src="/portal-pagos/services/wompi/03-payment-service.js?v=20261203-wompi3"></script>
 
     <!-- Funcionalidades del portal -->
     <script src="/portal-pagos/assets/js/03-notifications.js"></script>
@@ -265,7 +268,7 @@
     <script src="/portal-pagos/assets/js/05-authentication.js?v=20261201-promos1"></script>
     <script src="/portal-pagos/assets/js/06-client-dashboard.js?v=20261201-promos1"></script>
     <script src="/portal-pagos/assets/js/07-payment-options.js"></script>
-    <script src="/portal-pagos/assets/js/08-payment-gateway.js?v=20261203-wompi2"></script>
+    <script src="/portal-pagos/assets/js/08-payment-gateway.js?v=20261203-wompi3"></script>
     <script src="/portal-pagos/assets/js/09-formatters.js"></script>
     <script src="/shared/js/security-console-notice.js?v=20261201-promos1"></script>
 
