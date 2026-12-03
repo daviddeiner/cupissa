@@ -2247,8 +2247,7 @@
         }
       });
 
-      setProcessing(false);
-
+      // Mantener el modal original abierto por debajo del widget oficial de Wompi.
       // El Widget oficial se abre una sola vez.
       checkoutWidget.open(function (result) {
         const transaction = result?.transaction;
@@ -2266,8 +2265,8 @@
         error
       );
 
-      setProcessing(false);
-      webTracker?.closed();
+      if (webTracker && !webTracker.terminal) webTracker.closed();
+      else setProcessing(false);
 
       showAlert(
         error?.message ||
