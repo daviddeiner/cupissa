@@ -264,70 +264,44 @@
      ============================================================ */
 
   async function ensureProfile(client) {
-    // Priorizar el perfil que devuelve la RPC segura; evita depender de una lectura
-    // directa de clientes_web cuando RLS restringe el SELECT del navegador.
+    // La sesión Auth es la identidad permanente; no reasociar perfiles por teléfono.
+    const authUser = await AUTH().getCurrentUser();
+    if (!authUser?.id) throw new Error('Inicia sesión para continuar.');
+    const email = cleanEmail(authUser.email);
+    const belongsToAccount = profile => profile && (
+      String(profile.auth_user_id || '') === String(authUser.id) ||
+      (!profile.auth_user_id && email && cleanEmail(profile.correo) === email &&
+        String(profile.cliente_id || '') === String(client.id))
+    );
     try {
       const linked = await AUTH().getLinkedAccount();
-      if (linked?.profile && String(linked.profile.cliente_id || '') === String(client.id)) {
-        return linked.profile;
-      }
+      if (belongsToAccount(linked?.profile)) return linked.profile;
     } catch (error) {
       console.warn('[CUPISSA PERFIL] No se pudo recuperar el perfil mediante la vinculación segura:', error);
     }
-
-    const { data, error } = await clientDb
-      .from('clientes_web')
-      .select('*')
-      .eq('cliente_id', String(client.id))
-      .maybeSingle();
-
+    const byAuth = await clientDb.from('clientes_web').select('*')
+      .eq('auth_user_id', authUser.id).maybeSingle();
+    if (byAuth.error) throw byAuth.error;
+    if (byAuth.data) return byAuth.data;
+    const { data, error } = await clientDb.from('clientes_web').select('*')
+      .eq('cliente_id', String(client.id)).maybeSingle();
     if (error) throw error;
-    if (data) return data;
-
-    const byPhone = await clientDb
-      .from('clientes_web')
-      .select('*')
-      .eq('telefono', client.telefono || '')
-      .maybeSingle();
-
-    if (byPhone.error) throw byPhone.error;
-
-    if (byPhone.data) {
-      const linked = await clientDb
-        .from('clientes_web')
-        .update({
-          cliente_id: String(client.id),
-          correo: client.correo || byPhone.data.correo || ''
-        })
-        .eq('id', byPhone.data.id)
-        .select('*')
-        .single();
-
-      if (linked.error) throw linked.error;
-      return linked.data;
+    if (data) {
+      if (!belongsToAccount(data)) throw new Error('El perfil no corresponde a tu cuenta. Contacta a CUPISSA.');
+      return data;
     }
-
+    if (!email) throw new Error('Tu cuenta necesita un correo registrado.');
     const parsed = splitName(client.nombre || '');
-
-    const newProfile = {
+    const inserted = await clientDb.from('clientes_web').insert([{
+      auth_user_id: authUser.id,
       cliente_id: String(client.id),
       nombres: parsed.nombres,
       apellidos: parsed.apellidos,
       telefono: client.telefono || '',
-      correo: client.correo || '',
-      direccion: '',
-      barrio: '',
-      ciudad: ''
-    };
-
-    const inserted = await clientDb
-      .from('clientes_web')
-      .insert([newProfile])
-      .select('*')
-      .single();
-
+      correo: email,
+      direccion: '', barrio: '', ciudad: ''
+    }]).select('*').single();
     if (inserted.error) throw inserted.error;
-
     return inserted.data;
   }
 
@@ -1421,10 +1395,7 @@
 
   /* ============================================================
      CARGA DE PEDIDOS
-     Conserva las tres vías de búsqueda:
-     - cliente_web_id
-     - cliente_id
-     - teléfono
+     Propiedad permanente mediante la cuenta autenticada.
      ============================================================ */
 
   async function loadOrders() {
@@ -1438,69 +1409,36 @@
       </div>
     `;
 
-    const queries = [];
-
-    if (currentProfile.id) {
-      queries.push(
-        clientDb
-          .from('pedidos_web')
-          .select('*')
-          .eq('cliente_web_id', String(currentProfile.id))
+    // Supabase resuelve el propietario a partir de la sesión autenticada.
+    // No usar teléfono, dirección, correo editable ni IDs aportados por el navegador.
+    const rows = [];
+    const pageSize = 200;
+    let error = null;
+    try {
+      for (let offset = 0; ; offset += pageSize) {
+        const result = await clientDb.rpc('cupissa_mis_pedidos_permanentes')
           .order('created_at', { ascending: false })
-      );
+          .order('id', { ascending: false })
+          .range(offset, offset + pageSize - 1);
+        if (result.error) throw result.error;
+        const page = result.data || [];
+        rows.push(...page);
+        if (page.length < pageSize) break;
+      }
+    } catch (err) {
+      error = err;
     }
-
-    if (currentClient.id) {
-      queries.push(
-        clientDb
-          .from('pedidos_web')
-          .select('*')
-          .eq('cliente_id', String(currentClient.id))
-          .order('created_at', { ascending: false })
-      );
-    }
-
-    const phone = cleanPhone(
-      currentProfile.telefono || currentClient.telefono
-    );
-
-    if (phone) {
-      queries.push(
-        clientDb
-          .from('pedidos_web')
-          .select('*')
-          .eq('telefono', phone)
-          .order('created_at', { ascending: false })
-      );
-    }
-
-    if (!queries.length) {
-      container.innerHTML =
-        '<div class="bg-white p-5 rounded-2xl text-sm text-slate-500">No encontramos pedidos.</div>';
-      return;
-    }
-
-    const results = await Promise.all(queries);
-
-    const errors = results
-      .filter(result => result.error)
-      .map(result => result.error);
-
-    const successfulResults = results.filter(
-      result => !result.error
-    );
-
-    if (!successfulResults.length) {
-      console.error('[CUPISSA PEDIDOS]', errors);
-
+    if (error) {
+      console.error('[CUPISSA PEDIDOS]', error);
       container.innerHTML = `
         <div class="bg-white p-5 rounded-2xl text-sm text-rose-600">
           No fue posible cargar tus pedidos. Inténtalo más tarde.
         </div>
       `;
-
       return;
     }
+    const errors = [];
+    const successfulResults = [{ data: rows }];
 
     const ordersById = new Map();
 
