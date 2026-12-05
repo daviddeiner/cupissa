@@ -19,10 +19,12 @@
         actions.hidden=true;retry.hidden=false;retry.disabled=false;release.hidden=false;release.textContent='Volver';
       };
       resetView();
+      modal.classList.add('cupissa-payment-page');
       modal.classList.remove('hidden');
+      window.scrollTo(0,0);
       let stopped=false,busy=false,timer,terminal=false,closed=false,allowReturnTimer;
       const cleanup=()=>{clearTimeout(timer);clearTimeout(allowReturnTimer);document.removeEventListener('visibilitychange',wake);window.removeEventListener('pageshow',wake);window.removeEventListener('focus',wake);};
-      const stop=()=>{stopped=true;cleanup();modal.classList.add('hidden');resetView();if(active===handle)active=null;};
+      const stop=()=>{stopped=true;cleanup();modal.classList.add('hidden');modal.classList.remove('cupissa-payment-page');resetView();if(active===handle)active=null;};
       async function poll(){
         if(stopped||terminal||busy)return;
         clearTimeout(timer);busy=true;retry.disabled=true;
@@ -43,7 +45,7 @@
             msg.textContent=closed?'Tu pago aún no ha sido confirmado. Si hubo débito, no pagues nuevamente.':'Estamos verificando la confirmación de tu pago. No cierres esta página.';
           }
         }catch(e){if(!stopped)msg.textContent='No pudimos confirmar tu pago todavía. Seguiremos verificando automáticamente.';}
-        finally{busy=false;retry.disabled=false;if(!stopped&&!terminal)timer=setTimeout(poll,document.hidden?8000:2500);}
+        finally{busy=false;retry.disabled=false;if(!stopped&&!terminal)timer=setTimeout(poll,2500);}
       }
       function wake(){if(!document.hidden)poll();}
       const handle={reference,stop,poll,closed(){closed=true;if(!terminal){actions.hidden=false;poll();}},get terminal(){return terminal;}};

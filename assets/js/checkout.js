@@ -1796,7 +1796,7 @@
   async function continueFromForm() {
     if (!(await verifyRentalStock())) return;
     if (!validateForm()) return;
-    if (!(await saveDefaultAddressIfNeeded())) return;
+    // El contacto se sincroniza en Supabase al registrar el pedido confirmado.
 
     selectedPaymentMode = '';
 

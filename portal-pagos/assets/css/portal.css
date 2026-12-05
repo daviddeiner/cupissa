@@ -52,3 +52,9 @@
 #payment-processing .processing-actions button{padding:9px 14px;border-radius:10px;font-size:12px;font-weight:700;background:#fff;border:1px solid #f1d7e7;color:#be185d}
 #payment-processing .processing-actions button[data-payment-release]{background:#db2777;color:#fff;border-color:#db2777}
 #payment-processing .processing-actions button:disabled{opacity:.55}
+
+/* Pantalla de pago integrada, no modal ni barra flotante. */
+#payment-processing{position:relative!important;inset:auto!important;z-index:auto!important;min-height:100dvh;width:100%;box-sizing:border-box;background:#fff!important;backdrop-filter:none!important;display:flex;align-items:center;justify-content:center;padding:24px;}
+#payment-processing .processing-card{box-shadow:none!important;border:0!important;border-radius:0!important;background:transparent!important;max-width:460px;width:100%;text-align:center;}
+
+body:has(> #payment-processing:not(.hidden)) > :is(header,main,footer,nav){display:none!important;}

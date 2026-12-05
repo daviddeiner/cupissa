@@ -1,0 +1,25 @@
+CUPISSA - VINCULACION PERMANENTE DE PEDIDOS (04/12/2026)
+
+ORDEN DE INSTALACION
+1. En Supabase > SQL Editor, ejecutar completo 01_VINCULO_PERMANENTE_PEDIDOS.sql.
+   La migracion es repetible, crea una tabla de propiedad separada y no cambia datos, estados ni importes de los pedidos.
+   Revisar la ultima tabla de resultados: pedidos_por_revisar (sin identificadores fiables) y pendientes_de_cuenta_verificada (sin usuario Auth vinculado). No asignar pedidos por telefono.
+2. Desplegar la Edge Function swift-endpoint usando exclusivamente la version incluida en el ZIP web (tambien incluida, identica, en el ZIP app). No sustituir otras funciones ni tocar llaves/secrets de Wompi. Esta version conserva el flujo existente de pagos y cambia la seleccion de perfil por correo de cuenta autenticada en lugar del telefono.
+3. En la web, reemplazar assets/js/perfil.js y perfil/index.html por los del ZIP WEB_MODIFICADOS. El directorio supabase contiene SQL y fuente de Edge Function, no necesita publicarse en el hosting.
+4. En la app, publicar el contenido del ZIP APP_COMPLETA en el mismo repositorio/hosting de app.cupissa.com. Se omitio .git (historial local), no los archivos de la aplicacion. No se genero AAB.
+5. Admin y asesores: no hay que reemplazar archivos. El trigger de Supabase cubre los pedidos que ambos crean en pedidos_web. No volver a desplegar una copia anterior de swift-endpoint desde esos repositorios.
+
+COMPROBACION RECOMENDADA ANTES DE PRODUCCION
+- Iniciar sesion con cuenta A y verificar pedidos previos y estados.
+- Editar telefono/direccion del perfil, luego contacto/direccion/estado del pedido en admin. Recargar el perfil: mismo ID de pedido y datos actualizados.
+- Crear un pedido desde admin, asesores, contraentrega y Wompi (tras confirmacion real). Comprobar que todos aparecen en A.
+- Iniciar sesion en cuenta B; no debe ver los pedidos de A, ni cancelarlos mediante la RPC.
+- Cambiar correo de acceso conservando el mismo usuario Auth y verificar que no se pierde el historial.
+- Probar cancelacion de pedido agendado y rechazo de cancelacion de pedido en fabricacion.
+- Si pedidos_por_revisar es mayor que 0, revisar esos pedidos manualmente; no asumir que un telefono coincidente prueba propiedad.
+  Consulta en SQL Editor:
+  SELECT p.id,p.codigo,p.created_at FROM public.pedidos_web p LEFT JOIN public.cupissa_pedido_propietario m ON m.pedido_id=p.id WHERE m.pedido_id IS NULL;
+  Si codigo no existe en el esquema real, quitar p.codigo de la consulta.
+
+LIMITES DE VERIFICACION
+Se verifico sintaxis JavaScript y parseo TypeScript, no se ejecuto la migracion ni se probaron pagos en la base de datos real. Hacer copia de seguridad antes de instalar. El correo de contacto no es una identidad de acceso; una cuenta Auth nueva (otro UUID) no recibe automaticamente pedidos ya vinculados a un UUID distinto. Borrar deliberadamente un pedido desde admin sigue borrandolo: esta correccion protege contra ediciones, no contra eliminaciones.

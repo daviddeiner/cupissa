@@ -1116,23 +1116,22 @@ async function createWebPayment(db: any, body: any) {
 
   profile = byLegacyId;
 
+  // El correo de la cuenta legado autenticada, nunca el teléfono o el correo de entrega.
+  const accountEmail = String(legacy.correo || "").trim().toLowerCase();
   if (!profile) {
-    const { data: byPhone, error: phoneError } = await db
-      .from("clientes_web")
-      .select("*")
-      .eq(
-        "telefono",
-        String(legacy.telefono || customer.telefono)
-      )
-      .maybeSingle();
-
-    if (phoneError) {
-      throw new Error(
-        "No fue posible localizar tu perfil de cliente."
-      );
+    if (!accountEmail) throw new Error("Tu cuenta necesita un correo registrado para vincular el pedido.");
+    const emailPattern = accountEmail.replace(/[\\%_]/g, "\\$&");
+    const { data: byEmail, error: emailError } = await db
+      .from("clientes_web").select("*")
+      .ilike("correo", emailPattern).maybeSingle();
+    if (emailError) throw new Error("No fue posible identificar un perfil único para tu correo.");
+    if (byEmail && String(byEmail.correo || "").trim().toLowerCase() !== accountEmail) {
+      throw new Error("El correo no coincide con el perfil de tu cuenta.");
     }
-
-    profile = byPhone;
+    if (byEmail?.cliente_id && String(byEmail.cliente_id) !== String(legacy.id)) {
+      throw new Error("El correo ya está vinculado a otra cuenta. Contacta a CUPISSA.");
+    }
+    profile = byEmail;
   }
 
   if (
@@ -1158,6 +1157,7 @@ async function createWebPayment(db: any, body: any) {
   }
 
   if (!profile) {
+    if (!accountEmail) throw new Error("Tu cuenta necesita un correo registrado para vincular el pedido.");
     const { data: created, error: createError } = await db
       .from("clientes_web")
       .insert([
@@ -1166,7 +1166,7 @@ async function createWebPayment(db: any, body: any) {
           nombres: String(customer.nombres),
           apellidos: String(customer.apellidos),
           telefono: String(customer.telefono),
-          correo: String(customer.correo),
+          correo: accountEmail,
           direccion: String(customer.direccion),
           barrio: String(customer.barrio),
           ciudad: String(customer.ciudad),
