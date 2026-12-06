@@ -1,2 +1,0 @@
-Ejecutar supabase/MIGRACION_PROMOCIONES.sql una sola vez en el SQL Editor de Supabase antes de publicar.
-Se conserva la columna interna black_friday_pct para mantener los descuentos y la compatibilidad de las Edge Functions. No se necesita cambiar el esquema de descuentos.

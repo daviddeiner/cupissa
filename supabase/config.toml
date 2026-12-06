@@ -1,5 +1,0 @@
-[functions.swift-endpoint]
-verify_jwt = false
-
-[functions.credit-payments]
-verify_jwt = false

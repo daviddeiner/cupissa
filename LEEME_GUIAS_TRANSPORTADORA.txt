@@ -1,6 +1,0 @@
-CUPISSA - CORRECCION GUIAS V4
-1. Ejecutar supabase/CUPISSA_GUIAS_CLIENTE.sql en el SQL Editor de Supabase.
-2. Desplegar supabase/functions/cupissa-domicilios/index.ts reemplazando la función existente.
-3. Publicar los archivos de la app. La web debe actualizarse también con su ZIP.
-4. Cerrar y volver a abrir el perfil. Los pedidos con guía propia registrada y foto existente muestran Ver foto de guía.
-El SQL devuelve información de diagnóstico del pedido CUP0171 sin modificar sus datos.
