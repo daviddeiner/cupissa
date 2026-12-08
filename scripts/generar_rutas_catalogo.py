@@ -7,7 +7,7 @@ import unicodedata
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-RESERVED = set('catalogo producto perfil checkout portal-pagos credito-cupissa terminos-credito politicas-anticipos tratamiento-datos terminos-y-condiciones politica-de-datos-personales politica-de-compras-y-garantias politica-y-condiciones-de-alquileres pago-resultado offline assets shared scripts temporada mundo promociones'.split())
+RESERVED = set('catalogo producto perfil checkout portal-pagos credito-cupissa terminos-credito politicas-anticipos tratamiento-datos terminos-y-condiciones politica-de-datos-personales politica-de-compras-y-garantias politica-y-condiciones-de-alquileres pago-resultado offline assets shared scripts temporada mundo promociones categoria subcategoria'.split())
 MARKER = '<!-- CUPISSA_RUTA_GENERADA -->'
 DOMAIN = 'https://cupissa.com'
 
@@ -21,27 +21,41 @@ def values(product, plural, singular):
         raw = [product.get(singular)]
     return {slug(v): str(v).strip() for v in raw if slug(v) and slug(v) not in ('todos', 'todas')}
 
+def build_route(w, c, sub, t):
+    parts = []
+    if w:
+        if w in RESERVED:
+            parts.append('mundo')
+        parts.append(w)
+        if c:
+            if c in ('categoria', 'subcategoria', 'temporada'):
+                parts.extend(('categoria', c))
+                if sub: parts.extend(('subcategoria', sub))
+            else:
+                parts.append(c)
+                if sub: parts.append(sub)
+        elif sub: parts.extend(('subcategoria', sub))
+    elif c:
+        parts.extend(('categoria', c))
+        if sub: parts.extend(('subcategoria', sub))
+    elif sub:
+        parts.extend(('subcategoria', sub))
+    if t: parts.extend(('temporada', t))
+    return '/' + '/'.join(parts)
+
 def routes_from_products(products):
+    from itertools import product
     routes = {'/promociones': ['Promociones']}
     for p in products:
-        worlds = values(p, 'mundos', 'mundo')
-        cats = values(p, 'categorias', 'categoria')
-        subs = values(p, 'subcategorias', 'subcategoria')
-        seasons = values(p, 'temporadas', 'temporada')
-        hierarchies = {}
-        for w, wn in worlds.items():
-            base = ('/mundo/' if w in RESERVED else '/') + w
-            hierarchies[base] = [wn]
-            for c, cn in cats.items():
-                hierarchies[base+'/'+c] = [wn, cn]
-                if c != 'temporada':
-                    for sub, sn in subs.items():
-                        hierarchies[base+'/'+c+'/'+sub] = [wn, cn, sn]
-        routes.update(hierarchies)
-        for t, tn in seasons.items():
-            routes['/temporada/'+t] = [tn]
-            for path, labels in hierarchies.items():
-                routes[path+'/temporada/'+t] = labels+[tn]
+        dimensions = [values(p, plural, singular) for plural, singular in (
+            ('mundos','mundo'), ('categorias','categoria'),
+            ('subcategorias','subcategoria'), ('temporadas','temporada'))]
+        # Todas las combinaciones no vacías que existen en al menos un producto.
+        # Cada dimensión puede omitirse de forma independiente.
+        for combination in product(*[[('', '')]+list(d.items()) for d in dimensions]):
+            slugs, labels = zip(*combination)
+            if any(slugs):
+                routes[build_route(*slugs)] = [label for label in labels if label]
     return routes
 
 def generate_routes(root, products):
@@ -60,6 +74,11 @@ def generate_routes(root, products):
         content = template.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n'+MARKER, 1)
         content = re.sub(r'<title>.*?</title>', lambda _: '<title>'+title+'</title>', content, count=1)
         content = re.sub(r'<link rel="canonical" href="[^"]+"', lambda _: '<link rel="canonical" href="'+url+'"', content, count=1)
+        description = html.escape('Explora ' + ' · '.join(labels) + ' en CUPISSA. Productos personalizados y envíos a toda Colombia.', quote=True)
+        for tag, value in [('og:title', title), ('og:description', description), ('og:url', url), ('twitter:title', title), ('twitter:description', description)]:
+            pattern = r'(<meta (?:property|name)="' + re.escape(tag) + r'" content=")[^"]*(")'
+            content = re.sub(pattern, lambda m: m.group(1) + value + m.group(2), content, count=1)
+        content = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + description + m.group(2), content, count=1)
         page.parent.mkdir(parents=True, exist_ok=True)
         if not page.exists() or page.read_text(encoding='utf-8') != content:
             page.write_text(content, encoding='utf-8')

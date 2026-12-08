@@ -42,4 +42,4 @@ RewriteRule ^perfil\.html$ /perfil/ [R=301,END,NC]
 # Rutas dinámicas del catálogo sin afectar otros módulos.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(?!(?:producto|perfil|checkout|portal-pagos|credito-cupissa|offline|assets|shared|scripts|terminos-credito|politicas-anticipos|tratamiento-datos|terminos-y-condiciones|politica-de-datos-personales|politica-de-compras-y-garantias|politica-y-condiciones-de-alquileres)(?:/|$))[a-z0-9-]+(?:/[a-z0-9-]+){0,5}/?$ catalogo/index.html [END]
+RewriteRule ^(?!(?:producto|perfil|checkout|portal-pagos|credito-cupissa|offline|assets|shared|scripts|terminos-credito|politicas-anticipos|tratamiento-datos|terminos-y-condiciones|politica-de-datos-personales|politica-de-compras-y-garantias|politica-y-condiciones-de-alquileres)(?:/|$))[a-z0-9-]+(?:/[a-z0-9-]+){0,8}/?$ catalogo/index.html [END]

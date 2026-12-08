@@ -1,6 +1,6 @@
 /**
  * CUPISSA | Catálogo / filtros encadenados y buscador inteligente
- * Mundos permanecen visibles. La selección avanza: Temporada > Categoría > Subcategoría.
+ * Filtros independientes y combinables.
  */
 
 function cupissaFilterValues(product, plural, singular) {
@@ -64,28 +64,21 @@ function renderFilters() {
             cupissaBuildFilterButton(container, world, `btn-mundo-${index}-${world}`, activeMundo === world, () => filterByMundo(world), baseWorld, activeWorld));
     });
 
-    const worldProducts = activeMundo === 'TODOS' ? filterProducts : filterProducts.filter(product =>
-        window.cupissaFilterRouteMatches(cupissaFilterValues(product, 'mundos', 'mundo'), activeMundo));
-
-    // Categorías inmediatamente debajo del mundo seleccionado.
+    // Filtros independientes: se muestran todas las clasificaciones, con o sin mundo.
     const categories = new Set();
-    worldProducts.forEach(product => cupissaFilterValues(product, 'categorias', 'categoria').forEach(value => categories.add(value)));
-    if (categorySection) categorySection.hidden = activeMundo === 'TODOS' || categories.size === 0;
+    filterProducts.forEach(product => cupissaFilterValues(product, 'categorias', 'categoria').forEach(value => categories.add(value)));
+    if (categorySection) categorySection.hidden = false;
     const categoryTitle = document.getElementById('category-filter-title');
-    if (categoryTitle) categoryTitle.textContent = activeMundo === 'TODOS' ? 'Categorías disponibles' : `Categorías de ${activeMundo}`;
+    if (categoryTitle) categoryTitle.textContent = 'Categorías disponibles';
     categoryContainer.innerHTML = '';
     cupissaBuildFilterButton(categoryContainer, 'Todas las categorías', 'btn-cat-todas', activeCategoria === 'TODAS', () => filterByCategoria('TODAS'), base, active);
     [...categories].sort((a,b) => a.localeCompare(b,'es')).forEach(category =>
         cupissaBuildFilterButton(categoryContainer, category, `btn-cat-${category}`, activeCategoria === category, () => filterByCategoria(category), base, active));
-
-    // Subcategorías debajo de la categoría específica elegida.
-    const selectedCategoryProducts = activeCategoria === 'TODAS' ? [] : worldProducts.filter(product =>
-        window.cupissaFilterRouteMatches(cupissaFilterValues(product, 'categorias', 'categoria'), activeCategoria));
     const subcategories = new Set();
-    selectedCategoryProducts.forEach(product => cupissaFilterValues(product, 'subcategorias', 'subcategoria').forEach(value => subcategories.add(value)));
-    if (subcategorySection) subcategorySection.hidden = activeCategoria === 'TODAS' || subcategories.size === 0;
+    filterProducts.forEach(product => cupissaFilterValues(product, 'subcategorias', 'subcategoria').forEach(value => subcategories.add(value)));
+    if (subcategorySection) subcategorySection.hidden = false;
     const subcategoryTitle = document.getElementById('subcategory-filter-title');
-    if (subcategoryTitle) subcategoryTitle.textContent = `Subcategorías de ${activeCategoria}`;
+    if (subcategoryTitle) subcategoryTitle.textContent = 'Subcategorías disponibles';
     subcategoryContainer.innerHTML = '';
     cupissaBuildFilterButton(subcategoryContainer, 'Todas las subcategorías', 'btn-subcat-todas', activeSubcategoria === 'TODAS', () => filterBySubcategoria('TODAS'), base, active);
     [...subcategories].sort((a,b) => a.localeCompare(b,'es')).forEach(subcategory =>
@@ -113,8 +106,6 @@ function cupissaScrollCatalogToTop() {
 
 function filterByMundo(mundo) {
     activeMundo = mundo;
-    activeCategoria = 'TODAS';
-    activeSubcategoria = 'TODAS';
     cupissaSetCatalogView('home');
     setMobileNavSection('home');
     window.cupissaFilterRouteCommit();
@@ -139,7 +130,6 @@ function filterByTemporada(temp) {
 
 function filterByCategoria(cat) {
     activeCategoria = cat;
-    activeSubcategoria = 'TODAS';
     cupissaSetCatalogView('home');
     setMobileNavSection('home');
     window.cupissaFilterRouteCommit();

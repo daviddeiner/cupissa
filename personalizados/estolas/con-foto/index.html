@@ -27,14 +27,8 @@
     <!-- Supabase JS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <meta name="description" content="Cupissa: productos, detalles y prendas personalizadas para toda Colombia. Descubre nuestro catálogo y compra a tu gusto.">
+    <meta name="description" content="Explora Personalizados · Estolas · Con foto en CUPISSA. Productos personalizados y envíos a toda Colombia.">
     <meta name="robots" content="index,follow,max-image-preview:large">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Cupissa">
-    <meta property="og:title" content="Cupissa">
-    <meta property="og:description" content="Productos y detalles personalizados. Envíos a toda Colombia.">
-    <meta property="og:url" content="https://cupissa.com/catalogo/">
-    <meta property="og:image" content="https://cupissa.com/catalogo/assets/images/logo.png">
     <!-- Datos estructurados del catálogo; las fichas de cada producto tienen sus metadatos individuales. -->
     <script id="seo-schema-script" type="application/ld+json"></script>
 
@@ -54,6 +48,24 @@
 
 <link rel="stylesheet" href="/catalogo/assets/css/cupissa-resilient.css?v=20261201-promos1">
 <script defer src="/shared/js/cupissa-network-resilience.js?v=20261201-promos1"></script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cupissa">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:title" content="Personalizados · Estolas · Con foto | Cupissa">
+    <meta property="og:description" content="Explora Personalizados · Estolas · Con foto en CUPISSA. Productos personalizados y envíos a toda Colombia.">
+    <meta property="og:url" content="https://cupissa.com/personalizados/estolas/con-foto">
+    <meta property="og:image" content="https://cupissa.com/catalogo/assets/images/cupissa-vista-previa.jpg">
+    <meta property="og:image:secure_url" content="https://cupissa.com/catalogo/assets/images/cupissa-vista-previa.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo oficial de CUPISSA en fondo rosa suave">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Personalizados · Estolas · Con foto | Cupissa">
+    <meta name="twitter:description" content="Explora Personalizados · Estolas · Con foto en CUPISSA. Productos personalizados y envíos a toda Colombia.">
+    <meta name="twitter:image" content="https://cupissa.com/catalogo/assets/images/cupissa-vista-previa.jpg">
+    <meta name="twitter:image:alt" content="Logo oficial de CUPISSA">
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans">
 
@@ -135,11 +147,11 @@
                         <span class="filter-group-title">Mundos</span>
                         <div id="mobile-mundos-container" class="filter-options-list"></div>
                     </section>
-                    <section id="category-filter-section" class="filter-group dependent-filter-group" hidden>
+                    <section id="category-filter-section" class="filter-group dependent-filter-group">
                         <span class="filter-group-title" id="category-filter-title">Categorías disponibles</span>
                         <div class="filter-options-list"><div id="categorias-container"></div></div>
                     </section>
-                    <section id="subcategory-filter-section" class="filter-group dependent-filter-group" hidden>
+                    <section id="subcategory-filter-section" class="filter-group dependent-filter-group">
                         <span class="filter-group-title" id="subcategory-filter-title">Subcategorías disponibles</span>
                         <div class="filter-options-list"><div id="subcategorias-container"></div></div>
                     </section>
@@ -501,13 +513,13 @@
 
     <!-- Lógica modular del catálogo. Se conserva el orden de carga para mantener las dependencias globales. -->
     <script src="/shared/js/supabase-config.js?v=20261201-promos1"></script>
-    <script src="/catalogo/assets/js/00-catalog-routes.js?v=20261208-rutas"></script>
+    <script src="/catalogo/assets/js/00-catalog-routes.js?v=20261208-filtros-libres"></script>
     <script src="/shared/js/cupissa-back-navigation.js?v=20261208-rutas"></script>
     <script src="/catalogo/assets/js/00-config-state.js?v=20261201-promos1"></script>
     <script defer src="/catalogo/assets/js/cupissa-views-tracker.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/01-initialization.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/02-product-data.js?v=20261208-rutas"></script>
-    <script src="/catalogo/assets/js/03-filters-search.js?v=20261208-rutas"></script>
+    <script src="/catalogo/assets/js/03-filters-search.js?v=20261208-filtros-libres"></script>
     <script src="/catalogo/assets/js/04-product-grid.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/05-product-modal.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/06-cart-favorites-state.js?v=20261201-promos1"></script>
@@ -525,6 +537,6 @@
 <script src="/catalogo/assets/js/ficha-producto-movil.js?v=20261201-promos1"></script>
 <script src="/catalogo/assets/js/cupissa-catalog-experience.js?v=20261201-promos1"></script>
 
-<script src="/catalogo/assets/js/03-catalog-route-state.js?v=20261208-rutas"></script>
+<script src="/catalogo/assets/js/03-catalog-route-state.js?v=20261208-filtros-libres"></script>
 </body>
 </html>

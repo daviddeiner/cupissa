@@ -14,9 +14,8 @@
  function restoreValues(){
   const rows=[...taxonomy,...rawProducts];
   activeMundo=resolve('mundo',route.mundo,rows);
-  const wr=rows.filter(p=>match(p,'mundo',route.mundo));
-  activeCategoria=resolve('categoria',route.categoria,wr);
-  activeSubcategoria=resolve('subcategoria',route.subcategoria,wr.filter(p=>match(p,'categoria',route.categoria)));
+  activeCategoria=resolve('categoria',route.categoria,rows);
+  activeSubcategoria=resolve('subcategoria',route.subcategoria,rows);
   activeTemporada=resolve('temporada',route.temporada,rows);
  }
  function updateMeta(){
@@ -48,7 +47,7 @@
  window.cupissaFilterRouteCommit=commit;
  window.cupissaFilterHref=(kind,label)=>{
   const s=read(),v=kind==='mundo'?label==='TODOS'?'':label:label==='TODAS'?'':label;
-  s[kind]=v;if(kind==='mundo'){s.categoria='';s.subcategoria='';}if(kind==='categoria')s.subcategoria='';s.view='home';return R.build(s);
+  s[kind]=v;s.view='home';return R.build(s);
  };
  window.cupissaResetFilterRoute=(view='home')=>{applyRoute({mundo:'',categoria:'',subcategoria:'',temporada:'',q:'',view},true);commit();};
  window.addEventListener('popstate',e=>{if(e.state?.cupissaProductModal||location.pathname.startsWith('/producto/'))return;const next=R.fromLocation();if(R.build(next)!==R.build(route))applyRoute(next,true);});

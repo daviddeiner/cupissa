@@ -36,7 +36,7 @@
       }
       const parts = path.split('/').filter(Boolean);
       const reserved = new Set(['producto','perfil','checkout','portal-pagos','credito-cupissa','terminos-credito','politicas-anticipos','tratamiento-datos','terminos-y-condiciones','politica-de-datos-personales','politica-de-compras-y-garantias','politica-y-condiciones-de-alquileres','pago-resultado','offline','assets','shared','scripts']);
-      if (parts.length && parts.length <= 6 && !reserved.has(parts[0]) && parts.every(p => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p))) {
+      if (parts.length && parts.length <= 9 && !reserved.has(parts[0]) && parts.every(p => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p))) {
         const params = new URLSearchParams(location.search);
         params.set('ruta_catalogo', path);
         location.replace('/catalogo/?' + params.toString() + location.hash);
