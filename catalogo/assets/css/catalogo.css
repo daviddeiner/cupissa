@@ -94,10 +94,10 @@
     overflow: visible !important;
     margin: 0;
 }
-#mundos-container button,
-#temporadas-container button,
-#categorias-container button,
-#subcategorias-container button {
+#mundos-container :is(button,a),
+#temporadas-container :is(button,a),
+#categorias-container :is(button,a),
+#subcategorias-container :is(button,a) {
     display: flex;
     width: 100%;
     min-height: 32px;
@@ -111,7 +111,7 @@
     line-height: 1.25;
     font-size: 11px !important;
 }
-#mundos-container button span { text-align: left; }
+#mundos-container :is(button,a) span { text-align: left; }
 .filter-sections-card { display: block; margin-top: 10px; }
 .mobile-filter-close { display: none; }
 .catalog-content-column { min-width: 0; display: flex; flex-direction: column; }
@@ -178,7 +178,7 @@
         scrollbar-width: none;
     }
     #mundos-container::-webkit-scrollbar { display: none; }
-    #mundos-container button {
+    #mundos-container :is(button,a) {
         width: auto;
         min-height: 32px;
         flex: 0 0 auto;
@@ -246,9 +246,9 @@
         max-height: none;
         overflow: visible !important;
     }
-    #temporadas-container button,
-    #categorias-container button,
-    #subcategorias-container button {
+    #temporadas-container :is(button,a),
+    #categorias-container :is(button,a),
+    #subcategorias-container :is(button,a) {
         width: 100%;
         min-height: 34px;
         padding: 8px 10px !important;
@@ -1247,7 +1247,7 @@ body.profile-open #mobile-app-nav { display: flex !important; z-index: 9999; pos
 
 @media(max-width:767px){
   #mobile-mundos-container{display:flex!important;flex-direction:column!important;gap:6px!important;margin-top:8px;max-height:180px;overflow-y:auto!important}
-  #mobile-mundos-container button{width:100%;min-height:34px;text-align:left;padding:8px 10px!important;border-radius:9px!important;font-size:10px!important}
+  #mobile-mundos-container :is(button,a){width:100%;min-height:34px;text-align:left;padding:8px 10px!important;border-radius:9px!important;font-size:10px!important}
   #catalog-filter-sections .filter-options-list>div{display:flex;flex-direction:column;gap:6px}
   #catalog-filter-sections .filter-options-list>div button{width:100%;min-height:34px;text-align:left;padding:8px 10px!important;border-radius:9px!important;font-size:10px!important}
 }

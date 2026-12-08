@@ -37,7 +37,7 @@
     <!-- Datos estructurados del catálogo; las fichas de cada producto tienen sus metadatos individuales. -->
     <script id="seo-schema-script" type="application/ld+json"></script>
 
-    <link rel="stylesheet" href="/catalogo/assets/css/catalogo.css?v=20261201-promos1">
+    <link rel="stylesheet" href="/catalogo/assets/css/catalogo.css?v=20261208-rutas">
 <link rel="stylesheet" href="/catalogo/assets/css/ficha-producto-movil.css?v=20261201-promos1">
 <script>
 (function(){
@@ -78,7 +78,7 @@
                         <span class="absolute inset-y-0 left-0 pl-2.5 sm:pl-3.5 flex items-center text-pink-600 text-xs sm:text-sm">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </span>
-                        <input type="text" id="smart-search-input" onkeyup="handleSmartSearch()" placeholder="Buscar producto..." class="w-full pl-8 sm:pl-10 pr-2.5 sm:pr-4 py-1.5 sm:py-2.5 rounded-full bg-slate-50 sm:bg-slate-100 border border-pink-300 sm:border-slate-200 text-slate-900 text-[11px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 font-semibold placeholder-slate-400 transition-all shadow-xs">
+                        <input type="text" id="smart-search-input" oninput="handleSmartSearch()" placeholder="Buscar producto..." class="w-full pl-8 sm:pl-10 pr-2.5 sm:pr-4 py-1.5 sm:py-2.5 rounded-full bg-slate-50 sm:bg-slate-100 border border-pink-300 sm:border-slate-200 text-slate-900 text-[11px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 font-semibold placeholder-slate-400 transition-all shadow-xs">
                     </div>
                 </div>
 
@@ -500,12 +500,13 @@
 
     <!-- Lógica modular del catálogo. Se conserva el orden de carga para mantener las dependencias globales. -->
     <script src="/shared/js/supabase-config.js?v=20261201-promos1"></script>
-    <script src="/shared/js/cupissa-back-navigation.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/00-catalog-routes.js?v=20261208-rutas"></script>
+    <script src="/shared/js/cupissa-back-navigation.js?v=20261208-rutas"></script>
     <script src="/catalogo/assets/js/00-config-state.js?v=20261201-promos1"></script>
     <script defer src="/catalogo/assets/js/cupissa-views-tracker.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/01-initialization.js?v=20261201-promos1"></script>
-    <script src="/catalogo/assets/js/02-product-data.js?v=20261201-promos1"></script>
-    <script src="/catalogo/assets/js/03-filters-search.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/02-product-data.js?v=20261208-rutas"></script>
+    <script src="/catalogo/assets/js/03-filters-search.js?v=20261208-rutas"></script>
     <script src="/catalogo/assets/js/04-product-grid.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/05-product-modal.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/06-cart-favorites-state.js?v=20261201-promos1"></script>
@@ -513,15 +514,16 @@
     <script src="/catalogo/assets/js/08-checkout.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/09-favorites.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/10-formatters.js?v=20261201-promos1"></script>
-    <script src="/catalogo/assets/js/11-responsive-navigation.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/11-responsive-navigation.js?v=20261208-rutas"></script>
     <script src="/catalogo/assets/js/12-cart-animation.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/13-brand-ui.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/14-product-activity.js?v=20261201-promos1"></script>
     <script src="/catalogo/assets/js/16-product-recommendations.js?v=20261201-promos1"></script>
-    <script src="/catalogo/assets/js/15-pwa-install.js?v=20261201-promos1"></script>
+    <script src="/catalogo/assets/js/15-pwa-install.js?v=20261208-rutas"></script>
     <script src="/shared/js/security-console-notice.js?v=20261201-promos1"></script>
 <script src="/catalogo/assets/js/ficha-producto-movil.js?v=20261201-promos1"></script>
 <script src="/catalogo/assets/js/cupissa-catalog-experience.js?v=20261201-promos1"></script>
 
+<script src="/catalogo/assets/js/03-catalog-route-state.js?v=20261208-rutas"></script>
 </body>
 </html>

@@ -19,6 +19,8 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
+from generar_rutas_catalogo import generate_routes
+
 DOMAIN = 'https://cupissa.com'
 MAIN_PAGES = ('/catalogo/', '/portal-pagos/', '/perfil/', '/terminos-y-condiciones/', '/politica-de-datos-personales/',
               '/politica-de-compras-y-garantias/', '/politica-y-condiciones-de-alquileres/',
@@ -293,13 +295,13 @@ def product_html(p):
 </body></html>'''
 
 
-def write_sitemaps(root, products):
+def write_sitemaps(root, products, routes=()):
     ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
     ET.register_namespace('image', 'http://www.google.com/schemas/sitemap-image/1.1')
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     img_ns = '{http://www.google.com/schemas/sitemap-image/1.1}'
     root_node = ET.Element(ns + 'urlset')
-    for path in MAIN_PAGES:
+    for path in (*MAIN_PAGES, *routes):
         node = ET.SubElement(root_node, ns + 'url')
         ET.SubElement(node, ns + 'loc').text = DOMAIN + path
     for p in products:
@@ -382,7 +384,8 @@ def generate(root, products, allow_empty=False):
                 page.parent.rmdir()
             except OSError:
                 pass
-    write_sitemaps(root, valid)
+    routes = generate_routes(root, valid)
+    write_sitemaps(root, valid, routes)
     write_pinterest_feed(root, valid)
     photo_count = sum(len(image_urls(p.get('fotos'))[:8]) for p in valid)
     print(f'Fichas indexables: {len(valid)}; imágenes incluidas en sitemap: {photo_count}; '

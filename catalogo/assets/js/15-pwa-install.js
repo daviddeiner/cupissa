@@ -156,7 +156,7 @@
     });
 
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('../service-worker.js', { scope: '../' })
+      navigator.serviceWorker.register('/service-worker.js', { scope: '/' })
         .then(watchRegistration)
         .catch(error => console.warn('No se pudo registrar el modo aplicación de CUPISSA:', error));
     }, { once: true });

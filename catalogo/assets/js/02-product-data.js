@@ -134,6 +134,7 @@ function shuffleArray(array) {
             }
             try { await Promise.all(Array.from({length: Math.min(4, pages.length)}, worker)); }
             catch (error) { console.warn('Representantes de filtros:', error); return []; }
+            window.cupissaSetFilterTaxonomy?.(metadata);
             const dimensions = [['mundo','mundos'],['categoria','categorias'],['subcategoria','subcategorias'],['temporada','temporadas']];
             const tags = row => dimensions.map(([one,many]) => catalogDiversityValues(row,one,many));
             const seen = dimensions.map(() => new Set());

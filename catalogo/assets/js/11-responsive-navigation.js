@@ -166,13 +166,14 @@ function cupissaSetCatalogView(section) {
     });
 }
 function goToPromociones() {
-    goToCatalogHome();
+    goToCatalogHome(true);
+    window.cupissaResetFilterRoute?.('promociones');
     cupissaSetCatalogView('promociones');
     setMobileNavSection('promociones');
     renderPromocionesSection();
     document.getElementById('catalog-main')?.scrollIntoView({behavior:'instant',block:'start'});
 }
-function goToCatalogHome() {
+function goToCatalogHome(skipRoute = false) {
     cupissaSetCatalogView('home');
     setMobileNavSection('home');
     closeProfileModal();
@@ -181,6 +182,7 @@ function goToCatalogHome() {
     closePortalModal();
     closeOptionsModal();
     closeMobileFilters();
+    if (!skipRoute) window.cupissaResetFilterRoute?.();
     const target = document.getElementById('catalog-main');
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

@@ -7,7 +7,7 @@ RewriteRule ^(portal-pagos|credito-cupissa|terminos-y-condiciones|politica-de-da
 RewriteRule ^PERFIL(?:/index\.html)?/?$ /perfil [R=301,END,NC]
 RewriteRule ^catalogo\.html$ /catalogo/ [R=301,END,NC]
 RewriteRule ^index\.html$ /catalogo/ [R=301,END,NC]
-RewriteRule ^catalogo/?$ /catalogo/ [R=301,END,NC]
+RewriteRule ^catalogo$ /catalogo/ [R=301,END,NC]
 RewriteRule ^terminos-credito\.html$ /terminos-credito/ [R=301,END,NC]
 RewriteRule ^politicas-anticipos\.html$ /politicas-anticipos/ [R=301,END,NC]
 RewriteRule ^tratamiento-datos\.html$ /tratamiento-datos/ [R=301,END,NC]
@@ -38,3 +38,8 @@ RewriteRule ^catalogo/legal/politicas-anticipos\.html$ /politicas-anticipos/ [R=
 RewriteRule ^catalogo/legal/tratamiento-datos\.html$ /tratamiento-datos/ [R=301,END,NC]
 RewriteRule ^checkout\.html$ /checkout/ [R=301,END,NC]
 RewriteRule ^perfil\.html$ /perfil/ [R=301,END,NC]
+
+# Rutas dinámicas del catálogo sin afectar otros módulos.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?!(?:producto|perfil|checkout|portal-pagos|credito-cupissa|offline|assets|shared|scripts|terminos-credito|politicas-anticipos|tratamiento-datos|terminos-y-condiciones|politica-de-datos-personales|politica-de-compras-y-garantias|politica-y-condiciones-de-alquileres)(?:/|$))[a-z0-9-]+(?:/[a-z0-9-]+){0,5}/?$ catalogo/index.html [END]

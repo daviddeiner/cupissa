@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/generar_fichas_seo.py'
+      - 'scripts/generar_rutas_catalogo.py'
+      - 'catalogo/index.html'
       - 'shared/js/supabase-config.js'
       - '.github/workflows/actualizar-seo-productos.yml'
 
@@ -38,7 +40,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- producto/ sitemap.xml sitemaps.xml pinterest-feed.csv
+          git add -A
           if ! git diff --cached --quiet; then
             git commit -m 'Actualizar fichas publicas e indice SEO'
             git push

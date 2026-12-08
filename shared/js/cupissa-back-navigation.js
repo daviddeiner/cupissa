@@ -9,7 +9,7 @@
     const clean = String(value || '/').replace(/\/index\.html$/i, '/');
     return clean.endsWith('/') ? clean : `${clean}/`;
   };
-  const isCatalogPage = () => normalizePath(window.location.pathname) === CATALOG_PATH || history.state?.cupissaProductModal === true;
+  const isCatalogPage = () => window.cupissaCatalogRoutePage === true || normalizePath(window.location.pathname) === CATALOG_PATH || history.state?.cupissaProductModal === true;
 
   function installBackGuard() {
     const path = normalizePath(window.location.pathname);
@@ -61,7 +61,7 @@
   let lastExitAttempt = 0;
   let closingProductStack = false;
   const catalogScroll = { y: 0 };
-  if (!isEmbedded && normalizePath(location.pathname) === CATALOG_PATH && !history.state?.cupissaExitGuard) {
+  if (!isEmbedded && isCatalogPage() && !history.state?.cupissaExitGuard) {
     history.replaceState({cupissaCatalogHome:true}, '', location.href);
     history.pushState({cupissaExitGuard:true}, '', location.href);
   }
@@ -109,6 +109,7 @@
           requestAnimationFrame(() => window.scrollTo({ top: catalogScroll.y, behavior:'instant' }));
           return;
         }
+        if (event.state?.cupissaFilterRoute) { traversing = false; return; }
         const now = Date.now();
         if (now - lastExitAttempt < 2200) {
           window.close();
@@ -121,7 +122,7 @@
           Object.assign(toast.style, {position:'fixed',bottom:'110px',left:'50%',transform:'translateX(-50%)',background:'#111827',color:'white',padding:'12px 18px',borderRadius:'14px',zIndex:'2147483646',fontSize:'13px',textAlign:'center'});
           document.body.appendChild(toast);
           setTimeout(() => toast.remove(), 2200);
-          history.pushState({cupissaCatalogHome:true}, '', CATALOG_PATH);
+          history.pushState({cupissaCatalogHome:true,cupissaFilterRoute:true}, '', location.href);
         }
       }
       traversing = false;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cupissa.com/catalogo/</loc>
@@ -2557,12 +2557,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cupissa.com/producto/2dd3f5db-59bc-4642-b998-be50cf3a7767/</loc>
-    <image:image>
-      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796598964935_nhxym8o.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://cupissa.com/producto/2e00e5c2-c2f0-4f9a-a8d9-25f8393ff683/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794176213840_rwn45o9.jpg</image:loc>
@@ -4453,12 +4447,6 @@
     <loc>https://cupissa.com/producto/508567be-3e24-4a49-99c5-9f8cd7f578b5/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795907061612_vvgvmvx.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cupissa.com/producto/509aaf8f-b4e9-4f35-a75a-49972201273b/</loc>
-    <image:image>
-      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796598964931_t0hwg4z.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -13081,12 +13069,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cupissa.com/producto/ef473163-4bd9-4832-846d-dd1bc9fd2696/</loc>
-    <image:image>
-      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796598964921_4ih2asi.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://cupissa.com/producto/ef929dfc-b777-42ff-82ee-e7bf8675523d/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795904202576_7y7gyau.jpg</image:loc>
@@ -13570,12 +13552,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cupissa.com/producto/f9147b06-37bc-4728-9fb2-0d36e0c85596/</loc>
-    <image:image>
-      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796598965711_kfn9t7r.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://cupissa.com/producto/f914916c-c8ab-46f9-a4e2-b9af275c05d3/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794951693711_24fggrv.jpg</image:loc>
@@ -14003,5 +13979,227 @@
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794926485779_ki842ur.jpg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/accesorios</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/accesorios/alas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/accesorios/alas/fantasia</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/accesorios/coronas-y-tiaras</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/accesorios/coronas-y-tiaras/coronas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/accesorios/coronas-y-tiaras/tiaras</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/accesorios/peinetas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/caballeros</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/caballeros/ropa</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/caballeros/ropa/camisetas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/caballeros/ropa/conjuntos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/cosmeticos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/cosmeticos/capilar</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/cosmeticos/maquillaje</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/cosmeticos/skincare</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/disfraces</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/lenceria</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/plus-size</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/ropa</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/ropa/conjuntos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/ropa/pijamas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/ropa/vestidos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/vestuarios</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/vestuarios/fantasia</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/deportivos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/deportivos/gym</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/deportivos/uniformes</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/basicos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/basicos/camisetas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/conjuntos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/conjuntos/pijamas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/hogar</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/hogar/textiles-para-el-hogar</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/hogar/textiles-para-el-hogar/cojines</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/hogar/textiles-para-el-hogar/cortinas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/hogar/textiles-para-el-hogar/forros-para-puertas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/hogar/textiles-para-el-hogar/juegos-de-bano</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/hogar/textiles-para-el-hogar/manteles</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/bebes</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/bebes/conjuntos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/bebes/sets</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/jugueteria</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/ninas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/ninas/conjuntos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/ninas/sets</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/ninas/tutus</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/ninas/vestuarios</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/ninos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/ninos/conjuntos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/infantil/ninos/vestuarios</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/mundo/promociones</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/mundo/promociones/promociones</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/mundo/promociones/promociones/promociones</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/bandas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/bandas/con-bordes</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/bandas/con-vinilo</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/bandas/sencillas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/cristaleria</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/cristaleria/copas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/cristaleria/vasos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/estolas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/estolas/con-foto</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/estolas/sencillas</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/fondos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/fondos/cumpleanos-tematicos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/fondos/navidad</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/mugs-y-termos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/mugs-y-termos/mugs</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/personalizados/pendones</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/promociones</loc>
   </url>
 </urlset>
