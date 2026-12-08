@@ -1357,3 +1357,6 @@ body[data-catalog-view="promociones"] #mobile-app-nav { justify-content:center; 
     .cupissa-play-install small { font-size:9px; }
     .cupissa-play-install strong { font-size:13px; }
 }
+
+/* La jerarquía visual no debe mostrar grupos todavía no habilitados. */
+#category-filter-section[hidden], #subcategory-filter-section[hidden], #direct-filter-summary[hidden] { display: none !important; }
