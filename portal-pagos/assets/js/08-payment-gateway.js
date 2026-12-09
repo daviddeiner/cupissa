@@ -75,6 +75,7 @@ async function openPaymentGateway() {
     if(button){button.dataset.processing='1';button.disabled=true;}
     let pending,tracker;
     try{
+        if (!(await window.cupissaConfirmWompiReminder())) return;
         const payment=await payWithWompi({amount:amountToPay,paymentType:selectedOption,client:currentClient,onPrepared(prepared){
             pending={reference:String(prepared.reference),transactionId:'',clientId:String(currentClient.id),createdAt:new Date().toISOString(),amount:Number(prepared.amount||amountToPay),amountInCents:Number(prepared.amountInCents)};
             savePendingCreditPayment(pending);

@@ -1,71 +1,505 @@
 {
-  "origen": "Kra 35 #58-32, Las Gaviotas, Soledad",
-  "registros_en_tablas": 464,
-  "nota": "El documento declara 473 barrios, pero las tablas suministradas contienen 464 registros.",
+  "registros_en_tablas": 673,
   "ciudades": {
     "BARRANQUILLA": [
       {
-        "barrio": "Abajo",
-        "tarifa": 13000
+        "barrio": "Ciudadela 20 de Julio",
+        "tarifa": 8000
       },
       {
-        "barrio": "Alboraya",
+        "barrio": "Los Girasoles",
+        "tarifa": 8000
+      },
+      {
+        "barrio": "Villa Blanca",
+        "tarifa": 8000
+      },
+      {
+        "barrio": "Villa Sevilla",
+        "tarifa": 8000
+      },
+      {
+        "barrio": "Bellarena",
+        "tarifa": 8000
+      },
+      {
+        "barrio": "Las Cayenas",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Carrizal",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa del Carmen",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "San Nicolás",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "El Milagro",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Buenos Aires",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Laureles",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Siete de Abril",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Las Dunas",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "José Antonio Galán",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "La Magdalena",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Las Américas",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "El Santuario",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Las Palmeras",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "La Alboraya",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Santo Domingo de Guzmán",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Las Palmas",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Universal I y II",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "El Limón",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Santa María",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Sierrita",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Kennedy",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Campito",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Continentes",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Tayrona",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Granjas",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Victoria",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "San Luis",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Sierra",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Santa Helena",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Veinte de Julio",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Unión",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Gardenias",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Romance",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Bosque",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Puerta Dorada",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "California",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Simón Bolívar",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "San Pedro",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Ceiba",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa San Pedro II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Cevillar",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Flor",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Cordialidad",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villate",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "San José",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Gloria",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Boyacá",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Nieves",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Trupillos",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Buena Esperanza",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "San Pedro Alejandrino",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Malvinas",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Carmen",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Evaristo Sourdis",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Pasadena",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Lipaya",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Valle",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Pumarejo",
         "tarifa": 12000
       },
       {
         "barrio": "Alfonso López",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Montes",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Esmeralda",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa San Carlos",
         "tarifa": 13000
       },
       {
-        "barrio": "Altamira",
-        "tarifa": 15000
+        "barrio": "Cuchilla de Villate",
+        "tarifa": 13000
       },
       {
-        "barrio": "Altos de Riomar",
-        "tarifa": 15000
+        "barrio": "La Chinita",
+        "tarifa": 13000
       },
       {
-        "barrio": "Altos del Limón",
-        "tarifa": 15000
+        "barrio": "Primero de Mayo",
+        "tarifa": 13000
       },
       {
-        "barrio": "Altos del Parque",
-        "tarifa": 15000
+        "barrio": "Ciudadela de la Salud",
+        "tarifa": 13000
       },
       {
-        "barrio": "Altos del Prado",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Andalucía",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "America",
-        "tarifa": 15000
+        "barrio": "Siete de Agosto",
+        "tarifa": 13000
       },
       {
         "barrio": "Atlántico",
         "tarifa": 13000
       },
       {
-        "barrio": "Barlovento",
+        "barrio": "Los Andes",
         "tarifa": 13000
       },
       {
-        "barrio": "Barranquillita",
-        "tarifa": 15000
+        "barrio": "Los Rosales",
+        "tarifa": 13000
       },
       {
-        "barrio": "Bella Arena",
-        "tarifa": 10000
+        "barrio": "La Luz",
+        "tarifa": 13000
       },
       {
-        "barrio": "Bellavista",
-        "tarifa": 15000
+        "barrio": "Ciudad Modesto",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Nueva Granada",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Nueva Colombia",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "San Felipe",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Loma Fresca",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "El Ferry",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Los Pinos",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Carlos Meisel",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "La Manga",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Rebolo",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "San Roque",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Lucero",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "La Paz",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Santodomingo",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "El Pueblo",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Chiquinquirá",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "La Libertad",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Los Ángeles III",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Por Fin",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Me Quejo",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Zona Franca",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Los Olivos I",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Los Ángeles II",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Olaya Herrera",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Los Olivos II",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "El Edén I",
+        "tarifa": 13000
       },
       {
         "barrio": "Bernardo Hoyos",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "El Edén 2000",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Villas de la Cordialidad",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "Los Ángeles I",
+        "tarifa": 13000
+      },
+      {
+        "barrio": "San Isidro",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Silencio",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Recreo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa San Carlos II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Caribe Verde",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Kalamary",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa del Rosario",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Centro",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Rosario",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Las Terrazas",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Colina Campestre",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Mercedes Sur",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Las Colinas",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Florida",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Las Delicias",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Rubí",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Golfo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Las Estrellas",
         "tarifa": 15000
       },
       {
@@ -77,47 +511,23 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Boyacá",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Buena Esperanza",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Buenos Aires",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "California",
+        "barrio": "Las Mercedes",
         "tarifa": 15000
       },
       {
-        "barrio": "Campo Alegre",
+        "barrio": "Ciudadela de la Paz",
         "tarifa": 15000
       },
       {
-        "barrio": "Carlos Meisel",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "Carrizal",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Centro",
+        "barrio": "Los Jobos",
         "tarifa": 15000
       },
       {
-        "barrio": "Cevillar",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Chiquinquirá",
+        "barrio": "La Pradera",
         "tarifa": 15000
       },
       {
-        "barrio": "Ciudad Modesto",
+        "barrio": "Barrio Abajo",
         "tarifa": 15000
       },
       {
@@ -125,319 +535,23 @@
         "tarifa": 15000
       },
       {
-        "barrio": "20 de julio",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Ciudadela 20 de Julio",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Ciudadela de la Salud",
+        "barrio": "Campo Alegre",
         "tarifa": 15000
       },
       {
-        "barrio": "Colina Campestre",
+        "barrio": "Barlovento",
         "tarifa": 15000
       },
       {
-        "barrio": "Nueva Colombia",
+        "barrio": "Colombia",
         "tarifa": 15000
       },
       {
-        "barrio": "Cordialidad",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "Cuchilla de Villate",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "Las Delicias",
+        "barrio": "Villanueva",
         "tarifa": 15000
       },
       {
-        "barrio": "El Boliche",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Bosque",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "El Campito",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Carmen",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Castillo",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Edén",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Ferry",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Golf",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Limón",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "El Limoncito",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Poblado",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Porvenir",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Prado",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Pueblo",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Romance",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Rubí",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Silencio",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Tabor",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "El Valle",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Evaristo Sourdis",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Granadillo",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "José Antonio Galán",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Juan Mina",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Kennedy",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "La Campiña",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Ceiba",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "La Chinita",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "La Concepción",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Cumbre",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Esmeralda",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Floresta",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Florida",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Gloria",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Libertad",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Luz",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "La Magdalena",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Manga",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "La Paz",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "La Pradera",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "La Sierra",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "La Sierrita",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "La Unión",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "La Victoria",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Las Américas",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Las Colinas",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Las Dunas",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Las Estrellas",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Las Flores",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Las Granjas",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Las Malvinas",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Las Mercedes",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Las Nieves",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Las Palmas",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Las Tres Avemarías",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Loma Fresca",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Alpes",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Andes",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Ángeles I, II y III",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Girasoles",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Jobos",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Laureles",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Los Nogales",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Olivos I",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "Los Olivos II",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "Los Pinos",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Los Rosales",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Trupillos",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Lucero",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Me Quejo",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Miramar",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Modelo",
+        "barrio": "Villas de San Pablo",
         "tarifa": 15000
       },
       {
@@ -445,11 +559,15 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Montes",
-        "tarifa": 12000
+        "barrio": "América",
+        "tarifa": 15000
       },
       {
-        "barrio": "Nueva Granada",
+        "barrio": "Los Nogales",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Prado",
         "tarifa": 15000
       },
       {
@@ -457,19 +575,19 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Olaya Herrera",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Paraíso",
+        "barrio": "El Porvenir",
         "tarifa": 15000
       },
       {
-        "barrio": "Pasadena",
-        "tarifa": 12000
+        "barrio": "Los Alpes",
+        "tarifa": 15000
       },
       {
-        "barrio": "Pastrana",
+        "barrio": "Modelo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Loma",
         "tarifa": 15000
       },
       {
@@ -477,167 +595,31 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Porﬁn",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Portal del Genovés",
+        "barrio": "Bellavista",
         "tarifa": 15000
       },
       {
-        "barrio": "Pradomar",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Pumarejo",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Rebolo",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Recreo",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Riomar",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Rincón del Salado",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Rosario",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Antonio",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "San Felipe",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "San Francisco",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Isidro",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "San José",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "San Luis",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "San Nicolás",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "San Pedro Alejandrino",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Roque",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Salvador",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Vicente",
+        "barrio": "Granadillo",
         "tarifa": 15000
       },
       {
         "barrio": "Santa Ana",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Santa Elena",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Santa María",
-        "tarifa": 13000
-      },
-      {
-        "barrio": "Santa Mónica",
         "tarifa": 15000
       },
       {
-        "barrio": "Santo Domingo de Guzmán",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Santuario",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Siape",
+        "barrio": "La Cumbre",
         "tarifa": 15000
       },
       {
-        "barrio": "Siete de Agosto",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "Simón Bolívar",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Tabor Norte",
+        "barrio": "Altos del Prado",
         "tarifa": 15000
       },
       {
-        "barrio": "Tayrona",
+        "barrio": "La Campiña",
         "tarifa": 15000
       },
       {
-        "barrio": "Universal I y II",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Urbaplaya",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Urbanización La Ceiba",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Urbanización Las Mercedes",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Urbanización los Ángeles",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Urbanización Miramar II",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Valles de San José",
-        "tarifa": 14000
-      },
-      {
-        "barrio": "Villa Blanca",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Campestre",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Villa Carolina",
+        "barrio": "San Francisco",
         "tarifa": 15000
       },
       {
@@ -645,27 +627,55 @@
         "tarifa": 15000
       },
       {
+        "barrio": "Alameda del Río",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Tabor",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Vicente",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Altamira",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Concepción",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Golf",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Poblado",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Miramar",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Riomar",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Santa Mónica",
+        "tarifa": 15000
+      },
+      {
         "barrio": "Villa del Este",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Villa Flor",
         "tarifa": 15000
       },
       {
-        "barrio": "Villa Rosario",
+        "barrio": "Paraíso",
         "tarifa": 15000
       },
       {
-        "barrio": "Villa San Carlos",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Villa San Pedro I",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Villa San Pedro II",
+        "barrio": "Solaire Norte",
         "tarifa": 15000
       },
       {
@@ -673,23 +683,59 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Villa Sevilla",
-        "tarifa": 11000
+        "barrio": "Andalucía",
+        "tarifa": 15000
       },
       {
-        "barrio": "Villa Teresita",
-        "tarifa": 14000
+        "barrio": "Altos de Riomar",
+        "tarifa": 15000
       },
       {
-        "barrio": "Villate",
-        "tarifa": 13000
+        "barrio": "Altos del Limón",
+        "tarifa": 15000
       },
       {
-        "barrio": "Virginia",
-        "tarifa": 14000
+        "barrio": "Vereda Las Nubes",
+        "tarifa": 15000
       },
       {
-        "barrio": "Zona Franca",
+        "barrio": "Buenavista",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Limoncito",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Castillo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Las Tres Ave Marías",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Paseo de la Castellana",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Palmas del Río",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Floresta",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Carolina",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Salvador",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Marino",
         "tarifa": 15000
       },
       {
@@ -697,8 +743,20 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Siete de abril",
-        "tarifa": 12000
+        "barrio": "Las Flores",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Siape",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Eduardo Santos La Playa",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Juan Mina",
+        "tarifa": 20000
       }
     ],
     "SOLEDAD": [
@@ -707,84 +765,400 @@
         "tarifa": 8000
       },
       {
-        "barrio": "12 de Octubre",
-        "tarifa": 10000
+        "barrio": "Las Gaviotas II",
+        "tarifa": 8000
       },
       {
-        "barrio": "20 de Julio",
-        "tarifa": 12000
+        "barrio": "Los Balcanes",
+        "tarifa": 8000
       },
       {
-        "barrio": "Altos de la Metropolita",
-        "tarifa": 12000
+        "barrio": "Villa Cecilia",
+        "tarifa": 8000
       },
       {
-        "barrio": "Altos de Jesús",
-        "tarifa": 12000
+        "barrio": "Villa del Carmen",
+        "tarifa": 8000
       },
       {
-        "barrio": "Altos de Sevilla",
-        "tarifa": 12000
+        "barrio": "El Parque",
+        "tarifa": 8000
       },
       {
-        "barrio": "América",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Antonio Nariño",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Arboleda",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Bello Horizonte",
-        "tarifa": 10000
+        "barrio": "Las Margaritas",
+        "tarifa": 8000
       },
       {
         "barrio": "Bella Murillo",
         "tarifa": 8000
       },
       {
-        "barrio": "Bonanza",
-        "tarifa": 12000
+        "barrio": "INEM",
+        "tarifa": 8000
       },
       {
-        "barrio": "Cachimbero",
-        "tarifa": 12000
+        "barrio": "Los Arrayanes",
+        "tarifa": 8000
       },
       {
-        "barrio": "Cadena",
+        "barrio": "Villa Katanga I",
+        "tarifa": 8000
+      },
+      {
+        "barrio": "Villa Katanga II",
+        "tarifa": 8000
+      },
+      {
+        "barrio": "Las Trinitarias",
+        "tarifa": 8000
+      },
+      {
+        "barrio": "Villa Merly",
+        "tarifa": 8000
+      },
+      {
+        "barrio": "Los Cedros",
         "tarifa": 10000
       },
       {
-        "barrio": "Cantera",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Carretera Central",
+        "barrio": "Las Moras Norte",
         "tarifa": 10000
       },
       {
-        "barrio": "Centenario",
+        "barrio": "Las Moras I",
         "tarifa": 10000
       },
       {
-        "barrio": "Centro",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Ciudad Bonita",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Ciudad Salitre",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Ciudadela 11 de Noviembre",
+        "barrio": "Las Moras II",
         "tarifa": 10000
+      },
+      {
+        "barrio": "Las Moras Sur",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa de las Moras I",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa de las Moras II",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa de las Moras IV",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Portal de las Moras",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Rincón de las Moras",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Moras Occidente",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Cerezos",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Campanos I",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Campanos II",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa Estadio I",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa Estadio II",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Jardines de Villa Estadio",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa Estadio Amenco",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa Estadio Sector Norte",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Altos de Sevilla",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa Sevilla",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa Severa",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Villa Severa II",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "El Manantial I",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "El Manantial II",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Portal de los Manantiales",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Robles I",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Robles II",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Robles III",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Robles IV",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Robles VIII",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Robles IX",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Robles X",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Altos de los Robles",
+        "tarifa": 10000
+      },
+      {
+        "barrio": "Los Almendros I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Almendros II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Almendros III",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Almendros IV",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Altos de los Almendros",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Portal de los Almendros",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Reserva de los Almendros",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Altos de la Villa",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Angelita",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "María de los Ángeles",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Cuchilla de los Ángeles",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Ángeles",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Portal del Jordán",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Portal de los Nogales",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad del Parque",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Terranova I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Nuevo Horizonte I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Nuevo Horizonte II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Lozano",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Zambrano",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Linda",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Soledad",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Mónaco",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Muvdi I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Muvdi II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Urbanización Muvdi",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Parque Muvdi",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Colonias I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Colonias II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Fundadores",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Arboleda",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Ilusión",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Inmaculada",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Alianza",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Encanto",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Antonio Nariño",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Normandía",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Normandía Sector Norte",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Estefanía",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Rosa",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Marval",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Lidia",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Laura",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Keyla",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Clavellinas",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Karolina",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Alameda",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Bella",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Murillo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Plaza",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa del Rosario",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villas de Aragón",
+        "tarifa": 12000
       },
       {
         "barrio": "Ciudadela Metropolitana I",
@@ -799,408 +1173,180 @@
         "tarifa": 12000
       },
       {
-        "barrio": "Comunal",
+        "barrio": "Costa de Oro",
         "tarifa": 12000
-      },
-      {
-        "barrio": "Costa Hermosa",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Cuchilla de los Ángeles",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Divino Niño",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Don Bosco IV",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Cañahuate",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Cortijo",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Encanto",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Esfuerzo",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Espantao",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Ferrocarril",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Manantial Etapa 1",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Manantial Etapa 2",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Oasis",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Parque",
-        "tarifa": 8000
-      },
-      {
-        "barrio": "El Pasito",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Porvenir",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Río",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Roble",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "El Sano",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Silencio",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "El Triunfo",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Fundación Social",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Granabastos",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Hacienda San José",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Hipódromo",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "INEM",
-        "tarifa": 8000
-      },
-      {
-        "barrio": "Isla Arza",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Juan Domínguez Romero",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Candelaria I",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Candelaria II",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Central",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "La Esperanza",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Fe",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "La Flora",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Floresta",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Ilusión",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Inmaculada",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Loma",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "La María",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Rivera",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Sombra",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "La Victoria",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "La Virginia",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Las Alianza",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Las Cometas",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Las Colonias",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Las Margaritas",
-        "tarifa": 9000
-      },
-      {
-        "barrio": "Las Moras Etapa 1",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Las Moras Etapa 2",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Las Moras Norte",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Las Moras Sur",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Las Nubes",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Las Trinitarias",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Almendros Etapa 1",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Almendros Etapa 2",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Almendros Etapa 3",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Ángeles",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "Los Cusules",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Cedros",
-        "tarifa": 9000
-      },
-      {
-        "barrio": "Los Cortijos",
-        "tarifa": 9000
-      },
-      {
-        "barrio": "Los Encinos",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Loteros",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Muvdis",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Naranjos",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Olivos",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Los Robles Etapa 1",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Robles Etapa 2",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Robles Etapa 3",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Los Salados",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Los Laureles",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Manuela Beltrán",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "María de los Ángeles",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Moras Occidente",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Muvdi Etapa 1",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Muvdi Etapa 2",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "New York",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Normandía",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Nuevo Horizonte",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Nuevo Milenio",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Oasis de Soledad",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Portal de las Moras",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Portal de los Almendros",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Portal Real",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Prado de Soledad",
-        "tarifa": 10000
       },
       {
         "barrio": "Puerta de Oro",
         "tarifa": 12000
       },
       {
-        "barrio": "Pumarejo",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Renacer",
+        "barrio": "Las Farrucas",
         "tarifa": 12000
       },
       {
-        "barrio": "Reserva de los Almendros",
-        "tarifa": 10000
+        "barrio": "Nueva Jerusalén",
+        "tarifa": 12000
       },
       {
-        "barrio": "Rincón de las Moras",
-        "tarifa": 10000
+        "barrio": "El Milenio",
+        "tarifa": 12000
       },
       {
-        "barrio": "Salomón",
-        "tarifa": 11000
+        "barrio": "Nuevo Milenio",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Viola",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Doña Soledad",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Soledad 2000 Sector A",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Soledad 2000 Sector B",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Soledad 2000 Sector C",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Rosales",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Naranjos",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Encinos",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Olivos",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Laureles",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "América",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Hipódromo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Costa Hermosa",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Vista Hermosa",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Porvenir",
+        "tarifa": 12000
       },
       {
         "barrio": "Salamanca",
         "tarifa": 12000
       },
       {
-        "barrio": "San Antonio",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "San Bernardo IV",
-        "tarifa": 12000
-      },
-      {
-        "barrio": "San Vicente de Paul",
-        "tarifa": 10000
-      },
-      {
         "barrio": "Santa Inés",
-        "tarifa": 10000
+        "tarifa": 12000
       },
       {
-        "barrio": "San Fernando",
-        "tarifa": 10000
+        "barrio": "El Río",
+        "tarifa": 12000
       },
       {
-        "barrio": "Santa Isabel",
-        "tarifa": 10000
+        "barrio": "La Riviera",
+        "tarifa": 12000
       },
       {
-        "barrio": "Soledad 2000 Sector A",
-        "tarifa": 10000
+        "barrio": "Villa Sofía",
+        "tarifa": 12000
       },
       {
-        "barrio": "Soledad 2000 Sector B",
-        "tarifa": 10000
+        "barrio": "Villa Salamar",
+        "tarifa": 12000
       },
       {
-        "barrio": "Soledad 2000 Sector C",
-        "tarifa": 10000
+        "barrio": "Sitio Hermoso",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Tucán",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Nuevo Triunfo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Soluciones Mínimas",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Terminal de Transportes",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Portal Real",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Pumarejo I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Pumarejo II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Cortijo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Cortijos",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Pasito",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Roble",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Esperanza",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Fe",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Nubes",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Oasis",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Oasis de Soledad",
+        "tarifa": 12000
       },
       {
         "barrio": "Tajamar I",
@@ -1211,199 +1357,303 @@
         "tarifa": 12000
       },
       {
-        "barrio": "Terminal de Transportes Sector",
-        "tarifa": 10000
+        "barrio": "Bonanza",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad de los Puertos",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad Transmetro",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Ferias",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Victoria Vieja",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Victoria",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Ferry",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Primero de Mayo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Mangos",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Isla Arza",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Centenario",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Centro",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "12 de Octubre",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "15 de Agosto",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "16 de Junio",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "20 de Julio",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Siete de Agosto",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Loma",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La María",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Oriental",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "San Antonio",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "San Fernando",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "San Vicente de Paúl",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Santa Ana",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Santa Isabel",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Anita",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Gladys",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Boulevard Sol Real",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Salsipuedes",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Floresta I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Floresta II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Juan Domínguez Romero",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Carnero",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Cabrera",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Libertador",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Cruz de Mayo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Esfuerzo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Salcedo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Ferrocarril",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Cachimbero",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Marinas",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Triunfo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Nuevo York",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Sano",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Silencio",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Espantao",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "El Cañahuate",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Divino Niño",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Fundación Social",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Sombra",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Los Salados",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Salomón",
+        "tarifa": 12000
       },
       {
         "barrio": "Tierra Firme",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Urbanización El Parque",
-        "tarifa": 8000
-      },
-      {
-        "barrio": "Urbanización El Río",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Urbanización La Arboleda",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Urbanización La Muvdi",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Urbanización Las Moras",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Urbanización Los Robles",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Urbanización Porvenir",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Urbanización Salamanca",
         "tarifa": 12000
       },
       {
-        "barrio": "Urbanización San Antonio",
+        "barrio": "La Virginia",
         "tarifa": 12000
       },
       {
-        "barrio": "Urbanización Los Almendros",
+        "barrio": "Granabastos",
         "tarifa": 12000
       },
       {
-        "barrio": "Urbanización Villa Muvdi",
+        "barrio": "La Candelaria I",
         "tarifa": 12000
       },
       {
-        "barrio": "Vía Aeropuerto Sector",
+        "barrio": "La Candelaria II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Carmen I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Carmen II",
         "tarifa": 12000
       },
       {
         "barrio": "Villa Adela I",
-        "tarifa": 10000
+        "tarifa": 12000
       },
       {
         "barrio": "Villa Adela II",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Alameda",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Villa Angelita",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Bella",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Villa Carmen I",
-        "tarifa": 9000
-      },
-      {
-        "barrio": "Villa Carmen II",
-        "tarifa": 9000
-      },
-      {
-        "barrio": "Villa Clavellinas",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Villa de las Moras",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa del Carmen",
-        "tarifa": 8000
-      },
-      {
-        "barrio": "Villa del Rey Etapa 1",
         "tarifa": 12000
       },
       {
-        "barrio": "Villa del Rey Etapa 2",
+        "barrio": "Los Cúsules",
         "tarifa": 12000
       },
       {
-        "barrio": "Villa del Rosario",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Estefanía",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Estadio I",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Estadio II",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Karolina",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Katanga I",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Katanga II",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Keyla",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Villa Laura",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Villa Lidia",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Maria",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Villa Marval",
-        "tarifa": 9000
-      },
-      {
-        "barrio": "Villa Merly",
-        "tarifa": 9000
-      },
-      {
-        "barrio": "Villa Muvdi I",
+        "barrio": "Los Loteros",
         "tarifa": 12000
       },
       {
-        "barrio": "Villa Muvdi II",
+        "barrio": "Terranova II",
         "tarifa": 12000
       },
       {
-        "barrio": "Villa Murillo",
-        "tarifa": 10000
+        "barrio": "Ciudad Bolívar",
+        "tarifa": 12000
       },
       {
-        "barrio": "Villa Plaza",
-        "tarifa": 10000
+        "barrio": "Nueva Esperanza",
+        "tarifa": 12000
       },
       {
-        "barrio": "Villa Rosa",
-        "tarifa": 11000
+        "barrio": "Manuela Beltrán",
+        "tarifa": 12000
       },
       {
-        "barrio": "Villa San Muelle",
-        "tarifa": 11000
+        "barrio": "Martha Guisella",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Montecarmelo",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Portal de San Antonio",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Las Cometas",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Renacer",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa María",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Karla",
+        "tarifa": 12000
       },
       {
         "barrio": "Villa Santa",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Severa",
-        "tarifa": 11000
-      },
-      {
-        "barrio": "Villa Soledad",
-        "tarifa": 10000
-      },
-      {
-        "barrio": "Villa Sol",
         "tarifa": 12000
       },
       {
@@ -1411,7 +1661,35 @@
         "tarifa": 12000
       },
       {
+        "barrio": "Villa Valentina",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Monik",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Sol",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Selene",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa Lourdes",
+        "tarifa": 12000
+      },
+      {
         "barrio": "Villa Venecia",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa del Rey I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Villa del Rey II",
         "tarifa": 12000
       },
       {
@@ -1419,21 +1697,121 @@
         "tarifa": 12000
       },
       {
-        "barrio": "Vista Hermosa",
-        "tarifa": 10000
+        "barrio": "Altos de Jesús",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Altos de la Metropolitana",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Bello Horizonte",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Prado de Soledad I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Prado de Soledad II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Prado de Soledad III",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad Salitre",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad Paraíso",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad Bonita",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad Camelot",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad Caribe I",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad Caribe II",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad Caribe IV",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Ciudad de los Sueños",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "La Central",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Don Bosco IV",
+        "tarifa": 12000
       },
       {
         "barrio": "Zarabanda",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "23 de Noviembre",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Si Nos Dejan",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Vía al Aeropuerto",
+        "tarifa": 12000
+      },
+      {
+        "barrio": "Zona Industrial de Soledad",
         "tarifa": 12000
       }
     ],
     "MALAMBO": [
       {
+        "barrio": "7 de Diciembre",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "23 de Septiembre",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Altos de Concorde",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Altos de Shalom",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Armonía Social",
+        "tarifa": 15000
+      },
+      {
         "barrio": "Barrio Abajo",
         "tarifa": 15000
       },
       {
-        "barrio": "Bellavista",
+        "barrio": "Bellavista I",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Bellavista II",
         "tarifa": 15000
       },
       {
@@ -1441,19 +1819,15 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Campo Magdalena",
+        "barrio": "Cañaguate",
         "tarifa": 15000
       },
       {
-        "barrio": "Caracolí",
+        "barrio": "Carrizal",
         "tarifa": 15000
       },
       {
-        "barrio": "Carrizal (Malambo)",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Centro (Malambo)",
+        "barrio": "Centro",
         "tarifa": 15000
       },
       {
@@ -1473,11 +1847,31 @@
         "tarifa": 15000
       },
       {
-        "barrio": "El Concorde Sector A",
+        "barrio": "Colombia",
         "tarifa": 15000
       },
       {
-        "barrio": "El Concorde Sector B",
+        "barrio": "Concorde Sector I",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Concorde Sector II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Concorde VI Etapa",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Cristo Rey I",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Cristo Rey II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Cristo Rey III",
         "tarifa": 15000
       },
       {
@@ -1489,7 +1883,19 @@
         "tarifa": 15000
       },
       {
-        "barrio": "El Esfuerzo (Malambo)",
+        "barrio": "El Esfuerzo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Girasol",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Manguito",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Morrito",
         "tarifa": 15000
       },
       {
@@ -1497,7 +1903,27 @@
         "tarifa": 15000
       },
       {
-        "barrio": "El Pasito (Malambo)",
+        "barrio": "El Pasito",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Pradito",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Prado",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Progreso",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Tesoro",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Gladiador",
         "tarifa": 15000
       },
       {
@@ -1505,7 +1931,27 @@
         "tarifa": 15000
       },
       {
-        "barrio": "La Popa",
+        "barrio": "La Chinita",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Esperanza",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Fe",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Luna",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Magdalena",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Manga",
         "tarifa": 15000
       },
       {
@@ -1513,7 +1959,39 @@
         "tarifa": 15000
       },
       {
+        "barrio": "La Popa",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Riviera",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Victoria I",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Victoria II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Las Margaritas",
+        "tarifa": 15000
+      },
+      {
         "barrio": "Lluvia de Oro",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Los Ángeles",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Los Ciruelos",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Los Cristales",
         "tarifa": 15000
       },
       {
@@ -1521,15 +1999,15 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Los Manguitos",
+        "barrio": "Malambito",
         "tarifa": 15000
       },
       {
-        "barrio": "Luna de Malambo",
+        "barrio": "Maranatha",
         "tarifa": 15000
       },
       {
-        "barrio": "Macrocentro Industrial",
+        "barrio": "Marquetalia",
         "tarifa": 15000
       },
       {
@@ -1537,15 +2015,31 @@
         "tarifa": 15000
       },
       {
+        "barrio": "Mi Hábitat",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Miraflores",
+        "tarifa": 15000
+      },
+      {
         "barrio": "Montecarlo",
         "tarifa": 15000
       },
       {
-        "barrio": "Parque Industrial Pimsa",
+        "barrio": "Nueva Ilusión",
         "tarifa": 15000
       },
       {
-        "barrio": "Pradito",
+        "barrio": "Palmarito",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Pinos de Maranatha",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Antonio",
         "tarifa": 15000
       },
       {
@@ -1557,11 +2051,27 @@
         "tarifa": 15000
       },
       {
-        "barrio": "San José (Malambo)",
+        "barrio": "San José",
         "tarifa": 15000
       },
       {
-        "barrio": "San Martín (Malambo)",
+        "barrio": "San Martín I",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Martín II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Martín III",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Martín IV",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Sebastián",
         "tarifa": 15000
       },
       {
@@ -1569,11 +2079,15 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Vía Batallón Vergara",
+        "barrio": "Villa Aida",
         "tarifa": 15000
       },
       {
-        "barrio": "Villa Aida",
+        "barrio": "Villa Anita",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Bertha",
         "tarifa": 15000
       },
       {
@@ -1581,11 +2095,15 @@
         "tarifa": 15000
       },
       {
-        "barrio": "Villa Concord I",
+        "barrio": "Villa Concorde I",
         "tarifa": 15000
       },
       {
-        "barrio": "Villa Concord II",
+        "barrio": "Villa Concorde II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Esperanza",
         "tarifa": 15000
       },
       {
@@ -1605,25 +2123,325 @@
         "tarifa": 15000
       },
       {
+        "barrio": "Villa Rosa",
+        "tarifa": 15000
+      },
+      {
         "barrio": "Villa Sola",
         "tarifa": 15000
+      },
+      {
+        "barrio": "Macrocentro Industrial",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Parque Industrial PIMSA",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Sector Batallón Vergara y Velasco",
+        "tarifa": 15000
+      }
+    ],
+    "GALAPA": [
+      {
+        "barrio": "12 de Septiembre",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Barrio Abajo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Barrio Arriba",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Camagüey",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Casa Grande",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Centro",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Cruz de Jubileo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Carmen",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Libertador",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "El Mohán",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Gerlein",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Inmaculada I",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Inmaculada II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Candelaria I",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Candelaria II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Esperanza",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Florida",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Magdalena",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "La Piragua",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Las Mercedes",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Las Petronitas",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Los Almendros",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Los Atardeceres",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Los Carruajes",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Los Mangos",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Manga 3 de Mayo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Manga de Juan Mina",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Manga de Pital",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Manga de Rubio",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Mundo Feliz I",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Mundo Feliz II",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Paraíso",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Pueblito Nuevo",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Salón Azul",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Antonio",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Francisco",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Luis",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Martín",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "San Roque",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Urbanización Manga de Pital",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Génesis",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Olímpica",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Olímpica Sector A",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Olímpica Sector C",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Olímpica Sector E",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Olímpica VIPA",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Sabita",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Villa Virginia",
+        "tarifa": 15000
+      },
+      {
+        "barrio": "Zona Industrial de Galapa",
+        "tarifa": 15000
+      }
+    ],
+    "LA PLAYA": [
+      {
+        "barrio": "Eduardo Santos La Playa",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Adelita de Char I Etapa",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Adelita de Char II Etapa",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Adelita de Char III Etapa",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Urbanización La Playa",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "La Cangrejera",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Las Canteras",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Maratea",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Villa del Mar",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Villa Norte",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Sector Los Pescadores I",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Sector Los Pescadores II",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Villa Polita I",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Villa Polita II",
+        "tarifa": 18000
+      },
+      {
+        "barrio": "Villa Esperanza",
+        "tarifa": 18000
       }
     ],
     "PUERTO COLOMBIA": [
       {
-        "barrio": "Alto de la Risota",
+        "barrio": "Altos de Pradomar",
         "tarifa": 30000
       },
       {
-        "barrio": "Bravito",
+        "barrio": "Altos de la Risota",
         "tarifa": 30000
       },
       {
-        "barrio": "Caujaral / Club Campestre",
+        "barrio": "Bello Mar",
         "tarifa": 30000
       },
       {
-        "barrio": "Centro (Puerto Colombia)",
+        "barrio": "Brisas del Country",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Brisas de Marahuaca",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Centro I",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Centro II",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Ciudad del Mar",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Ciudad Mallorquín",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Colinas de Pradomar",
         "tarifa": 30000
       },
       {
@@ -1631,11 +2449,59 @@
         "tarifa": 30000
       },
       {
-        "barrio": "El Carmen (Puerto)",
+        "barrio": "Costa Azul",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Country Club Villas",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Country Mar",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Ancla",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Bajito",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Campo",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Carmen",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Corzo",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Castillo de Salgar",
         "tarifa": 30000
       },
       {
         "barrio": "El Muelle",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Playón del Country",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Silencio",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "El Tamarindo",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "La Aurora",
         "tarifa": 30000
       },
       {
@@ -1647,15 +2513,91 @@
         "tarifa": 30000
       },
       {
+        "barrio": "La Rosita",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "La Unión",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "La Victoria",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Lagomar",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Lagos de Caujaral",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Las Américas",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Las Margaritas",
+        "tarifa": 30000
+      },
+      {
         "barrio": "Loma de Oro",
         "tarifa": 30000
       },
       {
-        "barrio": "Pastrana (Puerto)",
+        "barrio": "Loma Fresca",
         "tarifa": 30000
       },
       {
-        "barrio": "Pradomar Beach",
+        "barrio": "Los Manatíes",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Mar Azul",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Mara Sofía",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Miramar",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Monte Carmelo",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Norte I",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Norte II",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Parcelas del Country",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Pastrana",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Playa Modelo",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Portal del Genovés",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Pradomar",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Punta Brava",
         "tarifa": 30000
       },
       {
@@ -1663,7 +2605,7 @@
         "tarifa": 30000
       },
       {
-        "barrio": "Sabanilla Casco",
+        "barrio": "Sabanilla",
         "tarifa": 30000
       },
       {
@@ -1671,19 +2613,15 @@
         "tarifa": 30000
       },
       {
-        "barrio": "Salgar Casco Urbano",
+        "barrio": "Salgar",
         "tarifa": 30000
       },
       {
-        "barrio": "Salgar Castillo Sector",
+        "barrio": "Salsipuedes",
         "tarifa": 30000
       },
       {
-        "barrio": "Salgar Playas",
-        "tarifa": 30000
-      },
-      {
-        "barrio": "San Antonio (Puerto)",
+        "barrio": "San Antonio",
         "tarifa": 30000
       },
       {
@@ -1691,7 +2629,31 @@
         "tarifa": 30000
       },
       {
-        "barrio": "Unisabanilla Sector",
+        "barrio": "Siete de Agosto",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Sol y Mar",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Solinilla",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Sport Club",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Trankilandia",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Villa Campestre I",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Villa Campestre II",
         "tarifa": 30000
       },
       {
@@ -1703,11 +2665,15 @@
         "tarifa": 30000
       },
       {
-        "barrio": "Villa del Mar (Puerto)",
+        "barrio": "Villa del Mar",
         "tarifa": 30000
       },
       {
-        "barrio": "Villa Rosario (Puerto)",
+        "barrio": "Villa del Rosario",
+        "tarifa": 30000
+      },
+      {
+        "barrio": "Villa Encanto",
         "tarifa": 30000
       },
       {
@@ -1715,161 +2681,37 @@
         "tarifa": 30000
       },
       {
-        "barrio": "Vistamar",
+        "barrio": "Villas de Rauzán",
         "tarifa": 30000
       },
       {
-        "barrio": "Zona Hotelera Pradomar",
+        "barrio": "Vistas de Pradomar",
         "tarifa": 30000
-      }
-    ],
-    "GALAPA": [
-      {
-        "barrio": "Alfonso López (Galapa)",
-        "tarifa": 15000
       },
       {
-        "barrio": "Centro (Galapa)",
-        "tarifa": 15000
+        "barrio": "Vía Sabanilla",
+        "tarifa": 30000
       },
       {
-        "barrio": "El Carmen (Galapa)",
-        "tarifa": 15000
+        "barrio": "Sector Unisabanilla",
+        "tarifa": 30000
       },
       {
-        "barrio": "La Candelaria (Galapa)",
-        "tarifa": 15000
+        "barrio": "Ye de los Chinos",
+        "tarifa": 30000
       },
       {
-        "barrio": "La Esperanza",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Almendros (Galapa)",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Los Carruajes",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Mundo Feliz Sector A",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Mundo Feliz Sector B",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Pueblito Viejo",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Salón Azul",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Antonio (Galapa)",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Francisco (Galapa)",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Martín",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "San Roque (Galapa)",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Santa Cruz",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Villa Olimpia",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Villa Selene Etapa 1",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Villa Selene Etapa 2",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Zambrano Sector 1",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Zambrano Sector 2",
-        "tarifa": 15000
-      },
-      {
-        "barrio": "Zona Industrial Galapa",
-        "tarifa": 15000
-      }
-    ],
-    "LA PLAYA": [
-      {
-        "barrio": "Adelita de Char Sector 1",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Adelita de Char Sector 2",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Adelita de Char Sector 3",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Eduardo Santos Sector Bajo",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Eduardo Santos Sector Central",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "La Playa Sector Central",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Maratea Sector A",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Maratea Sector B",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Pescadores Sector 1",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Pescadores Sector 2",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Villa del Mar (La Playa)",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Villa Esperanza (La Playa)",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Villa Polita Sector 1",
-        "tarifa": 18000
-      },
-      {
-        "barrio": "Villa Polita Sector 2",
-        "tarifa": 18000
+        "barrio": "Zona Hotelera de Pradomar",
+        "tarifa": 30000
       }
     ]
+  },
+  "tarifas_otro": {
+    "BARRANQUILLA": 15000,
+    "SOLEDAD": 12000,
+    "MALAMBO": 15000,
+    "GALAPA": 15000,
+    "LA PLAYA": 18000,
+    "PUERTO COLOMBIA": 30000
   }
 }

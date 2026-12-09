@@ -630,9 +630,10 @@ function cupissaSelectedAccessories() {
                 totalProduct = (baseUnitPrice + colorExtra + accessoryExtra) * totalQty;
             }
 
-            const pctAnticipo = Number(p.porcentaje_anticipo ?? 20);
-            const contraEntrega = p.pago_contraentrega === true && totalQty < 6 && totalQty < Math.max(1,Number(p.cant_min_mayorista || 6));
-            const valAnticipo = contraEntrega ? 0 : Math.round(totalProduct * (pctAnticipo / 100));
+            const totalCartQty=(typeof cart!=='undefined'&&Array.isArray(cart)?cart.reduce((n,item)=>n+Number(item.cantidad||1),0):0)+totalQty;
+            const pctAnticipo = Math.max(0,Math.min(100,Number(p.porcentaje_anticipo || 20))) || (totalCartQty>=3?20:0);
+            const contraEntrega = p.pago_contraentrega === true && totalCartQty < 3 && totalQty < 6 && totalQty < Math.max(1,Number(p.cant_min_mayorista || 6));
+            const valAnticipo = contraEntrega ? 0 : totalCartQty>=3&&totalProduct>0?Math.max(1,Math.round(totalProduct * (pctAnticipo / 100))):Math.round(totalProduct * (pctAnticipo / 100));
             const depInfo = document.getElementById('wrapper-deposito-info');
             if (selectedModalidad === 'alquiler' && Number(p.valor_deposito || 0) > 0) {
                 document.getElementById('opt-val-deposito').innerText = formatCOP(Number(p.valor_deposito || 0) * totalQty);

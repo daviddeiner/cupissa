@@ -493,6 +493,8 @@
     }
   }
 
+  function mandatoryCartAdvance() { return productLines.reduce((n,line)=>n+Number(line.cantidad||0),0)>=3; }
+
   function recalculateCartAmounts() {
     const quantitiesByProduct = new Map();
     productLines.forEach(line=>quantitiesByProduct.set(line.productId,(quantitiesByProduct.get(line.productId)||0)+line.cantidad));
@@ -511,8 +513,10 @@
       );
 
       line.anticipoCalculado = Math.round(
-        line.total * ((line.pagoContraentrega && (quantitiesByProduct.get(line.productId)||0)<6 && (quantitiesByProduct.get(line.productId)||0)<line.cantidadMinimaMayorista) ? 0 : line.porcentajeAnticipo) / 100
+        line.total * ((!mandatoryCartAdvance() && line.pagoContraentrega && (quantitiesByProduct.get(line.productId)||0)<6 && (quantitiesByProduct.get(line.productId)||0)<line.cantidadMinimaMayorista) ? 0 : (mandatoryCartAdvance() && !(line.porcentajeAnticipo>0) ? 20 : line.porcentajeAnticipo)) / 100
       );
+
+      if (mandatoryCartAdvance() && line.total>0) line.anticipoCalculado=Math.max(1,line.anticipoCalculado);
 
       line.diasAlquiler =
         line.modalidad === 'ALQUILER'
@@ -1052,7 +1056,7 @@
 
   async function loadDeliveryRates() {
     try {
-      const response = await fetch('/assets/data/domicilios.json', { cache: 'no-store' });
+      const response = await fetch('/assets/data/domicilios.json?v=20261208-tarifas', { cache: 'no-store' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       deliveryRates = payload?.ciudades && typeof payload.ciudades === 'object' ? payload.ciudades : {};
@@ -1075,20 +1079,19 @@
     const panel = $(isCity ? 'customer-city-suggestions' : 'customer-neighborhood-suggestions');
     if (!input || !panel) return;
 
-    const cityKey = canonicalDeliveryCity(currentCityInputValue());
+    const cityKey = canonicalDeliveryCity(getFinalCityValue());
     const options = isCity ? DELIVERY_CITY_LABELS : getNeighborhoodOptions(cityKey);
     const query = normalizeLocationText(input.value);
     const filtered = options.filter(value => !query || normalizeLocationText(value).includes(query));
     // Permite elegir OTRO aunque no haya coincidencias con el texto escrito.
-    if (!isCity && !filtered.includes('OTRO')) filtered.push('OTRO');
-    const visible = filtered.slice(0, 45);
+    const visible = [...filtered.filter(value=>value!=='OTRO').slice(0,44),'OTRO'];
 
     if (!visible.length) {
       panel.innerHTML = '<p class="px-3 py-2 text-[11px] text-slate-400">Sin coincidencias. Puedes escribir el dato completo.</p>';
     } else {
       panel.innerHTML = visible.map(value => `
         <button type="button" role="option" aria-selected="false" data-delivery-option="${escapeHtml(value)}" class="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-pink-50 hover:text-pink-700 focus:bg-pink-50 focus:text-pink-700 focus:outline-none">
-          ${escapeHtml(value)}
+          ${escapeHtml(value==='OTRO'?(isCity?'OTRA CIUDAD / ENVÍO NACIONAL':'OTRO BARRIO'):value)}
         </button>
       `).join('');
       panel.querySelectorAll('[data-delivery-option]').forEach(option => {
@@ -1166,9 +1169,7 @@
     }
 
     const records = Array.isArray(deliveryRates[cityKey]) ? deliveryRates[cityKey] : [];
-    const matched = neighborhoodRaw !== 'OTRO'
-      ? records.find(item => normalizeLocationText(item.barrio) === neighborhood)
-      : null;
+    const matched = records.find(item => normalizeLocationText(item.barrio) === normalizeLocationText(neighborhood));
 
     if (matched && Number.isFinite(Number(matched.tarifa))) {
       const fee = Math.max(0, Number(matched.tarifa));
@@ -1658,7 +1659,7 @@
       $('checkout-advance').textContent = advanceTotal===0?'':money(advanceTotal);
     }
     const advanceRow=$('checkout-advance')?.closest('.checkout-total-row');
-    if(advanceRow){const label=advanceRow.querySelector('span');if(label)label.textContent=advanceTotal===0?'Pago contra entrega':'Anticipo disponible';}
+    if(advanceRow){const label=advanceRow.querySelector('span');if(label)label.textContent=advanceTotal===0&&!mandatoryCartAdvance()?'Pago contra entrega':'Anticipo requerido';}
 
     if ($('pay-total-value')) {
       $('pay-total-value').textContent = money(orderTotal());
@@ -1667,7 +1668,7 @@
     if ($('pay-advance-value')) {
       $('pay-advance-value').textContent = advanceTotal===0 ? 'Pagar al recibir tu pedido' : money(advanceTotal);
     }
-    if($('pay-advance-label'))$('pay-advance-label').textContent=advanceTotal===0?'Pago contra entrega':'Pagar anticipo';
+    if($('pay-advance-label'))$('pay-advance-label').textContent=advanceTotal===0&&!mandatoryCartAdvance()?'Pago contra entrega':'Anticipo requerido';
     $('pay-advance-button')?.querySelector('.checkout-pay-icon')?.classList.toggle('hidden',advanceTotal===0);
 
     const splitNote = $('split-orders-note');
@@ -2079,6 +2080,7 @@
       showStep(1);
       return;
     }
+    if(mode==='deposit' && advanceTotal===0 && mandatoryCartAdvance()){showAlert('Los pedidos de tres o más unidades requieren anticipo.');return;}
     if(mode==='deposit' && advanceTotal===0){
       paymentInProgress=true;
       try{
@@ -2123,6 +2125,7 @@
     */
 
     paymentInProgress = true;
+    if (!(await window.cupissaConfirmWompiReminder())) {paymentInProgress=false;return;}
     hideAlert();
 
     const button = $('go-to-payment-button');

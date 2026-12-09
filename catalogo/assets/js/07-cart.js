@@ -54,8 +54,11 @@ function openCartModal() {
                 grandTotal += Number(item.total || 0);
                 const product=typeof allProducts!=='undefined' && Array.isArray(allProducts)?allProducts.find(p=>String(p.id)===String(item.productId)):null;
                 const quantity=quantitiesByProduct.get(String(item.productId||''))||Number(item.cantidad||1);
-                const isContraEntrega=(product?.pago_contraentrega===true || (!product && item.pagoContraentrega===true)) && quantity<6 && quantity<Math.max(1,Number(product?.cant_min_mayorista||item.cantidadMinimaMayorista||6));
-                const lineAdvance=isContraEntrega?0:Math.round(Number(item.total||0)*Number(product?.porcentaje_anticipo??item.porcentajeAnticipo??20)/100);
+                const mandatoryAdvance=cart.reduce((n,line)=>n+Number(line.cantidad||1),0)>=3;
+                const isContraEntrega=!mandatoryAdvance&&(product?.pago_contraentrega===true || (!product && item.pagoContraentrega===true)) && quantity<6 && quantity<Math.max(1,Number(product?.cant_min_mayorista||item.cantidadMinimaMayorista||6));
+                const pct=Math.max(0,Math.min(100,Number(product?.porcentaje_anticipo||item.porcentajeAnticipo||20)));
+                const rawAdvance=Math.round(Number(item.total||0)*(mandatoryAdvance&&!(pct>0)?20:pct)/100);
+                const lineAdvance=isContraEntrega?0:mandatoryAdvance&&Number(item.total||0)>0?Math.max(1,rawAdvance):rawAdvance;
                 grandAnticipo += lineAdvance;
 
                 const card = document.createElement('div');
@@ -69,7 +72,7 @@ function openCartModal() {
                             ${item.color ? `<span>Color: ${item.color}</span>` : ''}
                             ${item.accesorio ? `<span class="inline-flex items-center gap-1">${item.accesorioFoto ? `<img src="${item.accesorioFoto}" alt="${item.accesorio}" class="w-7 h-7 object-cover rounded-md border">` : ''}Accesorio: ${item.accesorio}</span>` : ''}
                         </div>
-                        <div class="font-bold fuchsia-text mt-1">${formatCOP(item.total)} ${isContraEntrega?'· PAGO CONTRA ENTREGA':`(Anticipo: ${formatCOP(lineAdvance)})`}</div>
+                        <div class="font-bold fuchsia-text mt-1">${formatCOP(item.total)} ${isContraEntrega?'· PAGO CONTRA ENTREGA':`(Anticipo requerido: ${formatCOP(lineAdvance)})`}</div>
                         ${item.modalidad === 'ALQUILER' && Number(item.deposito || 0) > 0 ? `<div class="text-[10px] text-amber-700 font-semibold mt-1">Depósito reembolsable: ${formatCOP(item.deposito)}</div>` : ''}
                     </div>
                     <div class="flex items-center space-x-2">
