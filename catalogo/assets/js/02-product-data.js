@@ -98,21 +98,19 @@ function shuffleArray(array) {
         // Garantiza que la selección del administrador esté disponible en la
         // primera carga, independientemente de la página aleatoria consultada.
         async function fetchInitialFeaturedSeasonRows() {
-            const season = String(configuredFeaturedSeason || '').trim();
-            if (!season || !hasFeaturedSeasonConfiguration) return [];
-            const base = () => supabaseClient.from('productos')
-                .select(CUPISSA_CATALOG_PRODUCT_FIELDS).eq('oculto', false);
-            const [single, multiple] = await Promise.all([
-                base().ilike('temporada', season).limit(90),
-                base().contains('temporadas', [season]).limit(90)
-            ]);
-            if (single.error) console.warn('Temporada singular:', single.error);
-            if (multiple.error) console.warn('Temporadas múltiples:', multiple.error);
-            const unique = new Map();
-            [...(single.data || []), ...(multiple.data || [])].forEach(row => {
-                if (row?.id != null) unique.set(String(row.id), row);
-            });
-            return selectVariedFeaturedProducts([...unique.values()], 5).map(p => p);
+            const seasons = configuredFeaturedSeasonNames();
+            if (!seasons.length || !hasFeaturedSeasonConfiguration) return [];
+            const base = () => supabaseClient.from('productos').select(CUPISSA_CATALOG_PRODUCT_FIELDS).eq('oculto', false);
+            const results = await Promise.all(seasons.map(async season => {
+                const [single,multiple]=await Promise.all([base().ilike('temporada',season).limit(90),base().contains('temporadas',[season]).limit(90)]);
+                const unique=new Map();
+                [...(single.data||[]),...(multiple.data||[])].forEach(row=>{if(row?.id!=null)unique.set(String(row.id),row);});
+                return selectVariedFeaturedProducts([...unique.values()],5);
+            }));
+            return [...new Map(results.flat().map(row=>[String(row.id),row])).values()];
+        }
+        function configuredFeaturedSeasonNames(){
+            return (Array.isArray(configuredFeaturedSeason)?configuredFeaturedSeason:[configuredFeaturedSeason]).map(v=>String(v||'').trim().toUpperCase()).filter(Boolean);
         }
         // Leer etiquetas ligeras de todas las publicaciones para obtener representantes
         // de cada mundo, categoría, subcategoría y temporada desde la primera carga.
@@ -546,15 +544,11 @@ function shuffleArray(array) {
             hasFeaturedSeasonConfiguration = false;
             configuredFeaturedSeason = '';
             try {
-                const { data, error } = await supabaseClient
-                    .from('configuracion_destacados_web')
-                    .select('temporada_destacada')
-                    .eq('id', 1)
-                    .maybeSingle();
-                if (error) throw error;
-                hasFeaturedSeasonConfiguration = true;
-                configuredFeaturedSeason = String(data?.temporada_destacada || '')
-                    .trim().toUpperCase();
+                let result = await supabaseClient.from('configuracion_destacados_web').select('temporada_destacada,temporadas_destacadas').eq('id',1).maybeSingle();
+                if(result.error) result=await supabaseClient.from('configuracion_destacados_web').select('temporada_destacada').eq('id',1).maybeSingle();
+                if(result.error) throw result.error;
+                hasFeaturedSeasonConfiguration=true;
+                configuredFeaturedSeason=Array.isArray(result.data?.temporadas_destacadas)?result.data.temporadas_destacadas:result.data?.temporada_destacada||'';
             } catch (error) {
                 console.warn('No fue posible leer la temporada elegida por CUPISSA ADMIN:', error);
                 // Si la tabla aún no se ha creado, mantiene el comportamiento anterior del catálogo.
@@ -777,9 +771,19 @@ function updateFeaturedSeasonProducts(forceShuffle = false) {
     // Si ADMIN ya guardó una selección, esa temporada tiene prioridad absoluta.
     // Un valor NULL guardado significa que no se mostrarán destacados.
     if (hasFeaturedSeasonConfiguration) {
-        chosenName = configuredFeaturedSeason && seasonGroups.has(configuredFeaturedSeason)
-            ? configuredFeaturedSeason
-            : '';
+        const names=configuredFeaturedSeasonNames().filter(name=>seasonGroups.has(name));
+        const combinedName=names.join(' · ');
+        if(combinedName!==featuredSeasonName || !featuredSeasonProducts.length || forceShuffle){
+            const groups=names.map(name=>selectVariedFeaturedProducts(seasonGroups.get(name),5));
+            const selected=[],seen=new Set();
+            const maxFeatured=Math.max(5,names.length);
+            for(let i=0;i<5 && selected.length<maxFeatured;i++)for(const group of groups){
+                const item=group[i]; if(!item||seen.has(String(item.id)))continue;
+                seen.add(String(item.id));selected.push(item);if(selected.length>=maxFeatured)break;
+            }
+            featuredSeasonName=combinedName;featuredSeasonProducts=selected;
+        }
+        return;
     } else {
         // Compatibilidad temporal con el catálogo anterior si la tabla aún no existe.
         const month = new Date().getMonth() + 1;

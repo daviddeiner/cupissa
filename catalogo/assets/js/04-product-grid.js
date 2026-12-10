@@ -102,36 +102,31 @@ function renderSeasonFeatured() {
         return;
     }
     section.classList.remove('hidden');
-    const selectFeaturedSeason = () => {
-        if (!featuredSeasonName) return;
+    const names=hasFeaturedSeasonConfiguration?configuredFeaturedSeasonNames():[featuredSeasonName];
+    const selectFeaturedSeason = (season=names[0]) => {
+        if (!season) return;
         activeMundo = 'TODOS';
         activeCategoria = 'TODAS';
         activeSubcategoria = 'TODAS';
         const search = document.getElementById('smart-search-input');
         if (search) search.value = '';
-        filterByTemporada(String(featuredSeasonName).trim().toUpperCase());
+        filterByTemporada(season);
     };
-    // El encabezado completo selecciona la temporada; las tarjetas conservan su modal.
     const heading = section.querySelector('h1, h2, h3, [data-season-heading]') || section.querySelector('header');
-    [heading, name].filter(Boolean).forEach(target => {
-        target.style.cursor = 'pointer';
-        target.title = 'Ver todos los productos de la temporada destacada';
-        target.setAttribute('role', 'button');
-        target.tabIndex = 0;
-        target.onclick = selectFeaturedSeason;
-        target.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectFeaturedSeason(); } };
-    });
-    section.onclick = event => {
-        // Favoritos, carrito, tarjetas y fotografías mantienen su comportamiento.
-        if (event.target.closest('#season-featured-grid, button, a, input')) return;
-        selectFeaturedSeason();
-    };
-    if (name) {
-        name.textContent = featuredSeasonName ? `· ${featuredSeasonName}` : '';
-        name.style.cursor = featuredSeasonName ? 'pointer' : '';
-        name.setAttribute('role', 'button');
-        name.tabIndex = 0;
-        name.title = 'Ver todos los productos de esta temporada';
+    if(heading){
+        heading.style.cursor=names.length===1?'pointer':'';
+        heading.onclick=names.length===1?()=>selectFeaturedSeason(names[0]):null;
+        heading.onkeydown=names.length===1?event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFeaturedSeason(names[0]);}}:null;
+        if(names.length===1){heading.setAttribute('role','button');heading.tabIndex=0;heading.title='Ver productos de la temporada';}
+        else{heading.removeAttribute('role');heading.removeAttribute('tabindex');heading.removeAttribute('title');}
+    }
+    section.onclick=null;
+    if(name){
+        name.replaceChildren(); name.removeAttribute('role');name.removeAttribute('tabindex');name.removeAttribute('title');name.onclick=null;name.onkeydown=null;name.style.cursor='';
+        for(const season of names){
+            const button=document.createElement('button');button.type='button';button.textContent='· '+season;button.className='inline-block underline decoration-dotted mr-2';
+            button.onclick=event=>{event.stopPropagation();selectFeaturedSeason(season);};name.appendChild(button);
+        }
     }
     // Conservar las tarjetas destacadas existentes cuando se añade otro lote.
     // No borrar la grilla antes de comparar la lista actual.

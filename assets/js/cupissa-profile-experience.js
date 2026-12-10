@@ -418,15 +418,15 @@
       const ids=candidates.map(p=>String(p.id));
       const [ranking,featured,signals]=await Promise.allSettled([
         db().rpc('cupissa_obtener_ranking_productos_web',{p_product_ids:ids}),
-        db().from('configuracion_destacados_web').select('temporada_destacada').eq('id',1).maybeSingle(),
+        db().from('configuracion_destacados_web').select('temporada_destacada,temporadas_destacadas').eq('id',1).maybeSingle().then(r=>r.error?db().from('configuracion_destacados_web').select('temporada_destacada').eq('id',1).maybeSingle():r),
         db().rpc('cupissa_senales_catalogo',{p_product_ids:ids})
       ]);
       const quantities=new Map((ranking.value?.data||[]).map(row=>[String(row.product_id),Number(row.total_compras)||0]));
       const flags=new Map((signals.value?.data||[]).map(row=>[String(row.producto_id),row]));
-      const season=String(featured.value?.data?.temporada_destacada||'').trim().toUpperCase();
+      const cfg=featured.value?.data; const seasons=(Array.isArray(cfg?.temporadas_destacadas)?cfg.temporadas_destacadas:[cfg?.temporada_destacada]).map(t=>String(t||'').trim().toUpperCase()).filter(Boolean);
       const sorted=candidates.map(p=>{
         const id=String(p.id),flag=flags.get(id);
-        const priority=Number(p.black_friday_pct)>0||flag?.es_temporada_destacada===true||(!!season&&[p.temporada,...(Array.isArray(p.temporadas)?p.temporadas:[])].some(t=>String(t||'').trim().toUpperCase()===season));
+        const priority=Number(p.black_friday_pct)>0||flag?.es_temporada_destacada===true||[p.temporada,...(Array.isArray(p.temporadas)?p.temporadas:[])].some(t=>seasons.includes(String(t||'').trim().toUpperCase()));
         return {id,priority,sales:Math.max(quantities.get(id)||0,flag?.es_mas_vendido===true?1:0)};
       }).filter(p=>p.sales>0).sort((a,b)=>Number(b.priority)-Number(a.priority)||b.sales-a.sales||a.id.localeCompare(b.id));
       let ordinary=0;

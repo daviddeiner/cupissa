@@ -25,9 +25,9 @@
   const inCatalog=()=>typeof rawProducts!=='undefined'&&Array.isArray(rawProducts);
   const productById=id=>inCatalog()?rawProducts.find(p=>String(p.id)===String(id)):null;
   const isFeatured=p=>{
-    const season=typeof featuredSeasonName==='string'?featuredSeasonName:'';
+    const seasons=typeof configuredFeaturedSeasonNames==='function'&&typeof hasFeaturedSeasonConfiguration!=='undefined'&&hasFeaturedSeasonConfiguration?configuredFeaturedSeasonNames():[typeof featuredSeasonName==='string'?featuredSeasonName:''];
     if(typeof featuredSeasonProducts!=='undefined'&&featuredSeasonProducts.some(item=>String(item.id)===String(p.id)))return true;
-    return Boolean(season)&&[p.temporada,...(Array.isArray(p.temporadas)?p.temporadas:[])].some(t=>String(t||'').trim().toUpperCase()===season.trim().toUpperCase());
+    return [p.temporada,...(Array.isArray(p.temporadas)?p.temporadas:[])].some(t=>Boolean(t)&&seasons.includes(String(t||'').trim().toUpperCase()));
   };
   function decorate(card,p) {
     if(!card||!p) return;
