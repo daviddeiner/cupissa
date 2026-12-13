@@ -415,6 +415,30 @@
     <loc>https://cupissa.com/categoria/disfraces/temporada/navidad</loc>
   </url>
   <url>
+    <loc>https://cupissa.com/categoria/duos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/duos/subcategoria/madre-e-hija</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/duos/subcategoria/madre-e-hija/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/duos/subcategoria/padre-e-hijo</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/duos/subcategoria/padre-e-hijo/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/duos/subcategoria/pareja</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/duos/subcategoria/pareja/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/duos/temporada/all-year</loc>
+  </url>
+  <url>
     <loc>https://cupissa.com/categoria/estolas</loc>
   </url>
   <url>
@@ -646,6 +670,12 @@
     <loc>https://cupissa.com/categoria/ropa/subcategoria/pijamas/temporada/navidad</loc>
   </url>
   <url>
+    <loc>https://cupissa.com/categoria/ropa/subcategoria/tops</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/ropa/subcategoria/tops/temporada/all-year</loc>
+  </url>
+  <url>
     <loc>https://cupissa.com/categoria/ropa/subcategoria/vestidos</loc>
   </url>
   <url>
@@ -704,6 +734,9 @@
   </url>
   <url>
     <loc>https://cupissa.com/categoria/tutus/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/categoria/tutus/temporada/navidad</loc>
   </url>
   <url>
     <loc>https://cupissa.com/categoria/uniformes</loc>
@@ -820,6 +853,12 @@
     <loc>https://cupissa.com/damas/ropa/temporada/navidad</loc>
   </url>
   <url>
+    <loc>https://cupissa.com/damas/ropa/tops</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/ropa/tops/temporada/all-year</loc>
+  </url>
+  <url>
     <loc>https://cupissa.com/damas/ropa/vestidos</loc>
   </url>
   <url>
@@ -868,6 +907,12 @@
     <loc>https://cupissa.com/damas/subcategoria/skincare/temporada/all-year</loc>
   </url>
   <url>
+    <loc>https://cupissa.com/damas/subcategoria/tops</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/subcategoria/tops/temporada/all-year</loc>
+  </url>
+  <url>
     <loc>https://cupissa.com/damas/subcategoria/vestidos</loc>
   </url>
   <url>
@@ -905,6 +950,9 @@
   </url>
   <url>
     <loc>https://cupissa.com/damas/tutus/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/damas/tutus/temporada/navidad</loc>
   </url>
   <url>
     <loc>https://cupissa.com/damas/vestuarios</loc>
@@ -982,16 +1030,61 @@
     <loc>https://cupissa.com/familia/conjuntos/temporada/navidad</loc>
   </url>
   <url>
+    <loc>https://cupissa.com/familia/duos</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/duos/madre-e-hija</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/duos/madre-e-hija/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/duos/padre-e-hijo</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/duos/padre-e-hijo/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/duos/pareja</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/duos/pareja/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/duos/temporada/all-year</loc>
+  </url>
+  <url>
     <loc>https://cupissa.com/familia/subcategoria/camisetas</loc>
   </url>
   <url>
     <loc>https://cupissa.com/familia/subcategoria/camisetas/temporada/navidad</loc>
   </url>
   <url>
+    <loc>https://cupissa.com/familia/subcategoria/madre-e-hija</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/subcategoria/madre-e-hija/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/subcategoria/padre-e-hijo</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/subcategoria/padre-e-hijo/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/subcategoria/pareja</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/subcategoria/pareja/temporada/all-year</loc>
+  </url>
+  <url>
     <loc>https://cupissa.com/familia/subcategoria/pijamas</loc>
   </url>
   <url>
     <loc>https://cupissa.com/familia/subcategoria/pijamas/temporada/navidad</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/familia/temporada/all-year</loc>
   </url>
   <url>
     <loc>https://cupissa.com/familia/temporada/navidad</loc>
@@ -1741,6 +1834,12 @@
     <loc>https://cupissa.com/subcategoria/juegos-de-bano/temporada/navidad</loc>
   </url>
   <url>
+    <loc>https://cupissa.com/subcategoria/madre-e-hija</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/subcategoria/madre-e-hija/temporada/all-year</loc>
+  </url>
+  <url>
     <loc>https://cupissa.com/subcategoria/mamelucos</loc>
   </url>
   <url>
@@ -1783,6 +1882,18 @@
     <loc>https://cupissa.com/subcategoria/pad-mouse/temporada/all-year</loc>
   </url>
   <url>
+    <loc>https://cupissa.com/subcategoria/padre-e-hijo</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/subcategoria/padre-e-hijo/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/subcategoria/pareja</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/subcategoria/pareja/temporada/all-year</loc>
+  </url>
+  <url>
     <loc>https://cupissa.com/subcategoria/pijamas</loc>
   </url>
   <url>
@@ -1823,6 +1934,12 @@
   </url>
   <url>
     <loc>https://cupissa.com/subcategoria/tiaras/temporada/all-year</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/subcategoria/tops</loc>
+  </url>
+  <url>
+    <loc>https://cupissa.com/subcategoria/tops/temporada/all-year</loc>
   </url>
   <url>
     <loc>https://cupissa.com/subcategoria/tote-bags</loc>
@@ -2197,6 +2314,12 @@
     <loc>https://cupissa.com/producto/036679e0-a879-40df-97b8-a972d5afa640/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795906967883_lx9rpuq.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/03677edb-bf92-41a0-9e27-291ad793a02a/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100081076_0atx2n0.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2845,6 +2968,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/0ae43a6a-90d8-42e0-b352-0fbcd389cafc/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099138704_lw3ux23.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/0b06bcf0-aeed-4bfb-9d55-f8430c54b094/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099890816_7zj3muf.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/0b088cff-800f-446d-af89-e6028fbe5097/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796836169290_sfha67t.jpg</image:loc>
@@ -3361,9 +3496,30 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/112b7af1-94d6-491b-bebf-9f27aac790da/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086966421_9zvlcoo.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/112ec9a2-cd45-4cf8-9d86-61eee91fbe98/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795806999843_zsq0d8h.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/113fbe33-0be1-4a86-999e-d1a979c50d9d/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075869_4kundzc.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075847_b8vyxjn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075857_u4mwwsr.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088092234_7ift1xb.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -3559,6 +3715,27 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/14657b8c-5889-4da8-a22c-b04aad850cf9/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348537_fziakz0.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348545_rcfen9p.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348553_3mua0xw.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088351596_roi9nyo.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/14658d27-9254-45f0-b68f-9733a7d250f5/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086607289_3qxz41o.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/146e194f-2fcf-41ea-bd11-81099741c598/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795562796876_szdsu0p.jpg</image:loc>
@@ -3652,6 +3829,12 @@
     <loc>https://cupissa.com/producto/15254733-c15c-4473-93c5-d7bd07dd15e4/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794931889952_1ds1nko.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/159761d0-116c-4308-90ef-8bcadf3d04af/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087213333_gtau1ms.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -4147,6 +4330,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/1c30f610-14d1-44ce-beae-0f990cdbd41a/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159714_61jsxkn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159719_902yls9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159723_wxpq8oc.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088162147_803g7dx.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/1c3849c7-707e-4488-b46f-245f85202267/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795214943983_lgl9te8.jpg</image:loc>
@@ -4174,6 +4372,12 @@
     <loc>https://cupissa.com/producto/1ca139e5-9c2c-4279-a14d-8d18488a320a/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794755069458_ixm7iv7.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/1ce40cb7-9a4b-4693-92f9-c9b331141e16/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086701860_u1rnt1p.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -4921,6 +5125,12 @@
     <loc>https://cupissa.com/producto/26a0b77e-ca55-46ef-beaf-af3a92e82b6c/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796762799410_0ipotj3.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/26f8692c-568f-4b17-97d7-36cfb88acf61/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099759536_gcy0o7s.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -5827,6 +6037,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/310d6f3b-0ffb-49a0-9abd-b5c39cba1047/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099662747_jyciluw.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/311b0a89-76b8-4b5a-bd8b-e431118e7c68/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795565193183_iozvtgq.jpg</image:loc>
@@ -6331,6 +6547,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/363231c7-5066-4f94-9c85-eb035f9afaeb/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100265936_c2sgy9g.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/363e3832-9036-4394-a483-3c46403ede36/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794763010438_ocqdzja.jpg</image:loc>
@@ -6514,6 +6736,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/38f204f5-2a05-4e12-a1f3-8d680521e067/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712787_31czq6t.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712780_dplvym5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712794_f0a8r5n.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087714717_6ts1uts.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/391285c4-7293-40ab-8fd3-9b35aa092146/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795209018710_n4gg8os.jpg</image:loc>
@@ -6622,6 +6859,12 @@
     <loc>https://cupissa.com/producto/3a2c9964-449d-47be-9241-089b2e2ec261/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794184164165_1kccqb7.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/3a7cd545-4462-4701-8a3d-7f0d1b7d0d4e/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099950444_yauelbf.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -7198,6 +7441,21 @@
     <loc>https://cupissa.com/producto/4003c009-21c3-462e-aa6c-21870fd30f1d/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796836348758_4kvrxu6.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/407c00ea-27f9-48e6-982e-79d72e8bbfb1/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617298_g4tendd.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617293_cms59f1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617296_7c1vss9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087620027_3hg04gd.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -8212,6 +8470,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/4cb1e2e9-56e9-4fa2-9596-b4bdc6505d9b/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088092234_7ift1xb.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075847_b8vyxjn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075857_u4mwwsr.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075869_4kundzc.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/4ccaff29-8bc2-46c5-b6ec-ca9e5cf2a244/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794175726272_k5nt2d9.jpg</image:loc>
@@ -8488,6 +8761,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/505b2a35-e5e0-43f3-b345-368f4ac51e24/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100388131_c4whjjn.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/507db655-b153-4361-b7b9-8fa546b3544f/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794184491140_4tome9d.jpg</image:loc>
@@ -8665,6 +8944,21 @@
     <loc>https://cupissa.com/producto/51e686f8-de10-487c-8611-273b2c52c59f/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796763367986_4ftc9ui.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/51eaec6a-9594-4278-93ef-03f673a3f591/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427175_dqg09v5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427159_s5kakoq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427168_8e3iigq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088431570_ql5spoo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -9163,6 +9457,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/5716b327-ce5a-422d-89f4-cec7c5370872/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797098587992_kk01163.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/575d6ef9-483b-42fe-a778-7d6e9be8ae6d/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797032523905_7sc67dx.jpg</image:loc>
@@ -9289,6 +9589,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/59c17836-6504-44e8-bad3-72eac1101aa3/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086825162_fw5y39v.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/59f1374d-63f1-4757-beb9-8e4d55e48d19/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796761638374_kbye235.jpg</image:loc>
@@ -9298,6 +9604,12 @@
     <loc>https://cupissa.com/producto/5a0dd70a-0b2e-403a-aadc-a7047c3f664b/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794181290655_91gpl56.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/5a111095-3cb1-4930-b79c-d2913b684952/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086654778_rbjp6fl.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -9346,6 +9658,21 @@
     </image:image>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794525005944_7kpc7a1.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/5abbb51a-0b3f-4f67-bb97-5e303a3ce5c9/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075847_b8vyxjn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075857_u4mwwsr.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075869_4kundzc.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088092234_7ift1xb.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -9571,6 +9898,21 @@
     <loc>https://cupissa.com/producto/5dfce33e-3ba9-4f35-89cf-18c8b5d94989/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795905496487_93cwanr.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/5e1508cc-ce00-458b-8d6d-56b69e83a61f/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465322_pimb1no.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465332_eli7zou.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465342_kwapucr.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087467289_w9ajg00.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -9898,6 +10240,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/61174b30-24c4-4ec1-b1ca-adacc6fc7699/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087088830_2l6a9fj.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/613829ba-b86c-4e18-aab0-7dccb460a8ec/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794928750958_3vc037g.jpg</image:loc>
@@ -10207,6 +10555,27 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/64da0f5e-ce62-4ddf-af72-506542d2b4fd/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086908112_z5yead2.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/654bf66a-0d42-4c8f-bc1e-9fdf5072f491/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427159_s5kakoq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427168_8e3iigq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427175_dqg09v5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088431570_ql5spoo.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/654d3f02-3cbc-49d3-acf5-e64ceb2cb809/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794266414582_nwyxex4.jpg</image:loc>
@@ -10495,6 +10864,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/687527bf-652a-47b7-a28f-bf4a0e0682e6/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088431570_ql5spoo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427159_s5kakoq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427168_8e3iigq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427175_dqg09v5.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/688a7b55-b242-47be-b528-2825852c4ea7/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795132712379_tvxo2pq.jpg</image:loc>
@@ -10552,6 +10936,12 @@
     </image:image>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795126880115_pyqodrz.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/68df6b35-8aea-4d80-b843-3f0818fa181f/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087124518_fydb7tv.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -10657,6 +11047,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/6a10e6f0-d75b-4f45-8368-f9690c15dec6/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099442057_cussp49.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/6a385072-053d-4ba0-816c-fc87048a2a91/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797013290825_j7axcz1.jpg</image:loc>
@@ -10738,6 +11134,21 @@
     <loc>https://cupissa.com/producto/6addf936-e5d3-4b7d-82a0-d3ebfeac30cc/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794951675881_g0sgx9w.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/6b25c57c-e904-4186-a0dd-5ca2325d3658/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159723_wxpq8oc.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159714_61jsxkn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159719_902yls9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088162147_803g7dx.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -10855,6 +11266,12 @@
     <loc>https://cupissa.com/producto/6d361ee6-769b-4563-8e09-526c91736a70/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794170058260_fe0eig2.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/6d3e58b4-588e-49ba-a9fc-d69c51a525fa/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099007451_ke0xqos.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -11110,6 +11527,12 @@
     <loc>https://cupissa.com/producto/7043831b-b9fd-4f92-ac8d-ebb27f845739/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794175581450_ojz7dz0.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/70541c26-56b5-4daf-b9d1-f5b36c2a8547/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100339832_p6udd5e.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -11458,6 +11881,21 @@
     <loc>https://cupissa.com/producto/73caedaf-fa51-43b1-97c9-2c2faed9d897/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794693418501_xckr1no.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/73d36fc6-0163-40b0-8979-3ef557d273df/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348553_3mua0xw.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348537_fziakz0.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348545_rcfen9p.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088351596_roi9nyo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -11872,6 +12310,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/76e81d3e-cb13-4a85-be2a-252ae6991dd8/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251292_15llsli.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251286_kdbkkny.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251297_8sbzo79.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088254977_asaogon.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/76eba12a-6644-4852-b7fd-67cbdcea4bf9/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794693427716_a1iblix.jpg</image:loc>
@@ -11947,6 +12400,27 @@
     <loc>https://cupissa.com/producto/77ee9ba7-bdea-4e32-80c2-c935f7e23ed0/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794928938730_f14rm79.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/781a4f11-2d66-43ad-b7d2-e6286f6fafa6/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099577310_o64d0jv.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/783db0d2-2675-4d98-8154-a3fb4e0a7e38/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088254977_asaogon.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251286_kdbkkny.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251292_15llsli.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251297_8sbzo79.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -12772,6 +13246,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/827347b3-f23d-4a09-a027-29a849077e53/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099817003_nybocs9.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/82872b7f-7566-4fab-9395-80852d70c2ad/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795137957287_l3i94kf.jpg</image:loc>
@@ -12943,6 +13423,27 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/844b0b18-cb29-4a78-bb64-0ea5ebced439/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100148651_46og5xx.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/84565dc4-ca97-4615-a6fa-56ef54605400/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427168_8e3iigq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427159_s5kakoq.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088427175_dqg09v5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088431570_ql5spoo.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/8460f43b-d58f-4f83-b0da-9f8c0b46450e/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794171475833_wy5o9bh.jpg</image:loc>
@@ -12964,6 +13465,12 @@
     <loc>https://cupissa.com/producto/849e3efe-2cf4-462b-87ab-e20a9d40fc7e/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795807860559_7jh3fc7.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/84afd0e2-eb6c-46cc-b7dd-188a9f57259f/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086869252_vf0sf34.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -13114,6 +13621,21 @@
     <loc>https://cupissa.com/producto/85b0ec6c-5cf9-40b5-b850-d37d2fd22210/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794277717941_svf2poz.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/85b1e782-cfd3-4da9-843e-d16a49c25f1f/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712780_dplvym5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712787_31czq6t.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712794_f0a8r5n.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087714717_6ts1uts.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -13537,6 +14059,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/8adddf5d-c19c-463c-83b9-cfe8c4d3a79b/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100516988_q05n854.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/8af84139-3942-4577-8fda-0727481b907c/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794172601413_o3tvwts.jpg</image:loc>
@@ -13696,6 +14224,12 @@
     <loc>https://cupissa.com/producto/8debdb00-79d1-46a8-8bf1-7b6495a963f1/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794753906034_t709tbg.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/8e725a6b-7cd3-4c61-afc9-02400e8d7f85/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099073611_cln7rgw.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -14245,6 +14779,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/936bb6b2-db00-4e34-aebb-7896d5c9b001/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075857_u4mwwsr.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075847_b8vyxjn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088075869_4kundzc.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088092234_7ift1xb.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/9372f3f0-06a2-40cc-922e-d62803e243fa/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794172741479_s75hbeh.jpg</image:loc>
@@ -14770,6 +15319,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/9b2ab827-0016-404a-a3db-62912713eb14/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251286_kdbkkny.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251292_15llsli.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251297_8sbzo79.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088254977_asaogon.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/9b2bc69a-8452-4b66-9a76-f0809f8e4cb1/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795111730985_44fp9ce.jpg</image:loc>
@@ -14875,6 +15439,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/9c3139cf-5d0e-4f1c-8b37-c3b51143447e/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087255732_lwtk378.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/9c8e45ca-2f73-4b06-840c-7118dbe755b4/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794753916253_iit3c6n.jpg</image:loc>
@@ -14959,6 +15529,27 @@
     <loc>https://cupissa.com/producto/9e76a9e4-6121-48a4-8cd5-21d65ed24d02/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796761638373_tue2jyl.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/9e8bac78-42bf-4f33-9694-2a2d4a46cc5b/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087169592_p8nqs61.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/9eaca568-785f-4d0f-a3b9-eb053bb3cc70/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348545_rcfen9p.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348537_fziakz0.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348553_3mua0xw.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088351596_roi9nyo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -15058,6 +15649,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/9f370d3a-6495-4e57-afb0-da8f186d380e/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159719_902yls9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159714_61jsxkn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159723_wxpq8oc.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088162147_803g7dx.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/9f3a2fd2-1e7a-446f-a053-74b2fd204371/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795211437929_w2tvp6e.jpg</image:loc>
@@ -15124,9 +15730,30 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/a0873fb3-d4f3-4e57-88c1-bd448e76ffd5/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086472928_5jppxse.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/a08bf46c-e400-4bb5-b05a-35f5d3b6c370/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794850490117_4t2qz9o.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/a08c41ef-423e-4a7f-b208-b65eb4a9e573/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617296_7c1vss9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617293_cms59f1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617298_g4tendd.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087620027_3hg04gd.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -15253,6 +15880,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/a31441e7-8db6-4d86-a9df-44030d5987fc/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087714717_6ts1uts.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712780_dplvym5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712787_31czq6t.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712794_f0a8r5n.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/a32c33ff-c12e-45a7-9a35-2de02ebed35b/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797009533477_awlz0ec.jpg</image:loc>
@@ -15307,6 +15949,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/a339e38d-646c-4be8-8598-8b66e37974ab/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712794_f0a8r5n.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712780_dplvym5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087712787_31czq6t.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087714717_6ts1uts.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/a3465c83-a7f4-45a0-93c8-e5d56909db5d/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794170831580_pbv3k3j.jpg</image:loc>
@@ -15340,6 +15997,12 @@
     <loc>https://cupissa.com/producto/a3f4876d-8fea-4100-a47a-78c09fbe970c/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794279328223_pnek5zy.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/a4057cf9-af6d-4b47-8595-cf28495ffdff/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100870585_c56sjzk.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -15421,6 +16084,12 @@
     <loc>https://cupissa.com/producto/a5d1e800-6170-44c4-86d1-57d716633097/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794927776674_zrhb2j8.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/a5efb30b-8bae-4a8c-a513-ceb95ad858c1/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099382479_z4vyn2c.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -15514,6 +16183,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/a751fb16-2b14-4ee7-8949-abef72712f5f/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087011604_9q6u4hl.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/a75ff3e2-242c-4278-a28a-2eae93d37d4a/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796763366496_lmk7d5l.jpg</image:loc>
@@ -15571,6 +16246,21 @@
     </image:image>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795125859724_dq36bhp.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/a7d08009-ab71-44c0-9caa-4ea4e089a983/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087939230_vjye7jy.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087939240_pxhc0o5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087939250_33dlsn0.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087941996_z1bwtnc.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -15676,6 +16366,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/a9ac8279-19af-46d4-89d9-b011a8eb80a0/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099709556_33f686l.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/a9b24074-eb38-40d8-a2d7-6dba302e5365/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794692176160_xhp56ir.jpg</image:loc>
@@ -15715,6 +16411,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/aa171a93-bd23-459d-85af-3f108a7983d0/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087620027_3hg04gd.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617293_cms59f1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617296_7c1vss9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617298_g4tendd.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/aa22588b-9293-4f33-9e3c-8a9cd1b4baee/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794171047001_zn9wdls.jpg</image:loc>
@@ -15730,6 +16441,12 @@
     <loc>https://cupissa.com/producto/aa3c5f21-c171-4647-8aa0-b5ddb16807a0/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794229856936_0dhzgoo.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/aa5872ea-6317-417b-ab6e-c5cf8d1e0589/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100203613_vz5oj23.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -16126,6 +16843,12 @@
     </image:image>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794159651811_iez34ld.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/b006b5f7-b09d-4679-a4d1-f8ce3078f34b/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099190167_amblnie.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -16738,6 +17461,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/b5d00caa-68fa-47cb-8a61-63a39fd84b99/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797098766915_zag17v2.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/b5da6330-8316-4969-9f71-53b47e732cb7/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794951683694_qb18qri.jpg</image:loc>
@@ -16906,6 +17635,12 @@
     </image:image>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796837319562_9e3k6j8.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/b7e314f4-6725-4d12-99b7-17d3e9a75f7d/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100702658_droc1kw.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -17215,6 +17950,21 @@
     </image:image>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797010629670_4q2r6j4.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/bc0894fc-1d0c-4e16-89ad-e156754cd99b/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251297_8sbzo79.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251286_kdbkkny.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088251292_15llsli.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088254977_asaogon.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -17608,6 +18358,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/c17928c1-912c-4a4c-baff-48427f840f80/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100760925_7ptsr4e.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/c17c2283-e211-445b-8858-6edb97e54b47/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794277117601_m0fkl0j.jpg</image:loc>
@@ -17959,6 +18715,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/c5433653-03ca-45f2-845f-cac86ad75cd4/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100451784_lt9hxvd.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/c5525f4f-8483-4955-af42-314a6f6d4af6/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794231825871_rt2sdev.jpg</image:loc>
@@ -17974,6 +18736,21 @@
     <loc>https://cupissa.com/producto/c5ff9a3f-3142-49ab-b69b-2b93f9cdb8a9/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794181287877_blti852.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/c6793567-7bcf-4877-9578-c020c40c4556/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088162147_803g7dx.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159714_61jsxkn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159719_902yls9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088159723_wxpq8oc.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -18304,6 +19081,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/c911868b-e7a7-4541-950d-b7109f12a1ee/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099324994_5jkwmv4.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/c964ce07-b559-4ef0-97b6-d7470ea970fb/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795212508758_l5wmut1.jpg</image:loc>
@@ -18556,6 +19339,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/ccacf8d1-beff-463c-9e21-c7c43a0a07dc/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086787217_dutwe1e.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/ccb6476d-7b07-44c0-935f-8fd5528e61cb/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794760439007_6qcp79k.jpg</image:loc>
@@ -18613,6 +19402,21 @@
     <loc>https://cupissa.com/producto/ccff5499-8350-4484-a2cf-481cdb391bbb/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797030179553_2bp3pe8.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/cd54b440-716a-48aa-b97d-2d6c97be23bc/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465332_eli7zou.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465322_pimb1no.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465342_kwapucr.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087467289_w9ajg00.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -18829,6 +19633,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/cfc33f58-5691-4ffe-9c91-90ded38afd65/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797086741842_kequo8i.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/d040983f-ade6-45d3-991e-d18fb8e66a09/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794154525818_xfnii4c.jpg</image:loc>
@@ -18991,6 +19801,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/d2864059-4b78-40c3-a574-8220c0cb3387/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099262191_fu9d0gq.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/d2a7249d-79f7-4825-b38a-6ce6e6cfba4a/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794928565987_5zxwrik.jpg</image:loc>
@@ -19108,6 +19924,12 @@
     <loc>https://cupissa.com/producto/d4b036c8-f4c5-4ee5-ba9a-56b076a38b5c/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794171935028_2j37tqy.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/d4ce220f-82a0-4bf5-826c-e633d0bad4fe/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087049706_i8kdy64.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -19306,6 +20128,21 @@
     </image:image>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797009531583_p0f6fvw.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/d6f5640c-f506-4118-b026-acfa762cce37/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465342_kwapucr.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465322_pimb1no.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465332_eli7zou.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087467289_w9ajg00.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -19780,6 +20617,21 @@
     <loc>https://cupissa.com/producto/ddc52e17-6b7f-449a-967c-22dbc05ffa5a/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794181287379_k8l4zsz.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/dde099e4-631c-49c6-8fbe-776c9c3e28d8/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087467289_w9ajg00.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465322_pimb1no.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465332_eli7zou.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087465342_kwapucr.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -20581,6 +21433,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/e6363faa-cf8a-472d-93fd-98e6466ce4b6/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797099523283_zg1eed2.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/e6433fed-f0dc-4d3b-a7b8-aef213b66109/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794765566778_e4ijpiz.jpg</image:loc>
@@ -20722,6 +21580,12 @@
     <loc>https://cupissa.com/producto/e7de8b2f-8e3f-42a4-ba14-f9690f1ebfc1/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794695685131_5dbn0ka.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/e80953e9-fb10-4e3e-9edf-b0e3a03b3ce0/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797098954216_cgaj3tb.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -20911,6 +21775,12 @@
     <loc>https://cupissa.com/producto/e9587e64-5258-49a0-b5b6-b79e2293fbf0/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794176442184_28jluvz.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/e95c34b5-4b26-4bfd-8ae3-04ab32b449a1/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797098880964_opg1wrg.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -21313,6 +22183,21 @@
     <loc>https://cupissa.com/producto/ee939141-90e8-4e3c-a282-bbe2e0ab2543/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1796836350125_0rocy7u.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/ee93ff76-0278-4507-93d5-1627addc6d84/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617293_cms59f1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617296_7c1vss9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087617298_g4tendd.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797087620027_3hg04gd.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -21862,6 +22747,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/f4658393-e254-4edf-92ff-30c3fa444d83/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100566566_mgy5cpo.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/f46c865c-58d3-4e05-9023-52c98575008a/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794170511877_m9cj3yr.jpg</image:loc>
@@ -22282,6 +23173,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://cupissa.com/producto/fa316401-2b38-4e48-b385-24f044ad3bf5/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088351596_roi9nyo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348537_fziakz0.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348545_rcfen9p.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797088348553_3mua0xw.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://cupissa.com/producto/fa545873-7a65-4759-8207-ddf90b5f4c91/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1794856267927_dvre6aa.jpg</image:loc>
@@ -22333,6 +23239,12 @@
     <loc>https://cupissa.com/producto/fad34785-eaad-44cf-b595-ec078c23b0cd/</loc>
     <image:image>
       <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1795563896074_u431ai9.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cupissa.com/producto/fae486e0-ad7f-4bfc-a50e-6c002686ebde/</loc>
+    <image:image>
+      <image:loc>https://lkdxtesgwqoizobxaawp.supabase.co/storage/v1/object/public/productos-cupissa/products/1797100630899_k116xd0.jpg</image:loc>
     </image:image>
   </url>
   <url>
