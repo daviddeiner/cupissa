@@ -282,7 +282,13 @@
       const confirmed=new Set();
       for(let i=0;i<ids.length;i+=100){
         const {data,error}=await db().rpc('cupissa_guias_cliente',{p_pedido_ids:ids.slice(i,i+100)});
-        if(error){console.error('[CUPISSA GUÍAS] No se pudieron consultar las guías:',error);continue;}
+        if(error){
+          console.error('[CUPISSA GUÍAS] No se pudieron consultar las guías:',error);
+          const fallback=await db().functions.invoke('cupissa-domicilios',{body:{action:'list_guides',pedido_ids:ids.slice(i,i+100)}});
+          if(fallback.error||!fallback.data?.ok)continue;
+          for(const id of fallback.data.ids||[])if(ids.includes(String(id)))confirmed.add(String(id));
+          continue;
+        }
         for(const row of data||[])if(ids.includes(String(row.pedido_id)))confirmed.add(String(row.pedido_id));
       }
       if(generation!==proofGeneration)return;

@@ -1248,23 +1248,22 @@
       return false;
     }
 
-    let profile = null;
-
-    const phone = String(
-      clientSession.telefono || ''
-    ).trim();
-
-    if (phone) {
-      const { data, error } = await supabaseClient
-        .from('clientes_web')
-        .select('*')
-        .eq('telefono', phone)
-        .maybeSingle();
-
-      if (error) throw error;
-
-      profile = data;
+    // La cuenta verificada, nunca el teléfono de entrega, determina el perfil.
+    const {data: authData, error: authError}=await supabaseClient.auth.getUser();
+    const user=authData?.user;
+    const email=String(user?.email||'').trim().toLowerCase();
+    if(authError||!user?.id||!email||!user.email_confirmed_at || email!==String(clientSession.correo||'').trim().toLowerCase()) {
+      redirectToProfile(); return false;
     }
+    let profile=null;
+    const {data: linked, error: linkedError}=await supabaseClient.rpc('cupissa_resolve_my_account');
+    if(!linkedError && linked?.profile && String(linked.client?.id||'')===String(clientSession.id)) profile=linked.profile;
+    if(!profile){
+      const {data,error}=await supabaseClient.from('clientes_web').select('*').eq('auth_user_id',user.id).maybeSingle();
+      if(error)throw error;
+      profile=data;
+    }
+    if(profile && (String(profile.correo||'').trim().toLowerCase()!==email || (profile.cliente_id && String(profile.cliente_id)!==String(clientSession.id)))) throw new Error('El perfil no corresponde a tu cuenta. Vuelve a iniciar sesión.');
 
     const nameParts = String(
       clientSession.nombre || ''
@@ -1319,10 +1318,13 @@
       clientSession?.telefono ||
       '';
 
-    ['customer-first-name','customer-last-name','customer-email','customer-phone'].forEach(id => {
+    ['customer-first-name','customer-last-name','customer-email'].forEach(id => {
       const field = $(id);
       if (field) { field.readOnly = true; field.setAttribute('aria-readonly', 'true'); }
     });
+
+    $('customer-phone').readOnly = false;
+    $('customer-phone').removeAttribute('aria-readonly');
 
     $('customer-address').value =
       String(profile.direccion || '')
@@ -2292,13 +2294,12 @@
 
 
   async function askToSavePreferredAddress(customer) {
-    if (!customer || !clientSession?.telefono) return;
-    const phone = String(clientSession.telefono).trim();
+    if (!customer || !clientSession?.id) return;
+    const {data: authData,error: authError}=await supabaseClient.auth.getUser();
+    if(authError||!authData?.user?.id||String(authData.user.email||'').trim().toLowerCase()!==String(clientSession.correo||'').trim().toLowerCase()) return;
     const { data: profile, error } = await supabaseClient
-      .from('clientes_web')
-      .select('id,direccion,barrio,ciudad')
-      .eq('telefono', phone)
-      .maybeSingle();
+      .from('clientes_web').select('id,direccion,barrio,ciudad')
+      .eq('auth_user_id',authData.user.id).maybeSingle();
     if (error || !profile) {
       if (error) console.warn('[CUPISSA] No se pudo consultar la dirección del perfil:', error);
       return;
